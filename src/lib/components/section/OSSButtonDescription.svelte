@@ -36,5 +36,9 @@
       width: 100%;
       margin: 4rem;
     }
+
+    .oss-logo img {
+      max-width: 200px;
+    }
   }
 </style>
