@@ -16,10 +16,10 @@ export const URL_VSCODE_PLUGIN   : string = 'https://marketplace.visualstudio.co
 export const URL_DOCS            : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs';
 export const URL_DOCS_CITE       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md';
 export const URL_DOCS_DESIGN     : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md';
-export const URL_DOCS_DESIGN_PRESERVING : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/DESIGN.md#preserving-relational-integrity';
+export const URL_DOCS_DESIGN_PRSRV : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/DESIGN.md#preserving-relational-integrity';
 export const URL_DOCS_PHIL       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md';
 export const URL_DOCS_PHIL_GYM   : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/PHILOSOPHY.md#a-jungle-gym-for-thought';
-export const URL_DOCS_PHIL_LEARNING_LOOPS : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/PHILOSOPHY.md#learning-loops';
+export const URL_DOCS_PHIL_LRN_LOOP : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/PHILOSOPHY.md#learning-loops';
 export const URL_DOCS_USE        : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md';
 export const URL_DOCS_STD_BED    : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#drilling-down-to-standardization-bedrock';
 ////

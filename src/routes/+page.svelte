@@ -4,10 +4,10 @@
     ROUTE_CONSULT,
     ROUTE_TREE,
     URL_DOCS,
-    URL_DOCS_DESIGN_PRESERVING,
+    URL_DOCS_DESIGN_PRSRV,
     URL_DOCS_PHIL,
     URL_DOCS_PHIL_GYM,
-    URL_DOCS_PHIL_LEARNING_LOOPS,
+    URL_DOCS_PHIL_LRN_LOOP,
     URL_DOCS_STD_BED,
     URL_DOCS_USE,
     URL_SOCIAL_SUBSTACK,
@@ -103,7 +103,7 @@
   <!-- ai section -->
   <DescriptionSection
     title={'🌱 Tools for Growing'}
-    sectionLinkHref={URL_DOCS_PHIL_LEARNING_LOOPS}
+    sectionLinkHref={URL_DOCS_PHIL_LRN_LOOP}
     sectionLinkLabel={'Learning Loops'}
     description={'Grow and train your knowledge with the help of AI generation.'}>
       <AIShowCase />
@@ -119,7 +119,7 @@
   <!-- ssg section -->
   <DescriptionSection
     title={'💐 Tools for Showcasing'}
-    sectionLinkHref={URL_DOCS_DESIGN_PRESERVING}
+    sectionLinkHref={URL_DOCS_DESIGN_PRSRV}
     sectionLinkLabel={'Preserving Relational Integrity'}
     description={'Publish your notes as a blog or wiki with your favorite static site generator.'}>
       <SSGButtons ssgs={[
