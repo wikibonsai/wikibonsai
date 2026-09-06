@@ -33,7 +33,6 @@
   // sections
   import AIShowCase from '$lib/components/section/AIShowCase.svelte';
   import AppTabSelect from '$lib/components/section/AppTabSelect.svelte';
-  import BonsaiJungleGymSVG from '$lib/components/section/BonsaiJungleGymSVG.svelte';
   import DescriptionSection from '$lib/components/section/DescriptionSection.svelte';
   import OSSButtonDescription from '$lib/components/section/OSSButtonDescription.svelte';
   import SSGButtons from '$lib/components/section/SSGButtons.svelte';
@@ -62,7 +61,6 @@
       <button class="btn" on:click={goTo(ROUTE_TREE)}>View Wikipedia's Missing Feature</button>
     </div>
   </section>
-  <!-- <BonsaiJungleGymSVG /> -->
   <WikiBonsaiGraph />
   <!-- philosophy section -->
   <DescriptionSection
