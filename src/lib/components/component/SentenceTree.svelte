@@ -10,11 +10,17 @@
   export let width: number = 100;
 
   let container: HTMLDivElement;
-  let currentMarkdown: string = '';
+  let mounted: boolean = false;
+  let mermaidReady: boolean = false;
+  let inFlight: Promise<void> | null = null;
+  let dirty: boolean = false;
 
-  // on theme or markdown changes
-  $: if (($theme || markdown) && (markdown.length > 0) && container) {
-    render();
+  // re-render on theme or markdown change — but only after mount, and never
+  // overlapping: concurrent renders clear() each other's DOM mid-run, so mermaid
+  // reads getBoundingClientRect on a detached node (and its label math throws)
+  $: themeKey = $theme;
+  $: if (mounted && container && markdown.length > 0 && themeKey) {
+    requestRender();
   }
 
   /** Mermaid classDef uses commas as delimiters — rgba()/rgb() strings break parsing; use hex. */
@@ -69,12 +75,18 @@
   classDef word fill:${backgroundColor},stroke:${leafColor},stroke-width:2px,color:${textColor};`;
 }
 
-  onMount(async () => {
-    // Give the DOM a moment to settle
-    setTimeout(() => {
-      render();
-    }, 100);
+  onMount(() => {
+    mounted = true;   // triggers the reactive block above → requestRender()
   });
+
+  /** Serialize renders: a request while one is in flight coalesces into a single re-render. */
+  function requestRender(): void {
+    if (inFlight) { dirty = true; return; }
+    inFlight = render().finally(() => {
+      inFlight = null;
+      if (dirty) { dirty = false; requestRender(); }
+    });
+  }
 
   function clear() {
     while (container && container.firstChild) {
@@ -82,31 +94,34 @@
     }
   }
 
-  async function render() {
+  async function ensureMermaid(): Promise<void> {
+    if (mermaidReady) return;
+    await mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+        nodeSpacing: 50,
+        rankSpacing: 50,
+      },
+      securityLevel: 'loose'
+    });
+    mermaidReady = true;
+  }
+
+  async function render(): Promise<void> {
+    if (!container) return;
     try {
+      await ensureMermaid();
       clear();
-      await mermaid.initialize({
-        startOnLoad: false,
-        theme: 'default',
-        // themeVariables: {
-        //   background: 'transparent'
-        // },
-        flowchart: {
-          htmlLabels: true,
-          curve: 'basis',
-          nodeSpacing: 50,
-          rankSpacing: 50,
-        },
-        securityLevel: 'loose'
-      });
-      // Create a single mermaid div with a unique ID
       const mermaidDiv = document.createElement('div');
       mermaidDiv.className = 'mermaid';
       mermaidDiv.id = 'mermaid-diagram';
       mermaidDiv.textContent = appendStyles(DEMO_MERMD);
       container.appendChild(mermaidDiv);
-      // Run mermaid only on our specific div
-      await mermaid.run({ querySelector: '#mermaid-diagram' });
+      // target the node directly (no shared-id querySelector collisions)
+      await mermaid.run({ nodes: [mermaidDiv] });
     } catch (error) {
       console.error('Error rendering sentence tree:', error);
     }
