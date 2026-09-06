@@ -84,6 +84,15 @@ html[data-theme='light'] {
 
   --bg-deep: #f6fffc;
   --page-overlay: rgba(255, 255, 255, 0.5);
+
+  /* Landing-page graph palette (WikiBonsaiGraph): light theme only — dark reads the site tokens above.
+     NB: must stay out of :root — it would inherit into dark, which never unsets it. */
+  --graph-root: #d9a606;        /* yellow — the root only */
+  --graph-mid: #4fb244;         /* green — the body of the tree */
+  --graph-deep: #159a8e;        /* green-teal — the web */
+  --graph-star: #5cc4f5;        /* sky-blue isolates */
+  --graph-loose: #3fb0e6;       /* loose threads + chained nodes under the web */
+  --graph-root-falloff: 0.3;    /* <1 = the root colour gives way within the first level */
 }
 
 html[data-theme='dark'] {
