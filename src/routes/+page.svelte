@@ -25,6 +25,7 @@
     URL_TREE_TRAINER,
     URL_VSCODE_PLUGIN,
   } from '$lib/util/const';
+  import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
   import { goTo } from '$lib/util/url';
   import DropDown from '$lib/components/element/DropDown.svelte';
   import Footer from '$lib/components/section/Footer.svelte';
@@ -61,7 +62,15 @@
       <button class="btn" on:click={goTo(ROUTE_TREE)}>View Wikipedia's Missing Feature</button>
     </div>
   </section>
-  <BonsaiJungleGymSVG />
+  <!-- <BonsaiJungleGymSVG /> -->
+  <WikiBonsaiGraph />
+  <!-- philosophy section -->
+  <DescriptionSection
+    title={'✨ Guiding Lights'}
+    sectionLinkHref={URL_DOCS_PHIL}
+    sectionLinkLabel={'Philosophy'}
+    description={'WikiBonsai extends markdown with conventions drawn from personal knowledge management (PKM). These conventions turn a collection of plain text files into a jungle gym for thought: Note-taking becomes a practice of building understanding, and your notes stay useful and accessible -- to you, your tools, and your AI agents -- in the long run.'}>
+  </DescriptionSection>
   <!-- workflows section -->
   <DescriptionSection
     title={'🪨 Bedrock Workflow'}
@@ -90,13 +99,6 @@
           url: URL_REPO_TREEHOUZE,
         },
       ]} />
-  </DescriptionSection>
-  <!-- philosophy section -->
-  <DescriptionSection
-    title={'✨ Guiding Lights'}
-    sectionLinkHref={URL_DOCS_PHIL}
-    sectionLinkLabel={'Philosophy'}
-    description={'WikiBonsai extends markdown with conventions drawn from personal knowledge management (PKM). These conventions turn a collection of plain text files into a jungle gym for thought: Note-taking becomes a practice of building understanding, and your notes stay useful and accessible -- to you, your tools, and your AI agents -- in the long run.'}>
   </DescriptionSection>
   <!-- ai section -->
   <DescriptionSection

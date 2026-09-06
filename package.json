@@ -38,6 +38,7 @@
   },
   "dependencies": {},
   "devDependencies": {
+    "3d-force-graph": "^1.80.0",
     "@sveltejs/adapter-static": "^3.0.2",
     "@sveltejs/kit": "^2.5.10",
     "@sveltejs/vite-plugin-svelte": "^3.1.0",
