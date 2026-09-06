@@ -61,7 +61,7 @@
       <button class="btn" on:click={goTo(ROUTE_TREE)}>View Wikipedia's Missing Feature</button>
     </div>
   </section>
-  <WikiBonsaiGraph />
+  <WikiBonsaiGraph height="min(120vh, 100vw)" />
   <!-- philosophy section -->
   <DescriptionSection
     title={'✨ Guiding Lights'}
@@ -254,6 +254,15 @@
   .main-content {
     background: transparent;
     padding: 1rem;
+  }
+
+  /* small screens: lower the graph a little and center the hero content so the
+     space above and below the buttons is balanced */
+  @media (max-width: 767px) {
+    .hero {
+      min-height: 60vh;
+      justify-content: center;
+    }
   }
 
   @media (min-width: 768px) {
