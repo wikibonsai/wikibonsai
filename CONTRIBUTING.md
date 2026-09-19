@@ -150,7 +150,19 @@ Prefer test runners with data test declarations where possible.
 (See regex tests in [`wikirefs`](https://github.com/wikibonsai/wikirefs/blob/main/test/regex.spec.ts) or [`caml`](https://github.com/wikibonsai/caml-mkdn/blob/main/test/regex.spec.ts))
 
 ```ts
-#todo
+// one curried runner owns the assertion mechanics...
+const testSlug = (params: { content: string, expd: string }) => () => {
+  const actl: string = slugify(params.content);
+  assert.strictEqual(actl, params.expd);
+};
+
+describe('slugify', () => {
+
+  // ...so each case is a one-liner: a description + its declared data, no test body
+  it('lowercase',       testSlug({ content: 'MyNote',  expd: 'mynote' }));
+  it('space -> dash',   testSlug({ content: 'my note', expd: 'my-note' }));
+
+});
 ```
 
 Pad with a blank line between describe/it blocks.
