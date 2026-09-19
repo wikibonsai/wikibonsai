@@ -120,7 +120,104 @@ $ bundle exec rake release
 
 [publish]: <https://classic.yarnpkg.com/lang/en/docs/cli/publish/>
 
----
+## formatting
+
+### code
+
+- imports
+    - stateless op-libs (flat verb collections: `scan`, `load`, `search`...) → namespace import, so the package name travels with the call site and generic verbs don't collide:
+
+      ```ts
+      import * as wikirefs from 'wikirefs';
+
+      wikirefs.scan(content);
+      ```
+
+    - factory/stateful packages (e.g. `caudex`) → named imports:
+
+      ```ts
+      import { create } from 'caudex';
+      ```
+
+- #todo
+    - `.prettierrc`
+    - jsdoc strings?
+
+### tests
+
+Prefer test runners with data test declarations where possible.
+
+(See regex tests in [`wikirefs`](https://github.com/wikibonsai/wikirefs/blob/main/test/regex.spec.ts) or [`caml`](https://github.com/wikibonsai/caml-mkdn/blob/main/test/regex.spec.ts))
+
+```ts
+#todo
+```
+
+Pad with a blank line between describe/it blocks.
+
+```ts
+// ✅
+describe('test', () => {
+
+  it('tests something', () => {
+    expect(results).toEqual(true);
+  });
+
+});
+
+// ❌
+describe('test', () => {
+  it('tests something', () => {
+    expect(results).toEqual(true);
+  });
+});
+
+```
+
+Outer describe should match the filename
+
+```ts
+// for 'filename.spec.ts'
+
+// ✅
+describe('filename', () => {
+});
+
+// ❌
+describe('test something', () => {
+});
+```
+
+Break up test names into categorical describe blocks where test case names outline feature/function hierarchy descriptions split by semi-colons with optionally more description after if necessary.
+
+```ts
+describe('test', () => {
+
+  it('tests something', () => {
+    expect(results).toEqual(true);
+  });
+
+  it('tests something', () => {
+    expect(results).toEqual(true);
+  });
+
+});
+
+describe('test', () => {
+
+  it('tests something', () => {
+    expect(results).toEqual(true);
+  });
+
+  it('tests something', () => {
+    expect(results).toEqual(true);
+  });
+
+});
+```
+
+(See [wikirefs-spec test cases](https://github.com/wikibonsai/wikirefs/tree/main/spec/cases) and [caml-spec](https://github.com/wikibonsai/caml-spec/tree/main/spec/cases) for reference)
+
 
 ## dependencies
 
@@ -132,3 +229,4 @@ caml-mkdn (base)  →  marked-/markdown-it-/remark-caml (parsers)      →  apps
 ```
 
 A wikirefs parser already depends on the base `wikirefs` lib, so it *should* reuse `wikirefs.RGX` / `wikirefs.CONST` / `wikirefs.slugify` instead of hand-rolling them. But a `*-caml` parser must **not** add a `wikirefs` dependency just to borrow a regex — caml parsers stay standalone (they depend only on `caml-mkdn`), so they duplicate the small bit of logic instead. Duplicate before you couple sideways.
+
