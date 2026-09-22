@@ -1097,6 +1097,13 @@ camelcase@^6.3.0:
   resolved "https://registry.yarnpkg.com/camelcase/-/camelcase-6.3.0.tgz#5685b95eb209ac9c0c177467778c9c84df58ba9a"
   integrity sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA==
 
+caml-mkdn@^0.0.12:
+  version "0.0.12"
+  resolved "https://registry.yarnpkg.com/caml-mkdn/-/caml-mkdn-0.0.12.tgz#280e8622f681cfb2921957c9b3bc75738cc051bd"
+  integrity sha512-G0+ZVDlw0r63v0vwxFTP5+2wrrADxbT1sHUSl3aEtREc0NJrynJmGC6xbk8bmGhm/UndOPQcQXxK+JvP4pVp0A==
+  dependencies:
+    escape-mkdn "^0.0.3"
+
 chalk@^2.4.2:
   version "2.4.2"
   resolved "https://registry.yarnpkg.com/chalk/-/chalk-2.4.2.tgz#cd42541677a54333cf541a49108c1432b44c9424"
@@ -1682,6 +1689,11 @@ deepmerge@^4.3.1:
   resolved "https://registry.yarnpkg.com/deepmerge/-/deepmerge-4.3.1.tgz#44b5f2147cd3b00d4b56137685966f26fd25dd4a"
   integrity sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==
 
+defu@^6.1.7:
+  version "6.1.7"
+  resolved "https://registry.yarnpkg.com/defu/-/defu-6.1.7.tgz#72543567c8e9f97ff13ce402b6dbe09ac5ae4d23"
+  integrity sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==
+
 del-cli@^5.1.0:
   version "5.1.0"
   resolved "https://registry.yarnpkg.com/del-cli/-/del-cli-5.1.0.tgz#740eca1c7a9eb13043e68d8a361cf0ff9a18d5c8"
@@ -1820,6 +1832,11 @@ esbuild@^0.20.1:
     "@esbuild/win32-arm64" "0.20.2"
     "@esbuild/win32-ia32" "0.20.2"
     "@esbuild/win32-x64" "0.20.2"
+
+escape-mkdn@^0.0.3:
+  version "0.0.3"
+  resolved "https://registry.yarnpkg.com/escape-mkdn/-/escape-mkdn-0.0.3.tgz#518ffda8e9f9ced0888baee05e120aee60f25ad8"
+  integrity sha512-c4v1FQEXTpMokLf7GzxSQHoDbcjJdy+YlWIAmGLNhblefN6g4GsLTtxSuD6GkZx2H8FhzMSoPk5zMvwhZRuzOg==
 
 escape-string-regexp@5.0.0:
   version "5.0.0"
@@ -2560,10 +2577,33 @@ markdown-it@^14.1.0:
     punycode.js "^2.3.1"
     uc.micro "^2.1.0"
 
+marked-caml@^0.0.7:
+  version "0.0.7"
+  resolved "https://registry.yarnpkg.com/marked-caml/-/marked-caml-0.0.7.tgz#d709ec50394bf57c9a834e7c0e9dedcaf50700db"
+  integrity sha512-iy4c+cPT3Yn5Iba+YzR1YGGVOIW5ucZ0ElR2kFo40W9OmL3D9YB3Y+sSUD7quuLzTT5BLkRQqnPRYYgWX6cUtA==
+  dependencies:
+    caml-mkdn "^0.0.12"
+    defu "^6.1.7"
+    marked "^15.0.4"
+
+marked-wikirefs@^0.0.8:
+  version "0.0.8"
+  resolved "https://registry.yarnpkg.com/marked-wikirefs/-/marked-wikirefs-0.0.8.tgz#a46984dec67b329ac8a68c22ca974e2e83b1d53c"
+  integrity sha512-gVcdeo5T8hA1yItYbBdqBh3SJyEKv8CG7/D/qtTVGRV5c9Fbsk0jrAadQtTZ3kkQoLv1v1bM+hCd57JbZGy00w==
+  dependencies:
+    defu "^6.1.7"
+    marked "^15.0.4"
+    wikirefs "^0.0.14"
+
 marked@^13.0.2:
   version "13.0.3"
   resolved "https://registry.yarnpkg.com/marked/-/marked-13.0.3.tgz#5c5b4a5d0198060c7c9bc6ef9420a7fed30f822d"
   integrity sha512-rqRix3/TWzE9rIoFGIn8JmsVfhiuC8VIQ8IdX5TfzmeBucdY05/0UlzKaw0eVtpcN/OdVFpBk7CjKGo9iHJ/zA==
+
+marked@^15.0.4:
+  version "15.0.12"
+  resolved "https://registry.yarnpkg.com/marked/-/marked-15.0.12.tgz#30722c7346e12d0a2d0207ab9b0c4f0102d86c4e"
+  integrity sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA==
 
 markmap-common@^0.17.0:
   version "0.17.0"
@@ -3670,6 +3710,13 @@ which@^2.0.1:
   integrity sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==
   dependencies:
     isexe "^2.0.0"
+
+wikirefs@^0.0.14:
+  version "0.0.14"
+  resolved "https://registry.yarnpkg.com/wikirefs/-/wikirefs-0.0.14.tgz#f6b06d1930a099d93b20897507bfe073e4854fbc"
+  integrity sha512-8yHdfSyuyZOj8zy2U06vF/flp1Nyo3KmK9mYnov2EkY0mI9gW6suF1P1cTUMMlkjwjEMkvrBxiXzd5LRO467xw==
+  dependencies:
+    escape-mkdn "^0.0.3"
 
 word-wrap@^1.2.5:
   version "1.2.5"
