@@ -145,9 +145,17 @@ $ bundle exec rake release
 
 ### tests
 
-Prefer test runners with data test declarations where possible.
+Typically, libraries and packages have a `test/` directory at the sibling level to `src/` and have the following folder structure:
 
-(See regex tests in [`wikirefs`](https://github.com/wikibonsai/wikirefs/blob/main/test/regex.spec.ts) or [`caml`](https://github.com/wikibonsai/caml-mkdn/blob/main/test/regex.spec.ts))
+```bash
+- test/
+	- unit/ (unit test all vars/functions)
+	- e2e/  (end-to-end tests that exercise full code paths)
+	- api/  (illustrate what apis accomplish for users)
+	- feat/ (illustrate realistic use-cases under which the api is used under)
+```
+
+Where possible, prefer parametrized tests with data fed into test runners.
 
 ```ts
 // one curried runner owns the assertion mechanics...
@@ -164,6 +172,8 @@ describe('slugify', () => {
 
 });
 ```
+
+(See regex tests in [`wikirefs`](https://github.com/wikibonsai/wikirefs/blob/main/test/regex.spec.ts) or [`caml`](https://github.com/wikibonsai/caml-mkdn/blob/main/test/regex.spec.ts))
 
 Pad with a blank line between describe/it blocks.
 
@@ -229,6 +239,35 @@ describe('test', () => {
 ```
 
 (See [wikirefs-spec test cases](https://github.com/wikibonsai/wikirefs/tree/main/spec/cases) and [caml-spec](https://github.com/wikibonsai/caml-spec/tree/main/spec/cases) for reference)
+
+
+## exports
+
+A package's public API is an **explicit, curated contract declared in `index.ts`** — re-export named symbols, never `export *`:
+
+```ts
+// index.ts — the package-public surface
+export { getVal, setVal, updateVal } from './lib/attr/attrs';
+export type { AttrType, AttrTypeData } from './lib/types';
+```
+
+There are two distinct levels, and they must stay separate:
+
+- a module-level `export` = **intra-package visibility** — a sibling module may import it (e.g. `attrs.ts` importing `yamlGetVal` from `./yaml`);
+- `index.ts` = the **package-public surface** — what consumers get from the package root.
+
+`export *` collapses the two: any helper a sibling needs becomes public the moment it's exported, so internals leak and the public API drifts by accident. The explicit list keeps helpers sibling-visible *without* publishing them, and makes the whole public surface reviewable in one file — widening the API is then a deliberate edit to `index.ts`.
+
+Consumers import from the package **root** (`@wikibonsai/<pkg>`), never from file subpaths (`.../lib/...`). Enforced by an eslint rule (`no-restricted-syntax` banning `ExportAllDeclaration` in `src/index.ts`); the rule catches the form, this section is the intent.
+
+
+## types
+
+A type lives **with the module that owns it**, and `index.ts` re-exports it explicitly alongside that module's functions (same contract as [exports](#exports)). `Embeddable` sits in `media.ts` next to `checkEmbeddable`; `Motif` in `motif.ts`. The type ships with the logic that produces it, so the two stay reviewable together.
+
+Reserve a package's `types.ts` for genuinely **cross-module shared shapes** — a vocabulary several siblings depend on with no single natural home (e.g. `DocTypeData`, `AttrType`). Do not treat it as a catch-all: a `types.ts` that accretes every interface drifts and goes stale, and it must never hold runtime values (those belong in `const.ts`).
+
+Shapes shared **across packages** are not a `types.ts` concern at all — they belong in `@wikibonsai/kernel-contract`, the ecosystem's shared vocabulary.
 
 
 ## dependencies
