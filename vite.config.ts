@@ -49,4 +49,9 @@ export default defineConfig({
       allow: ['./']
     }
   },
+  // bundle the local wikibonsai packages in ssr: their cjs builds hide re-exported
+  // names from node's esm lexer, so externalizing them breaks prerender
+  ssr: {
+    noExternal: [/^@wikibonsai\//, 'marked-wikirefs', 'marked-caml']
+  },
 });

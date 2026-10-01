@@ -1,12 +1,12 @@
 // ============================================================================
 // content render rules — every special transform we apply to markdown, EXCEPT
 // the marked instance setup itself (that lives in markdown.ts). All parsing goes
-// through our packages (caml-mkdn, wikirefs).
+// through our packages (@wikibonsai/caml, @wikibonsai/wikirefs).
 //
 // parsing (via our packages):
-//   • CAML frontmatter    — caml-mkdn.load      (parseDoc)
+//   • CAML frontmatter    — camlMkdn.load       (parseDoc)
 //   • wikiref extraction  — wikirefs.scan       (wikirefTargets)
-//   • slugify             — wikirefs.slugify    (slugify)
+//   • slugify             — twine-utils slugify (slugify)
 // filename conventions:
 //   • deriveSlug, deriveDate, tweetId
 // thread text cleanup (splitTweets → cleanTweet):
@@ -21,12 +21,13 @@
 //  the content components' prose CSS.)
 // ============================================================================
 
-import camlMkdn from 'caml-mkdn';
-import wikirefs from 'wikirefs';
+import * as camlMkdn from '@wikibonsai/caml';
+import * as wikirefs from '@wikibonsai/wikirefs';
+import { slugify as twineSlugify } from '@wikibonsai/twine-utils';
 import type { CollectionKind } from './types';
 
 const camlLoad: (raw: string) => { data?: Record<string, unknown>; content?: string } =
-  (camlMkdn as { load: (raw: string) => { data?: Record<string, unknown>; content?: string } }).load;
+  camlMkdn.load;
 
 interface WikiRef {
   match: string;
@@ -36,9 +37,9 @@ interface WikiRef {
 export const scanWikiRefs = (md: string): WikiRef[] =>
   (wikirefs.scan(md) as { wikirefs?: WikiRef[] }).wikirefs ?? [];
 
-/** filename / wikiref target -> url-safe slug (wikirefs' own slugifier) */
+/** filename / wikiref target -> url-safe slug (twine-utils' canonical slugifier) */
 export function slugify(name: string): string {
-  return wikirefs.slugify(name);
+  return twineSlugify(name);
 }
 
 /** humanize a slug into a title ('hello-world' -> 'Hello World') */

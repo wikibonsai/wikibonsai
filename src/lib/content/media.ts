@@ -7,7 +7,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import wikirefs from 'wikirefs';
+import * as wikirefs from '@wikibonsai/wikirefs';
 import { collections } from './config';
 
 export const MEDIA_ROUTE: string = '/media';
