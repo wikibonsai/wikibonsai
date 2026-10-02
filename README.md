@@ -109,6 +109,11 @@ Here's to making the road ahead a bit smoother for those that follow.
 [**just keep tending...🪴**][wibomd-doc-use]
 
 
+<p align="center">
+  <span>🇺🇸 Made in the USA 🦅</span>
+</p>
+
+
 [art-unix-phil]: <https://ia902701.us.archive.org/12/items/bstj57-6-1899/bstj57-6-1899_text.pdf>
 [demo-germinator]: <https://germ-inator.netlify.app>
 [demo-semtree-germ]: <https://semantic-tree.netlify.app>
@@ -171,8 +176,3 @@ Here's to making the road ahead a bit smoother for those that follow.
 
 [wibomd-tendr-cli]: <https://npmjs.org/tendr-cli>
 [wibomd-vscode-tendr]: <https://marketplace.visualstudio.com/items?itemName=manunamz.vscode-tendr>
-
-
-<p align="center">
-  <span>🇺🇸 Made in the USA 🦅 🐊</span>
-</p>
