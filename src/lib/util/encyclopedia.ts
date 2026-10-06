@@ -17,7 +17,8 @@ const CONCEPT_MAP: Record<string, ConceptCoverage> = conceptMapJson as Record<st
 export interface Encyclopedia {
   id: string;
   label: string;
-  abbr: string;
+  // short readable name for coverage chips
+  short: string;
   // 'token' is the underscored wikipedia title, e.g. 'Number_theory'; undefined = concept not covered
   url: (token: string) => string | undefined;
 }
@@ -29,13 +30,13 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
   {
     id: 'wikipedia',
     label: 'Wikipedia',
-    abbr: 'W',
+    short: 'Wikipedia',
     url: (token: string): string | undefined => `https://${WIKIPEDIA_HOST}/wiki/${token}`,
   },
   {
     id: 'simple-wikipedia',
     label: 'Simple Wikipedia',
-    abbr: 'SW',
+    short: 'Simple Wikipedia',
     url: (token: string): string | undefined => {
       const title: string | undefined = CONCEPT_MAP[token]?.simple;
       return (title !== undefined) ? `https://simple.wikipedia.org/wiki/${title.replace(/ /g, '_')}` : undefined;
@@ -44,7 +45,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
   {
     id: 'encyclopedia-of-mathematics',
     label: 'Encyclopedia of Mathematics',
-    abbr: 'EoM',
+    short: 'Encyclopedia of Math',
     url: (token: string): string | undefined => {
       const articleId: string | undefined = CONCEPT_MAP[token]?.eom;
       return (articleId !== undefined) ? `https://encyclopediaofmath.org/wiki/${articleId}` : undefined;
@@ -53,7 +54,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
   {
     id: 'mathworld',
     label: 'Wolfram MathWorld',
-    abbr: 'MW',
+    short: 'MathWorld',
     url: (token: string): string | undefined => {
       const articleId: string | undefined = CONCEPT_MAP[token]?.mathworld;
       return (articleId !== undefined) ? `https://mathworld.wolfram.com/${articleId}.html` : undefined;
@@ -62,7 +63,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
   {
     id: 'britannica',
     label: 'Encyclopedia Britannica',
-    abbr: 'EB',
+    short: 'Britannica',
     url: (token: string): string | undefined => {
       const articlePath: string | undefined = CONCEPT_MAP[token]?.britannica;
       return (articlePath !== undefined) ? `https://www.britannica.com/${articlePath}` : undefined;
@@ -71,7 +72,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
   {
     id: 'sep',
     label: 'Stanford Encyclopedia of Philosophy',
-    abbr: 'SEP',
+    short: 'Stanford Encyclopedia',
     url: (token: string): string | undefined => {
       const entryId: string | undefined = CONCEPT_MAP[token]?.sep;
       return (entryId !== undefined) ? `https://plato.stanford.edu/entries/${entryId}/` : undefined;

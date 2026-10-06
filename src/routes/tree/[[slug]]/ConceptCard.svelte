@@ -83,7 +83,7 @@
              target="_blank"
              rel="noopener"
              title={conceptLink.encyclopedia.label}>
-            {conceptLink.encyclopedia.abbr}
+            {conceptLink.encyclopedia.short}
           </a>
         {/each}
       </span>
@@ -152,9 +152,9 @@
     border-radius: 10px;
     color: var(--text-color);
     font-size: 0.7rem;
-    margin-left: 0.3rem;
     padding: 0.15rem 0.45rem;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .chip:hover {
@@ -169,8 +169,11 @@
   }
 
   .chips {
+    display: flex;
     flex-grow: 1;
-    text-align: end;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    justify-content: flex-end;
   }
 
   .continue {
