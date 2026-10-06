@@ -82,7 +82,8 @@
              href={conceptLink.url}
              target="_blank"
              rel="noopener"
-             title={conceptLink.encyclopedia.label}>
+             title={conceptLink.encyclopedia.mapped ? conceptLink.encyclopedia.label : `${conceptLink.encyclopedia.label} (coverage unverified)`}>
+            {#if conceptLink.encyclopedia.mapped}<i class="cvg-dot cvg-{conceptLink.encyclopedia.id}"></i>{/if}
             {conceptLink.encyclopedia.short}
           </a>
         {/each}
@@ -149,10 +150,13 @@
   }
 
   .chip {
+    align-items: center;
     border: 1px solid var(--text-color);
     border-radius: 10px;
     color: var(--text-color);
+    display: inline-flex;
     font-size: 0.7rem;
+    gap: 3px;
     padding: 0.15rem 0.45rem;
     text-decoration: none;
     white-space: nowrap;
