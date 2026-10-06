@@ -1,8 +1,10 @@
 <script lang='ts'>
   import type { PageData } from './$types'
   import { page } from '$app/stores';
+  import type { Encyclopedia } from '$lib/util/encyclopedia';
   import { ROUTE_ROOT, ROUTE_TREE, URL_GERMINATOR } from '$lib/util/const';
   import { TREE_ENCYCLOPEDIAS } from '$lib/data/tree-encyclopedias';
+  import { ENCYCLOPEDIAS, decorateCoverage } from '$lib/util/encyclopedia';
   import { goTo } from '$lib/util/url';
   import { resultMkmp } from '$lib/util/store';
   import HamburgerMenu from '$lib/components/component/HamburgerMenu.svelte';
@@ -13,6 +15,10 @@
 
   export let data: PageData;
   let windowComponent: any ;
+
+  // coverage-dotted markdown for the markmap; dots legend shows mapped layers only
+  const legendEncyclopedias: Encyclopedia[] = ENCYCLOPEDIAS.filter((encyclopedia: Encyclopedia): boolean => encyclopedia.mapped);
+  $: treeMarkdown = decorateCoverage(data.tree.markdown);
 </script>
 
 <div class="main">
@@ -25,9 +31,16 @@
         ←
       </button>
     </div>
+    <span class="cvg-legend">
+      {#each legendEncyclopedias as encyclopedia (encyclopedia.id)}
+        <span class="cvg-legend-item">
+          <i class="cvg-dot cvg-{encyclopedia.id}"></i>{encyclopedia.short}
+        </span>
+      {/each}
+    </span>
     <Theme pin={true}></Theme>
   </div>
-  <MarkMap markdown={data.tree.markdown}
+  <MarkMap markdown={treeMarkdown}
          bind:markmap={$resultMkmp}
          on:externalLinkClicked={(event) => {
           windowComponent.show = true;
@@ -56,6 +69,37 @@
     justify-content: center;
     /* small */
     max-width: 45vw;
+  }
+
+  /* coverage dots render inside markmap-injected nodes, so :global */
+  :global(.cvg) {
+    margin-left: 0.15rem;
+    white-space: nowrap;
+  }
+
+  :global(.cvg-dot) {
+    border-radius: 50%;
+    display: inline-block;
+    height: 5px;
+    margin-right: 2px;
+    width: 5px;
+  }
+
+  :global(.cvg-simple-wikipedia) { background-color: #EEC746; }
+  :global(.cvg-encyclopedia-of-mathematics) { background-color: #31AF31; }
+  :global(.cvg-mathworld) { background-color: #EDA02E; }
+  :global(.cvg-britannica) { background-color: #4A90D9; }
+  :global(.cvg-sep) { background-color: #DA3434; }
+
+  .cvg-legend {
+    /* small: markmap already crowds the viewport */
+    display: none;
+  }
+
+  .cvg-legend-item {
+    align-items: center;
+    display: flex;
+    gap: 3px;
   }
 
   .grow-your-own {
@@ -91,6 +135,14 @@
 
     .ctrl-panel {
       max-width: 20vw;
+    }
+
+    .cvg-legend {
+      align-items: center;
+      color: var(--text-color);
+      display: flex;
+      font-size: 0.7rem;
+      gap: 0.6rem;
     }
   }
 </style>

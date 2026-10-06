@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ConceptLink } from '$lib/util/encyclopedia';
-  import { coverage, wikipediaToken } from '$lib/util/encyclopedia';
+  import { DEFAULT_ENCYCLOPEDIA_ID, coverage, wikipediaToken } from '$lib/util/encyclopedia';
   import Loader from '$lib/components/element/Loader.svelte';
 
   export let boundEncyclopediaId: string | undefined = undefined;
@@ -103,7 +103,8 @@
         {/if}
         <p class="extract">{summary.extract}</p>
       {/if}
-      {#if links.length > 0}
+      <!-- wikipedia-led coverage needs no cta: the summary above is already wikipedia's -->
+      {#if links.length > 0 && links[0].encyclopedia.id !== DEFAULT_ENCYCLOPEDIA_ID}
         <a class="continue" href={links[0].url} target="_blank" rel="noopener">
           Continue reading at {links[0].encyclopedia.label} ↗
         </a>

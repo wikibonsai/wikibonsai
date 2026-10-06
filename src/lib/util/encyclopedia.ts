@@ -19,6 +19,9 @@ export interface Encyclopedia {
   label: string;
   // short readable name for coverage chips
   short: string;
+  // per-concept presence known from the concept map (drives tree coverage dots);
+  // unmapped entries link blind: wikipedia is universal, grokipedia is unverifiable
+  mapped: boolean;
   // 'token' is the underscored wikipedia title, e.g. 'Number_theory'; undefined = concept not covered
   url: (token: string) => string | undefined;
 }
@@ -31,12 +34,21 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     id: 'wikipedia',
     label: 'Wikipedia',
     short: 'Wikipedia',
+    mapped: false,
     url: (token: string): string | undefined => `https://${WIKIPEDIA_HOST}/wiki/${token}`,
+  },
+  {
+    id: 'grokipedia',
+    label: 'Grokipedia',
+    short: 'Grokipedia',
+    mapped: false,
+    url: (token: string): string | undefined => `https://grokipedia.com/page/${token}`,
   },
   {
     id: 'simple-wikipedia',
     label: 'Simple Wikipedia',
     short: 'Simple Wikipedia',
+    mapped: true,
     url: (token: string): string | undefined => {
       const title: string | undefined = CONCEPT_MAP[token]?.simple;
       return (title !== undefined) ? `https://simple.wikipedia.org/wiki/${title.replace(/ /g, '_')}` : undefined;
@@ -46,6 +58,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     id: 'encyclopedia-of-mathematics',
     label: 'Encyclopedia of Mathematics',
     short: 'Encyclopedia of Math',
+    mapped: true,
     url: (token: string): string | undefined => {
       const articleId: string | undefined = CONCEPT_MAP[token]?.eom;
       return (articleId !== undefined) ? `https://encyclopediaofmath.org/wiki/${articleId}` : undefined;
@@ -55,6 +68,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     id: 'mathworld',
     label: 'Wolfram MathWorld',
     short: 'MathWorld',
+    mapped: true,
     url: (token: string): string | undefined => {
       const articleId: string | undefined = CONCEPT_MAP[token]?.mathworld;
       return (articleId !== undefined) ? `https://mathworld.wolfram.com/${articleId}.html` : undefined;
@@ -64,6 +78,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     id: 'britannica',
     label: 'Encyclopedia Britannica',
     short: 'Britannica',
+    mapped: true,
     url: (token: string): string | undefined => {
       const articlePath: string | undefined = CONCEPT_MAP[token]?.britannica;
       return (articlePath !== undefined) ? `https://www.britannica.com/${articlePath}` : undefined;
@@ -73,6 +88,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     id: 'sep',
     label: 'Stanford Encyclopedia of Philosophy',
     short: 'Stanford Encyclopedia',
+    mapped: true,
     url: (token: string): string | undefined => {
       const entryId: string | undefined = CONCEPT_MAP[token]?.sep;
       return (entryId !== undefined) ? `https://plato.stanford.edu/entries/${entryId}/` : undefined;
@@ -97,6 +113,20 @@ export function coverage(token: string, boundId?: string): ConceptLink[] {
   links.sort((a: ConceptLink, b: ConceptLink): number =>
     Number(b.encyclopedia.id === boundId) - Number(a.encyclopedia.id === boundId));
   return links;
+}
+
+// markdown link form: '](https://en.wikipedia.org/wiki/<token>)'
+const WIKIPEDIA_MD_LINK_RGX: RegExp = /\]\(https:\/\/en\.wikipedia\.org\/wiki\/([^()\s]*(?:\([^()\s]*\))?[^()\s]*)\)/g;
+
+// append per-concept coverage dots (rendered by markmap inside tree nodes)
+export function decorateCoverage(markdown: string): string {
+  return markdown.replace(WIKIPEDIA_MD_LINK_RGX, (match: string, token: string): string => {
+    const layers: ConceptLink[] = coverage(token).filter((layer: ConceptLink): boolean => layer.encyclopedia.mapped);
+    if (layers.length === 0) { return match; }
+    const names: string = layers.map((layer: ConceptLink): string => layer.encyclopedia.short).join(', ');
+    const dots: string = layers.map((layer: ConceptLink): string => `<i class="cvg-dot cvg-${layer.encyclopedia.id}"></i>`).join('');
+    return `${match}<sup class="cvg" title="${names}">${dots}</sup>`;
+  });
 }
 
 // parse the title token from an 'en.wikipedia.org/wiki/<token>' url
