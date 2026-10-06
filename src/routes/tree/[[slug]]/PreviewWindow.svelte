@@ -1,12 +1,16 @@
 <script lang="ts">
   import { URL_GERMINATOR } from '$lib/util/const';
   import { WIKIPEDIA_HOST } from '$lib/util/encyclopedia';
+  import { openPopover } from './popover';
   import Loader from '$lib/components/element/Loader.svelte';
 
   let isLoading: boolean = true;
   let isVisible: boolean = false;
   let url: string = '';
   let title: string = '';
+
+  // yield to the other popover (see ./popover)
+  $: if (isVisible && $openPopover !== 'preview') { isVisible = false; }
 
   function handleLinkClick(event: MouseEvent) {
     const link: HTMLAnchorElement | null = (event.target as HTMLElement).closest('a');
@@ -22,6 +26,7 @@
       event.preventDefault();
       url = link.href;
       title = link.text;
+      $openPopover = 'preview';
       isVisible = true;
       isLoading = true;
     }
@@ -34,6 +39,7 @@
   function closePopover() {
     isVisible = false;
     url = '';
+    if ($openPopover === 'preview') { $openPopover = null; }
   }
 </script>
 

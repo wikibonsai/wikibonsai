@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ConceptLink } from '$lib/util/encyclopedia';
   import { DEFAULT_ENCYCLOPEDIA_ID, coverage, wikipediaToken } from '$lib/util/encyclopedia';
+  import { openPopover } from './popover';
   import Loader from '$lib/components/element/Loader.svelte';
 
   export let boundEncyclopediaId: string | undefined = undefined;
@@ -17,6 +18,9 @@
   let summary: ConceptSummary | null = null;
   let summaryError: string = '';
   let links: ConceptLink[] = [];
+
+  // yield to the other popover (see ./popover)
+  $: if (isVisible && $openPopover !== 'concept') { isVisible = false; }
 
   function handleLinkClick(event: MouseEvent): void {
     const link: HTMLAnchorElement | null = (event.target as HTMLElement).closest('a');
@@ -35,6 +39,7 @@
     links = coverage(token, boundEncyclopediaId);
     summary = null;
     summaryError = '';
+    $openPopover = 'concept';
     isVisible = true;
     isLoading = true;
     const res: Response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${token}`);
@@ -52,6 +57,7 @@
 
   function closeCard(): void {
     isVisible = false;
+    if ($openPopover === 'concept') { $openPopover = null; }
   }
 
   function handleKeydown(event: KeyboardEvent): void {
@@ -151,7 +157,7 @@
 
   .chip {
     align-items: center;
-    border: 1px solid var(--text-color);
+    border: 1px solid color-mix(in srgb, var(--text-color) 45%, transparent);
     border-radius: 10px;
     color: var(--text-color);
     display: inline-flex;
