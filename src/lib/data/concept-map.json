@@ -1,0 +1,1119 @@
+{
+  "21st_century": {
+    "simple": "21st century"
+  },
+  "A*_search_algorithm": {
+    "simple": "A* search algorithm"
+  },
+  "Absorption_(electromagnetic_radiation)": {
+    "simple": "Absorption (electromagnetic radiation)",
+    "britannica": "science/absorption-physics"
+  },
+  "Abstract_algebra": {
+    "simple": "Abstract algebra",
+    "eom": "Abstract_algebra",
+    "mathworld": "AbstractAlgebra",
+    "britannica": "topic/modern-algebra"
+  },
+  "Abstract_data_type": {
+    "britannica": "technology/abstract-data-type"
+  },
+  "Accuracy_and_precision": {
+    "simple": "Accuracy and precision",
+    "britannica": "science/accuracy"
+  },
+  "Acoustics": {
+    "simple": "Acoustics",
+    "britannica": "science/acoustics"
+  },
+  "Actuarial_science": {
+    "mathworld": "ActuarialScience"
+  },
+  "Addition": {
+    "simple": "Addition",
+    "eom": "Addition",
+    "mathworld": "Addition",
+    "britannica": "topic/addition"
+  },
+  "Advanced_Encryption_Standard": {
+    "simple": "Advanced Encryption Standard",
+    "britannica": "topic/AES"
+  },
+  "Aerospace_engineering": {
+    "simple": "Aerospace engineering",
+    "britannica": "technology/aerospace-engineering"
+  },
+  "Age_of_Discovery": {
+    "simple": "Age of Discovery"
+  },
+  "Age_of_Enlightenment": {
+    "simple": "Age of Enlightenment",
+    "britannica": "event/Enlightenment-European-history",
+    "sep": "enlightenment"
+  },
+  "Algebra": {
+    "simple": "Algebra",
+    "britannica": "topic/algebra",
+    "sep": "algebra"
+  },
+  "Algebraic_combinatorics": {
+    "mathworld": "AlgebraicCombinatorics"
+  },
+  "Algebraic_number_theory": {
+    "simple": "Algebraic number theory",
+    "eom": "Algebraic_number_theory",
+    "mathworld": "AlgebraicNumberTheory"
+  },
+  "Algebraic_topology": {
+    "simple": "Algebraic topology",
+    "eom": "Algebraic_topology",
+    "mathworld": "AlgebraicTopology",
+    "britannica": "topic/algebraic-topology"
+  },
+  "Algorithm": {
+    "simple": "Algorithm",
+    "eom": "Algorithm",
+    "mathworld": "Algorithm",
+    "britannica": "topic/algorithm"
+  },
+  "Analytic_geometry": {
+    "simple": "Analytic geometry",
+    "eom": "Analytic_geometry",
+    "mathworld": "AnalyticGeometry",
+    "britannica": "topic/analytic-geometry"
+  },
+  "Analytic_number_theory": {
+    "simple": "Analytic number theory",
+    "mathworld": "AnalyticNumberTheory",
+    "britannica": "topic/analytic-number-theory"
+  },
+  "Analytical_chemistry": {
+    "simple": "Analytical chemistry"
+  },
+  "Ancient_history": {
+    "simple": "Ancient history"
+  },
+  "Applied_mathematics": {
+    "simple": "Applied mathematics",
+    "mathworld": "AppliedMathematics"
+  },
+  "Applied_physics": {
+    "simple": "Applied physics"
+  },
+  "Applied_science": {
+    "simple": "Applied science"
+  },
+  "Arithmetic": {
+    "simple": "Arithmetic",
+    "mathworld": "Arithmetic",
+    "britannica": "topic/arithmetic"
+  },
+  "Atmospheric_chemistry": {
+    "simple": "Atmospheric chemistry"
+  },
+  "Bacteriology": {
+    "simple": "Bacteriology",
+    "britannica": "science/bacteriology"
+  },
+  "Bellman%E2%80%93Ford_algorithm": {
+    "simple": "Bellman–Ford algorithm"
+  },
+  "Big_Bang": {
+    "simple": "Big Bang",
+    "britannica": "topic/big-bang-model"
+  },
+  "Binary_heap": {
+    "mathworld": "Heap"
+  },
+  "Binary_tree": {
+    "simple": "Binary tree",
+    "eom": "Binary_tree",
+    "mathworld": "BinaryTree"
+  },
+  "Biochemical_engineering": {
+    "britannica": "technology/biochemical-engineering"
+  },
+  "Biochemistry": {
+    "simple": "Biochemistry",
+    "britannica": "science/biochemistry"
+  },
+  "Bioinformatics": {
+    "simple": "Bioinformatics",
+    "britannica": "science/bioinformatics"
+  },
+  "Biology": {
+    "simple": "Biology",
+    "britannica": "science/biology"
+  },
+  "Biomaterial": {
+    "britannica": "topic/biomaterials"
+  },
+  "Biomedical_engineering": {
+    "simple": "Biomedical engineering",
+    "britannica": "topic/medical-engineering"
+  },
+  "Bioorganic_chemistry": {
+    "simple": "Bioorganic chemistry"
+  },
+  "Book": {
+    "simple": "Book",
+    "britannica": "topic/book-publication"
+  },
+  "Boolean_algebra_(structure)": {
+    "mathworld": "BooleanAlgebra",
+    "sep": "boolalg-math"
+  },
+  "Boolean_data_type": {
+    "simple": "Boolean data type"
+  },
+  "Botany": {
+    "simple": "Botany",
+    "britannica": "science/botany"
+  },
+  "Breadth-first_search": {
+    "simple": "Breadth-first search"
+  },
+  "Bubble_sort": {
+    "simple": "Bubble sort"
+  },
+  "Calculus": {
+    "simple": "Calculus",
+    "eom": "Calculus",
+    "mathworld": "Calculus",
+    "britannica": "topic/calculus-mathematics"
+  },
+  "Cell_biology": {
+    "simple": "Cell biology",
+    "britannica": "science/cytology"
+  },
+  "Cell_cycle": {
+    "simple": "Cell cycle",
+    "britannica": "science/cell-cycle"
+  },
+  "Cell_theory": {
+    "simple": "Cell theory",
+    "britannica": "science/cell-theory"
+  },
+  "Character_(computing)": {
+    "simple": "Character (computing)"
+  },
+  "Chemical_engineering": {
+    "simple": "Chemical engineering",
+    "britannica": "technology/chemical-engineering"
+  },
+  "Chemical_thermodynamics": {
+    "britannica": "topic/chemical-thermodynamics"
+  },
+  "Chemistry": {
+    "simple": "Chemistry",
+    "britannica": "science/chemistry"
+  },
+  "Chromatography": {
+    "simple": "Chromatography",
+    "britannica": "science/chromatography"
+  },
+  "Civil_engineering": {
+    "simple": "Civil engineering",
+    "britannica": "technology/civil-engineering"
+  },
+  "Classical_antiquity": {
+    "simple": "Classical antiquity",
+    "britannica": "topic/Classical-period-Greek-history"
+  },
+  "Classical_mechanics": {
+    "simple": "Classical mechanics",
+    "britannica": "science/classical-mechanics"
+  },
+  "Classical_physics": {
+    "simple": "Classical physics"
+  },
+  "Cluster_analysis": {
+    "simple": "Cluster analysis",
+    "mathworld": "ClusterAnalysis",
+    "britannica": "topic/cluster-analysis"
+  },
+  "Coefficient_of_determination": {
+    "britannica": "science/coefficient-of-determination"
+  },
+  "Cold_War": {
+    "simple": "Cold War",
+    "britannica": "event/Cold-War"
+  },
+  "Combinatorial_optimization": {
+    "simple": "Combinatorial optimization"
+  },
+  "Combinatorics": {
+    "simple": "Combinatorics",
+    "mathworld": "Combinatorics",
+    "britannica": "topic/combinatorics"
+  },
+  "Complex_analysis": {
+    "simple": "Complex analysis",
+    "mathworld": "ComplexAnalysis",
+    "britannica": "topic/complex-analysis"
+  },
+  "Computability_theory": {
+    "simple": "Computability theory"
+  },
+  "Computational_chemistry": {
+    "simple": "Computational chemistry"
+  },
+  "Computer_science": {
+    "simple": "Computer science",
+    "britannica": "topic/computer-science"
+  },
+  "Conservation_biology": {
+    "simple": "Conservation biology",
+    "britannica": "topic/conservation-biology",
+    "sep": "conservation-biology"
+  },
+  "Control_engineering": {
+    "simple": "Control engineering"
+  },
+  "Convolutional_neural_network": {
+    "simple": "Convolutional neural network"
+  },
+  "Coordination_complex": {
+    "simple": "Coordination complex",
+    "britannica": "science/complex-ion"
+  },
+  "Corrosion": {
+    "simple": "Corrosion",
+    "britannica": "science/corrosion"
+  },
+  "Cosmology": {
+    "simple": "Cosmology",
+    "britannica": "science/cosmology-astronomy"
+  },
+  "Crystallography": {
+    "simple": "Crystallography",
+    "britannica": "science/crystallography"
+  },
+  "Dark_matter": {
+    "simple": "Dark matter",
+    "britannica": "science/dark-matter"
+  },
+  "Data_compression": {
+    "simple": "Data compression",
+    "britannica": "technology/data-compression"
+  },
+  "Data_Encryption_Standard": {
+    "simple": "Data Encryption Standard",
+    "britannica": "topic/Data-Encryption-Standard"
+  },
+  "Data_structure": {
+    "simple": "Data structure",
+    "mathworld": "DataStructure",
+    "britannica": "technology/data-structure"
+  },
+  "Deep_learning": {
+    "simple": "Deep learning"
+  },
+  "Depth-first_search": {
+    "simple": "Depth-first search",
+    "eom": "Depth-first_search",
+    "mathworld": "Depth-FirstTraversal"
+  },
+  "Descriptive_statistics": {
+    "simple": "Descriptive statistics",
+    "britannica": "science/descriptive-statistics"
+  },
+  "Differential_calculus": {
+    "simple": "Differential calculus",
+    "mathworld": "DifferentialCalculus",
+    "britannica": "topic/differential-calculus"
+  },
+  "Differential_geometry": {
+    "simple": "Differential geometry",
+    "eom": "Differential_geometry",
+    "mathworld": "DifferentialGeometry",
+    "britannica": "topic/differential-geometry"
+  },
+  "Differential_topology": {
+    "eom": "Differential_topology",
+    "mathworld": "DifferentialTopology",
+    "britannica": "topic/differential-topology"
+  },
+  "Dijkstra%27s_algorithm": {
+    "simple": "Dijkstra's algorithm",
+    "mathworld": "DijkstrasAlgorithm"
+  },
+  "Directed_graph": {
+    "simple": "Directed graph",
+    "eom": "Graph,_oriented",
+    "mathworld": "DirectedGraph",
+    "britannica": "topic/directed-graph"
+  },
+  "Division_(mathematics)": {
+    "simple": "Division (mathematics)",
+    "eom": "Division",
+    "mathworld": "Division",
+    "britannica": "topic/division-mathematics"
+  },
+  "DNA_replication": {
+    "simple": "DNA replication"
+  },
+  "Dynamic_programming": {
+    "simple": "Dynamic programming"
+  },
+  "Early_Middle_Ages": {
+    "simple": "Early Middle Ages"
+  },
+  "Early_modern_period": {
+    "simple": "Early modern period"
+  },
+  "Ecology": {
+    "simple": "Ecology",
+    "britannica": "science/ecology",
+    "sep": "ecology"
+  },
+  "Ecosystem_ecology": {
+    "britannica": "topic/ecosystem-ecology"
+  },
+  "Electrical_engineering": {
+    "simple": "Electrical engineering",
+    "britannica": "technology/electrical-and-electronics-engineering"
+  },
+  "Electroanalytical_methods": {
+    "britannica": "science/electrochemical-analysis"
+  },
+  "Electrochemical_cell": {
+    "simple": "Electrical cell"
+  },
+  "Electrochemistry": {
+    "simple": "Electrochemistry",
+    "britannica": "science/electrochemistry"
+  },
+  "Electromagnetism": {
+    "simple": "Electromagnetism",
+    "britannica": "science/electromagnetism"
+  },
+  "Electronics": {
+    "simple": "Electronics",
+    "britannica": "technology/electronics"
+  },
+  "Electrostatics": {
+    "simple": "Electrostatics",
+    "britannica": "science/electrostatics"
+  },
+  "Elementary_algebra": {
+    "simple": "Elementary algebra",
+    "britannica": "topic/elementary-algebra"
+  },
+  "Engineering": {
+    "simple": "Engineering",
+    "britannica": "technology/engineering"
+  },
+  "Entomology": {
+    "simple": "Entomology",
+    "britannica": "science/entomology"
+  },
+  "Environmental_chemistry": {
+    "simple": "Environmental chemistry"
+  },
+  "Environmental_engineering": {
+    "britannica": "technology/environmental-engineering"
+  },
+  "Epigenetics": {
+    "simple": "Epigenetics",
+    "britannica": "science/epigenetics"
+  },
+  "Ethology": {
+    "simple": "Ethology",
+    "britannica": "science/ethology"
+  },
+  "Euclidean_geometry": {
+    "simple": "Euclidean geometry",
+    "mathworld": "EuclideanGeometry",
+    "britannica": "topic/Euclidean-geometry"
+  },
+  "Evolutionary_biology": {
+    "simple": "Evolutionary biology"
+  },
+  "Evolutionary_developmental_biology": {
+    "simple": "Evolutionary developmental biology",
+    "britannica": "topic/evo-devo"
+  },
+  "Experimental_physics": {
+    "simple": "Experimental physics"
+  },
+  "Fast_Fourier_transform": {
+    "mathworld": "FastFourierTransform",
+    "britannica": "topic/fast-Fourier-transform"
+  },
+  "Floating-point_arithmetic": {
+    "simple": "Floating point",
+    "mathworld": "Floating-PointNumber",
+    "britannica": "topic/floating-point-calculation"
+  },
+  "Fluid_mechanics": {
+    "simple": "Fluid mechanics",
+    "britannica": "science/fluid-mechanics"
+  },
+  "Functional_analysis": {
+    "simple": "Functional analysis",
+    "mathworld": "FunctionalAnalysis",
+    "britannica": "topic/functional-analysis-mathematics"
+  },
+  "Gaussian_elimination": {
+    "simple": "Gaussian elimination",
+    "mathworld": "GaussianElimination"
+  },
+  "Gene_expression": {
+    "simple": "Gene expression",
+    "britannica": "science/genetic-expression"
+  },
+  "General_relativity": {
+    "simple": "General relativity",
+    "britannica": "science/general-relativity"
+  },
+  "Generative_adversarial_network": {
+    "simple": "Generative adversarial network"
+  },
+  "Generative_model": {
+    "simple": "Generative model"
+  },
+  "Genetic_algorithm": {
+    "simple": "Genetic algorithm",
+    "britannica": "technology/genetic-algorithm"
+  },
+  "Genetics": {
+    "simple": "Genetics",
+    "britannica": "science/genetics",
+    "sep": "genetics"
+  },
+  "Genomics": {
+    "simple": "Genomics",
+    "britannica": "science/genomics"
+  },
+  "Geometric_topology": {
+    "simple": "Geometric topology"
+  },
+  "Geometrical_optics": {
+    "britannica": "science/geometrical-optics"
+  },
+  "Geometry": {
+    "simple": "Geometry",
+    "britannica": "topic/geometry"
+  },
+  "Geotechnical_engineering": {
+    "simple": "Geotechnical engineering"
+  },
+  "Graph_theory": {
+    "simple": "Graph theory",
+    "mathworld": "GraphTheory",
+    "britannica": "topic/graph-theory"
+  },
+  "Harmonic_analysis": {
+    "simple": "Harmonic analysis",
+    "eom": "Harmonic_analysis",
+    "mathworld": "HarmonicAnalysis",
+    "britannica": "topic/harmonic-analysis"
+  },
+  "Hash_table": {
+    "simple": "Hash table",
+    "mathworld": "HashTable"
+  },
+  "Heap_(data_structure)": {
+    "simple": "Heap (data structure)",
+    "mathworld": "Heap"
+  },
+  "Heapsort": {
+    "simple": "Heapsort",
+    "mathworld": "Heapsort"
+  },
+  "Herpetology": {
+    "simple": "Herpetology",
+    "britannica": "science/herpetology"
+  },
+  "High_Middle_Ages": {
+    "simple": "High Middle Ages"
+  },
+  "History": {
+    "simple": "History"
+  },
+  "Huffman_coding": {
+    "simple": "Huffman coding",
+    "mathworld": "HuffmanCoding",
+    "britannica": "topic/Huffman-encoding"
+  },
+  "Hydrocarbon": {
+    "simple": "Hydrocarbon",
+    "britannica": "science/hydrocarbon"
+  },
+  "Industrial_Revolution": {
+    "simple": "Industrial Revolution",
+    "britannica": "event/Industrial-Revolution"
+  },
+  "Inorganic_chemistry": {
+    "simple": "Inorganic chemistry",
+    "britannica": "science/inorganic-chemistry"
+  },
+  "Integer_(computer_science)": {
+    "simple": "Long integer"
+  },
+  "Integral_calculus": {
+    "mathworld": "IntegralCalculus",
+    "britannica": "topic/integral-calculus"
+  },
+  "Iron_Age": {
+    "simple": "Iron Age",
+    "britannica": "event/Iron-Age"
+  },
+  "JPEG": {
+    "simple": "JPEG",
+    "britannica": "technology/JPEG"
+  },
+  "Large_Hadron_Collider": {
+    "simple": "Large Hadron Collider",
+    "britannica": "technology/Large-Hadron-Collider"
+  },
+  "Linear_algebra": {
+    "simple": "Linear algebra",
+    "eom": "Linear_algebra",
+    "mathworld": "LinearAlgebra",
+    "britannica": "topic/linear-algebra"
+  },
+  "Linear_programming": {
+    "simple": "Linear programming",
+    "eom": "Linear_programming",
+    "mathworld": "LinearProgramming",
+    "britannica": "topic/linear-programming-mathematics"
+  },
+  "Linear_regression": {
+    "simple": "Linear regression",
+    "eom": "Linear_regression",
+    "mathworld": "LinearRegression"
+  },
+  "Linked_list": {
+    "simple": "Linked list"
+  },
+  "List_(abstract_data_type)": {
+    "mathworld": "List",
+    "britannica": "topic/list"
+  },
+  "Logistic_regression": {
+    "simple": "Logistic regression"
+  },
+  "Lossless_compression": {
+    "simple": "Lossless data compression"
+  },
+  "Lossy_compression": {
+    "simple": "Lossy compression",
+    "britannica": "topic/lossy-data-compression"
+  },
+  "LZ77_and_LZ78": {
+    "simple": "LZ77 and LZ78"
+  },
+  "M-theory": {
+    "simple": "M-theory",
+    "britannica": "topic/M-theory"
+  },
+  "Machine_learning": {
+    "simple": "Machine learning",
+    "britannica": "technology/machine-learning"
+  },
+  "Magnetostatics": {
+    "simple": "Magnetostatics",
+    "britannica": "science/magnetostatics"
+  },
+  "Mass_spectrometry": {
+    "simple": "Mass spectrometry",
+    "britannica": "science/mass-spectrometry"
+  },
+  "Materials_science": {
+    "simple": "Materials science",
+    "britannica": "technology/materials-science"
+  },
+  "Mathematical_analysis": {
+    "simple": "Mathematical analysis",
+    "mathworld": "Analysis",
+    "britannica": "topic/analysis-mathematics"
+  },
+  "Mathematical_logic": {
+    "simple": "Mathematical logic",
+    "britannica": "topic/formal-logic"
+  },
+  "Mathematical_physics": {
+    "simple": "Mathematical physics",
+    "eom": "Mathematical_physics",
+    "britannica": "topic/mathematical-physics"
+  },
+  "Mathematics": {
+    "simple": "Mathematics",
+    "eom": "Mathematics",
+    "mathworld": "Mathematics",
+    "britannica": "science/mathematics"
+  },
+  "Mean_squared_error": {
+    "britannica": "science/mean-square-due-to-error"
+  },
+  "Mechanical_engineering": {
+    "simple": "Mechanical engineering",
+    "britannica": "technology/mechanical-engineering"
+  },
+  "Mechatronics": {
+    "simple": "Mechatronics engineering"
+  },
+  "Medical_imaging": {
+    "simple": "Medical imaging"
+  },
+  "Medical_physics": {
+    "simple": "Medical physics"
+  },
+  "Medicinal_chemistry": {
+    "simple": "Pharmaceutical chemistry",
+    "britannica": "topic/medical-chemistry"
+  },
+  "Merge_sort": {
+    "simple": "Merge sort",
+    "mathworld": "MergeSort"
+  },
+  "Mesolithic": {
+    "simple": "Mesolithic",
+    "britannica": "event/Mesolithic-Period"
+  },
+  "Metabolism": {
+    "simple": "Metabolism",
+    "britannica": "science/metabolism"
+  },
+  "Metalloid": {
+    "simple": "Metalloid",
+    "britannica": "science/metalloid"
+  },
+  "Microbiology": {
+    "simple": "Microbiology",
+    "britannica": "science/microbiology"
+  },
+  "Model_theory": {
+    "eom": "Model_theory",
+    "mathworld": "ModelTheory",
+    "britannica": "topic/model-theory",
+    "sep": "model-theory"
+  },
+  "Molecular_biology": {
+    "simple": "Molecular biology",
+    "britannica": "science/molecular-biology",
+    "sep": "molecular-biology"
+  },
+  "Molecular_genetics": {
+    "britannica": "science/molecular-genetics",
+    "sep": "molecular-genetics"
+  },
+  "MP3": {
+    "simple": "MP3",
+    "britannica": "technology/MP3"
+  },
+  "Multiplication": {
+    "simple": "Multiplication",
+    "eom": "Multiplication",
+    "mathworld": "Multiplication",
+    "britannica": "topic/multiplication"
+  },
+  "Multivariable_calculus": {
+    "simple": "Multivariable calculus",
+    "mathworld": "MultivariableCalculus"
+  },
+  "Mycology": {
+    "simple": "Mycology",
+    "britannica": "science/mycology"
+  },
+  "Nanotechnology": {
+    "simple": "Nanotechnology",
+    "britannica": "technology/nanotechnology"
+  },
+  "Natural_science": {
+    "simple": "Natural science"
+  },
+  "Natural_selection": {
+    "simple": "Natural selection",
+    "britannica": "science/natural-selection",
+    "sep": "natural-selection"
+  },
+  "Neolithic": {
+    "simple": "Neolithic",
+    "britannica": "event/Neolithic-Period"
+  },
+  "Neurochemistry": {
+    "britannica": "topic/neurochemistry"
+  },
+  "Neurotransmitter": {
+    "simple": "Neurotransmitter",
+    "britannica": "science/neurotransmitter"
+  },
+  "Newton%27s_method": {
+    "simple": "Newton's method",
+    "mathworld": "NewtonsMethod",
+    "britannica": "topic/Newtons-iterative-method"
+  },
+  "Non-Euclidean_geometry": {
+    "simple": "Non-Euclidean geometry",
+    "mathworld": "Non-EuclideanGeometry",
+    "britannica": "topic/non-Euclidean-geometry"
+  },
+  "Nuclear_chemistry": {
+    "simple": "Nuclear chemistry"
+  },
+  "Nuclear_physics": {
+    "simple": "Nuclear physics",
+    "britannica": "science/nuclear-physics"
+  },
+  "Number_theory": {
+    "simple": "Number theory",
+    "mathworld": "NumberTheory",
+    "britannica": "topic/number-theory"
+  },
+  "Numerical_analysis": {
+    "simple": "Numerical analysis",
+    "britannica": "topic/numerical-analysis"
+  },
+  "Observational_astronomy": {
+    "simple": "Observational astronomy"
+  },
+  "Operations_research": {
+    "simple": "Operations research",
+    "mathworld": "OperationsResearch",
+    "britannica": "topic/operations-research"
+  },
+  "Optics": {
+    "simple": "Optics",
+    "britannica": "science/optics"
+  },
+  "Organic_chemistry": {
+    "simple": "Organic chemistry",
+    "britannica": "science/organic-chemistry"
+  },
+  "Paleolithic": {
+    "simple": "Palaeolithic",
+    "britannica": "event/Paleolithic-Period"
+  },
+  "Parasitology": {
+    "britannica": "science/parasitology"
+  },
+  "Particle_accelerator": {
+    "simple": "Particle accelerator",
+    "britannica": "technology/particle-accelerator"
+  },
+  "Particle_physics": {
+    "simple": "Particle physics",
+    "britannica": "science/particle-physics"
+  },
+  "Pharmacokinetics": {
+    "simple": "Pharmacokinetics"
+  },
+  "Pharmacology": {
+    "simple": "Pharmacology",
+    "britannica": "science/pharmacology"
+  },
+  "Photocatalysis": {
+    "simple": "Photocatalysis",
+    "britannica": "topic/photocatalyst"
+  },
+  "Photochemistry": {
+    "simple": "Photochemistry",
+    "britannica": "science/photochemistry"
+  },
+  "Phylogenetics": {
+    "simple": "Phylogeny",
+    "britannica": "topic/phylogenetics"
+  },
+  "Physical_chemistry": {
+    "simple": "Physical chemistry",
+    "britannica": "science/physical-chemistry"
+  },
+  "Physics": {
+    "simple": "Physics",
+    "britannica": "science/physics-science"
+  },
+  "Physiology": {
+    "simple": "Physiology",
+    "britannica": "science/physiology"
+  },
+  "Phytogeography": {
+    "britannica": "science/phytogeography"
+  },
+  "Plant_anatomy": {
+    "simple": "Plant anatomy"
+  },
+  "Plant_physiology": {
+    "simple": "Plant physiology"
+  },
+  "Polymer": {
+    "simple": "Polymer",
+    "britannica": "science/polymer"
+  },
+  "Population_ecology": {
+    "britannica": "science/population-ecology"
+  },
+  "Population_genetics": {
+    "simple": "Population genetics",
+    "britannica": "science/population-genetics",
+    "sep": "population-genetics"
+  },
+  "Prehistory": {
+    "simple": "Prehistory"
+  },
+  "Prime_number": {
+    "simple": "Prime number",
+    "eom": "Prime_number",
+    "mathworld": "PrimeNumber",
+    "britannica": "topic/prime-number"
+  },
+  "Priority_queue": {
+    "mathworld": "PriorityQueue"
+  },
+  "Probability_theory": {
+    "simple": "Probability theory",
+    "britannica": "topic/probability-theory"
+  },
+  "Proof_theory": {
+    "mathworld": "ProofTheory",
+    "sep": "proof-theory"
+  },
+  "Protein_biosynthesis": {
+    "simple": "Protein biosynthesis"
+  },
+  "Public-key_cryptography": {
+    "simple": "Public-key cryptography",
+    "mathworld": "Public-KeyCryptography",
+    "britannica": "topic/public-key-cryptography"
+  },
+  "Pure_mathematics": {
+    "simple": "Pure mathematics",
+    "mathworld": "PureMathematics"
+  },
+  "Quantum_field_theory": {
+    "britannica": "science/quantum-field-theory",
+    "sep": "quantum-field-theory"
+  },
+  "Quantum_mechanics": {
+    "simple": "Quantum mechanics",
+    "britannica": "science/quantum-mechanics-physics",
+    "sep": "qm"
+  },
+  "Queue_(abstract_data_type)": {
+    "simple": "Queue (abstract data type)",
+    "mathworld": "Queue"
+  },
+  "Quicksort": {
+    "simple": "Quicksort",
+    "mathworld": "Quicksort"
+  },
+  "Radiation_therapy": {
+    "simple": "Radiation therapy",
+    "britannica": "topic/radiation-therapy"
+  },
+  "Radiopharmaceutical": {
+    "britannica": "topic/radiopharmaceutical"
+  },
+  "Real_analysis": {
+    "simple": "Real analysis",
+    "mathworld": "RealAnalysis",
+    "britannica": "topic/real-analysis"
+  },
+  "Recurrent_neural_network": {
+    "simple": "Recurrent neural network"
+  },
+  "Red%E2%80%93black_tree": {
+    "mathworld": "Red-BlackTree"
+  },
+  "Regression_analysis": {
+    "simple": "Regression analysis",
+    "britannica": "science/regression-analysis"
+  },
+  "Reinforcement_learning": {
+    "simple": "Reinforcement learning"
+  },
+  "Relativity": {
+    "simple": "Relativity"
+  },
+  "Renaissance": {
+    "simple": "Renaissance",
+    "britannica": "event/Renaissance"
+  },
+  "Robotics": {
+    "simple": "Robotics",
+    "eom": "Robotics,_mathematical_problems_in",
+    "britannica": "technology/robotics"
+  },
+  "Schr%C3%B6dinger_equation": {
+    "simple": "Schrödinger equation",
+    "mathworld": "SchroedingerEquation",
+    "britannica": "science/Schrodinger-equation"
+  },
+  "Science": {
+    "simple": "Science",
+    "britannica": "topic/science",
+    "sep": "chinese-phil-science"
+  },
+  "Search_algorithm": {
+    "simple": "Search algorithm"
+  },
+  "Set_theory": {
+    "simple": "Set theory",
+    "eom": "Set_theory",
+    "mathworld": "SetTheory",
+    "britannica": "topic/set-theory",
+    "sep": "set-theory"
+  },
+  "Signal_processing": {
+    "simple": "Signal processing",
+    "britannica": "technology/signal-processing"
+  },
+  "Signal_transduction": {
+    "simple": "Signal transduction",
+    "britannica": "topic/signal-transduction"
+  },
+  "Simulated_annealing": {
+    "mathworld": "SimulatedAnnealing"
+  },
+  "Software_development": {
+    "simple": "Software development"
+  },
+  "Software_engineering": {
+    "simple": "Software engineering",
+    "britannica": "topic/software-engineering"
+  },
+  "Software_testing": {
+    "simple": "Software testing",
+    "britannica": "technology/testing-technology"
+  },
+  "Solid_mechanics": {
+    "simple": "Solid mechanics",
+    "britannica": "science/mechanics-of-solids"
+  },
+  "Sorting_algorithm": {
+    "simple": "Sorting algorithm",
+    "mathworld": "Sorting"
+  },
+  "Special_relativity": {
+    "simple": "Special relativity",
+    "britannica": "science/special-relativity"
+  },
+  "Speciation": {
+    "simple": "Speciation",
+    "britannica": "science/speciation"
+  },
+  "Spectroscopy": {
+    "simple": "Spectroscopy",
+    "britannica": "science/spectroscopy"
+  },
+  "Stack_(abstract_data_type)": {
+    "simple": "Stack (data structure)",
+    "mathworld": "Stack"
+  },
+  "Standard_Model": {
+    "simple": "Standard Model",
+    "britannica": "science/Standard-Model"
+  },
+  "Statistical_inference": {
+    "simple": "Inference (statistics)",
+    "britannica": "science/inference-statistics"
+  },
+  "Statistics": {
+    "simple": "Statistics",
+    "mathworld": "Statistics",
+    "britannica": "science/statistics"
+  },
+  "Stochastic_process": {
+    "simple": "Stochastic process",
+    "mathworld": "StochasticProcess",
+    "britannica": "topic/stochastic-process"
+  },
+  "String_(computer_science)": {
+    "mathworld": "String"
+  },
+  "String_theory": {
+    "simple": "String theory",
+    "britannica": "science/string-theory"
+  },
+  "Structural_engineering": {
+    "simple": "Structural engineering",
+    "britannica": "technology/structural-engineering"
+  },
+  "Subtraction": {
+    "simple": "Subtraction",
+    "mathworld": "Subtraction",
+    "britannica": "topic/subtraction"
+  },
+  "Supervised_learning": {
+    "simple": "Supervised learning"
+  },
+  "Symmetric-key_algorithm": {
+    "simple": "Symmetric-key algorithm"
+  },
+  "Systems_engineering": {
+    "simple": "Systems engineering",
+    "britannica": "topic/systems-engineering"
+  },
+  "Technology": {
+    "simple": "Technology",
+    "britannica": "topic/technology"
+  },
+  "Telescope": {
+    "simple": "Telescope",
+    "britannica": "science/telescope"
+  },
+  "Theoretical_chemistry": {
+    "simple": "Theoretical chemistry",
+    "britannica": "science/theoretical-chemistry"
+  },
+  "Thermodynamics": {
+    "simple": "Thermodynamics",
+    "eom": "Thermodynamics,_mathematical_problems_in",
+    "britannica": "science/thermodynamics"
+  },
+  "Topological_group": {
+    "eom": "Topological_group",
+    "mathworld": "TopologicalGroup"
+  },
+  "Topology": {
+    "simple": "Topology",
+    "mathworld": "Topology",
+    "britannica": "topic/topology"
+  },
+  "Transportation_engineering": {
+    "simple": "Transport engineering"
+  },
+  "Unsupervised_learning": {
+    "simple": "Unsupervised learning"
+  },
+  "Variational_autoencoder": {
+    "simple": "Variational autoencoder"
+  },
+  "Vector_calculus": {
+    "simple": "Vector calculus",
+    "eom": "Vector_calculus",
+    "britannica": "topic/vector-analysis"
+  },
+  "Vibration": {
+    "simple": "Vibration",
+    "britannica": "science/vibration"
+  },
+  "Virology": {
+    "simple": "Virology",
+    "britannica": "science/virology"
+  },
+  "Waste_management": {
+    "britannica": "technology/waste-disposal-system"
+  },
+  "Water_treatment": {
+    "simple": "Water treatment"
+  },
+  "Website": {
+    "simple": "Website",
+    "britannica": "topic/Web-site"
+  },
+  "World_War_I": {
+    "simple": "World War I",
+    "britannica": "event/World-War-I"
+  },
+  "World_War_II": {
+    "simple": "World War II",
+    "britannica": "event/World-War-II"
+  },
+  "Zoology": {
+    "simple": "Zoology",
+    "britannica": "science/zoology"
+  }
+}
