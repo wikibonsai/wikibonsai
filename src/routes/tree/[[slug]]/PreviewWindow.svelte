@@ -1,5 +1,6 @@
 <script lang="ts">
   import { URL_GERMINATOR } from '$lib/util/const';
+  import { WIKIPEDIA_HOST } from '$lib/util/encyclopedia';
   import Loader from '$lib/components/element/Loader.svelte';
 
   let isLoading: boolean = true;
@@ -12,10 +13,11 @@
     if (!link) return;
     const currentOrigin: string = window.location.origin;
     const linkOrigin: string = new URL(link.href).origin;
-    // if external link, open in iframe
+    // if external link, open in iframe (wikipedia concept links belong to ConceptCard)
     if ((link instanceof HTMLAnchorElement)
       && (linkOrigin !== currentOrigin)
       && (link.href !== URL_GERMINATOR)
+      && (new URL(link.href).hostname !== WIKIPEDIA_HOST)
     ) {
       event.preventDefault();
       url = link.href;

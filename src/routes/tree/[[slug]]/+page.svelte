@@ -2,11 +2,13 @@
   import type { PageData } from './$types'
   import { page } from '$app/stores';
   import { ROUTE_ROOT, ROUTE_TREE, URL_GERMINATOR } from '$lib/util/const';
+  import { TREE_ENCYCLOPEDIAS } from '$lib/data/tree-encyclopedias';
   import { goTo } from '$lib/util/url';
   import { resultMkmp } from '$lib/util/store';
   import HamburgerMenu from '$lib/components/component/HamburgerMenu.svelte';
   import MarkMap from '$lib/components/component/MarkMap.svelte';
   import Theme from '$lib/components/element/Theme.svelte';
+  import ConceptCard from './ConceptCard.svelte';
   import PreviewWindow from './PreviewWindow.svelte';
 
   export let data: PageData;
@@ -33,6 +35,7 @@
         }}
          height={100}
          width={100} />
+  <ConceptCard boundEncyclopediaId={TREE_ENCYCLOPEDIAS[data.tree.fname]} />
   <PreviewWindow bind:this={windowComponent}
           on:close={() => (windowComponent.show = false)} />
   <span class="grow-your-own">
