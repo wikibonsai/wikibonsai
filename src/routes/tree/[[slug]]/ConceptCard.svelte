@@ -157,7 +157,7 @@
 
   .chip {
     align-items: center;
-    border: 1px solid color-mix(in srgb, var(--text-color) 45%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-color) 25%, transparent);
     border-radius: 10px;
     color: var(--text-color);
     display: inline-flex;
