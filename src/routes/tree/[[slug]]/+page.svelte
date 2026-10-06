@@ -138,11 +138,16 @@
     }
 
     .cvg-legend {
-      align-items: center;
+      align-items: flex-end;
       color: var(--text-color);
       display: flex;
+      flex-direction: column;
       font-size: 0.7rem;
-      gap: 0.6rem;
+      gap: 0.4rem;
+      /* stacked beneath the pinned theme icon (top 20px right 20px) */
+      position: absolute;
+      right: 20px;
+      top: 60px;
     }
   }
 </style>

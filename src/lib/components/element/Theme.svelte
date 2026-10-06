@@ -1,6 +1,8 @@
 <script lang='ts'>
   import { onMount } from 'svelte';
   import { isDark, theme } from '$lib/util/store';
+  import ThemeMoonIcon from '$lib/components/icons/ThemeMoonIcon.svelte';
+  import ThemeSunIcon from '$lib/components/icons/ThemeSunIcon.svelte';
 
   export let pin: boolean = false;
 
@@ -40,8 +42,9 @@
 
 <button id="colorsButton"
         class="colors-button img-btn {pin ? 'absolute-position' : 'flex-friendly'}"
+        aria-label="Toggle theme"
         on:click={toggleTheme}>
-  {$isDark ? '🌘' : '☀️'}
+  {#if $isDark}<ThemeMoonIcon />{:else}<ThemeSunIcon />{/if}
 </button>
 
 <style>
@@ -53,12 +56,23 @@
 
   .colors-button {
     cursor: pointer;
-    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 1.3rem;                    /* sizes the 1em icon */
+    line-height: 0;
+    color: var(--accent-text-color);
+    transition: color 0.2s ease;
   }
 
+  .colors-button:hover { color: var(--hover-color); }
+
   .flex-friendly {
-    display: flex;
-    align-items: flex-start;
+    display: inline-flex;
+    align-items: center;
     justify-content: flex-end;
   }
 </style>
