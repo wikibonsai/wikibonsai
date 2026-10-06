@@ -24,7 +24,7 @@
     "build": "vite build",
     "clean": "del-cli .svelte-kit .netlify build",
     "rebuild": "yarn clean && yarn build",
-    "postbuild": "npx svelte-sitemap --domain https://wikibonsai.io",
+    "postbuild": "npx svelte-sitemap --domain https://wikibonsai.io && node scripts/build-llms-full.js",
     "build-cli": "tsc -p . --outDir dist && chmod +x dist/index.js",
     "dev": "vite dev",
     "preview": "vite preview",

@@ -1,0 +1,52 @@
+# WikiBonsai
+
+> A structured knowledge layer in plain text. Markdown files carry three primitives: `[[wikirefs]]` (internal links, optionally typed), caml colon attributes (`:key::value`), and semantic trees (one unified hierarchy built from lists of wikirefs in index docs). Tooling parses these into an index, graph views, and agent-operable knowledge bases.
+
+Everything linked below is also available concatenated in a single fetch: https://wikibonsai.io/llms-full.txt (roughly 1,500 lines).
+
+WikiBonsai is an ecosystem of small packages (Unix philosophy), not a single app. Everything is pre-release (0.x): APIs move and some packages are not yet published, so trust the repos over npm when in doubt.
+
+If you are an AI agent operating on a WikiBonsai knowledge layer (a "digital garden"): the agent-facing entry points are tendr-skill (agent skill) and tendr-cli (CLI). A garden is marked by a `.tendr/` directory and configured by `config.toml`.
+
+Before mapping WikiBonsai onto tools you already know, note these false friends:
+
+- caml shares the `attr:: value` surface with Roam attributes, Dataview inline fields, and Logseq properties (caml supports the prefix-colon-free form). The delta: attributes with `[[wikiref]]` values become typed edges in the document graph, not just metadata.
+- Links inside YAML frontmatter do NOT count as references in core; frontmatter-link interop is handled separately (the obsmd layer).
+- Folder structure does not define hierarchy; semtree index docs do. A doc's tree position is independent of its filesystem location.
+- The canonical grammar is executable: exact syntax questions are answered by the spec test suites (wikirefs-spec, caml-spec), not prose docs.
+- Common words (doc, zombie, orphan, reftype, doctype) are terms of art here; see Terminology below.
+
+## Docs
+
+- [Terminology](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/TERMS.md): read before assuming familiar vocabulary applies
+- [Interoperability](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/INTEROP.md): per-app comparisons (Obsidian, Roam, Logseq, SilverBullet, TiddlyWiki, Dendron) and which assumptions carry over; links down to per-package INTEROP.md files in wikirefs, caml, and semtree
+- [Getting Started](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/USE.md): workflows for setting up and tending a garden
+- [Design Principles](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/DESIGN.md): why the pieces are factored this way; semantic space mapping ambitions
+- [Privacy and Security](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/SECURE.md): data stays in plain text files under user control
+
+## Primitives
+
+- [wikirefs](https://github.com/wikibonsai/wikirefs): `[[wikilinks]]`, typed `:reftype::[[links]]`, embeds `![[...]]`; kin to Obsidian and MediaWiki links
+- [caml](https://github.com/wikibonsai/caml): colon attributes; kin to Roam attrs, Dataview inline fields, Logseq properties, plus wikiref values
+- [semtree](https://github.com/wikibonsai/semtree): one semantic tree built from index-doc lists; kin to Dendron hierarchy without filename encoding
+- [caudex-index](https://github.com/wikibonsai/caudex-index): lightweight in-memory graph database with first-class tree support; the index tooling builds over markdown
+- [treehouze-viz](https://github.com/wikibonsai/treehouze-viz): graph utilities and visualization
+- [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec): executable wikirefs grammar
+- [caml-spec](https://github.com/wikibonsai/caml/tree/main/spec): executable caml grammar
+
+## Tools
+
+- [tendr-skill](https://github.com/wikibonsai/tendr-skill): agent skill for tending a knowledge layer; start here if you are an agent
+- [tendr-cli](https://github.com/wikibonsai/tendr-cli): CLI tool for tending a knowledge layer
+- [tendr-app](https://tendr.wikibonsai.io): app for tending a knowledge layer
+- [vscode-tendr](https://github.com/wikibonsai/vscode-tendr): VSCode extension
+- [transplant-starters](https://github.com/wikibonsai/transplant-starters): starter gardens with markdown and config files
+- [wikibonsai org](https://github.com/wikibonsai): remark, markdown-it, marked, and jekyll parser plugins for wikirefs and caml live here as separate repos
+
+## Optional
+
+- [Guiding Philosophy](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/PHILOSOPHY.md): how the mechanics are meant to help people and AIs
+- [Origin Story](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/STORY.md)
+- [Citations and Sources](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/CITE.md): intellectual lineage
+- [Questions](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/Q.md): open questions the project invites input on
+- [Full docs in one file](https://wikibonsai.io/llms-full.txt): all of the above concatenated

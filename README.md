@@ -43,6 +43,7 @@ The documentation in this repository describes the philosophies, mechanics, and 
 - For Dev:
   - [Design Principles][wibomd-doc-design]
   - [Terminology][wibomd-doc-terms]
+  - [Interoperability][wibomd-doc-interop]
   - [Code of Conduct][wibomd-doc-code-of-conduct]
   - [Contributing][wibomd-doc-contributing]
 - For Lore:
@@ -70,16 +71,20 @@ The following links point to repositories of the WikiBonsai project and are orga
     - [tree-trainer][wibomd-repo-tree-trainer]: An AI-powered [tree trainer][demo-tree-trainer] that generates syntax trees for sentence(s).
     - [tendr-skill][wibomd-repo-tendr-skill]: A skill for AI agents to tend their knowledge base.
   - Notes:
+    - [tendr-app][wibomd-tendr-app]: An app for tending a markdown-based WikiBonsai knowledge layer.
+    - [tendr-cli][wibomd-repo-tendr-cli]: A CLI tool for tending a markdown-based WikiBonsai knowledge layer.
     - [vscode-tendr][wibomd-repo-vscode-tendr]: A [VSCode][git-vscode] extension for tending a WikiBonsai digital garden.
-    - [tendr-cli][wibomd-repo-tendr-cli]: A CLI tool for tending a markdown-based WikiBonsai digital garden.
-    - [transplant-starters][wibomd-repo-transplant-starters]: A collection of starter WikiBonsai digital gardens -- includes starter markdown files and config files.
+    - [transplant-starters][wibomd-repo-transplant-starters]: A collection of starter WikiBonsai knowledge layers -- includes starter markdown files and config files.
   - SSG:
     - [jekyll-garden][wibomd-repo-jekyll-garden]: A [jekyll][ssg-jekyll] template that can be imported as a gem or cloned as a template project.
+      - [jekyll-garden-template][wibomd-repo-jekyll-garden-template]: A starter template project for the jekyll-garden theme.
     - [jekyll-bloomz][wibomd-repo-jekyll-bloomz]: An example setup to enable WikiBonsai workflows for a [jekyll][ssg-jekyll]-based statically generated site (SSG).
     - [astro-bloomz][wibomd-repo-astro-bloomz]: An example setup to enable WikiBonsai workflows for an [astro][ssg-astro]-based statically generated site (SSG).
     - [eleventy-bloomz][wibomd-repo-eleventy-bloomz]: An example setup to enable WikiBonsai workflows for [eleventy][ssg-eleventy]-based static site generation (SSG).
 - For Dev:
   - Markdown Parsers:
+    - [marked-caml][wibomd-repo-marked-caml]: A [marked][git-marked] extension to enable `:colon::attributes`.
+    - [marked-wikirefs][wibomd-repo-marked-wikirefs]: A [marked][git-marked] extension to enable `[[wikirefs]]`.
     - [markdown-it-caml][wibomd-repo-markdown-it-caml]: A [markdown-it][git-markdown-it] plugin to enable `:colon::attributes`.
     - [markdown-it-wikirefs][wibomd-repo-markdown-it-wikirefs]: A [markdown-it][git-markdown-it] plugin to enable `[[wikirefs]]`.
     - [remark-caml][wibomd-repo-remark-caml]: A [remark][git-remark] plugin to enable `:colon::attributes`.
@@ -88,13 +93,19 @@ The following links point to repositories of the WikiBonsai project and are orga
     - [jekyll-graph][wibomd-repo-jekyll-graph]: A jekyll plugin to generate graphs of blog content.
     - [jekyll-semtree][wibomd-repo-jekyll-semtree]: A jekyll plugin to generate a semantic tree from index collections.
     - [jekyll-wikirefs][wibomd-repo-jekyll-wikirefs]: A jekyll plugin to enable `[[wikirefs]]`.
+  - Helpers:
+    - [forage-search][wibomd-repo-forage]: A search package for string matching, regex, fuzzy search, across a markdown-based knowledge layer.
+    - [thresh-scan][wibomd-repo-thresh]: A read parser for a markdown-based knowledge layer.
+    - [ripple-sync][wibomd-repo-ripple]: A write planner for a markdown-based knowledge layer.
   - Base:
-    - [almanac][wibomd-repo-almanac]: A type system for markdown-based knowledge.
+    - [almanac-types][wibomd-repo-almanac]: A type system for markdown-based knowledge.
     - [caml][wibomd-repo-caml-mkdn]: Base utilities for Colon Attribute Markup Language (`:colon::attributes`).
-    - [caudex][wibomd-repo-caudex]: An index to cache and store WikiBonsai relationships.
+    - [caudex-index][wibomd-repo-caudex]: An index to cache and store WikiBonsai relationships.
+    - [hue-styles][wibomd-repo-hue]: A package of theme defaults for WikiBonsai solutions.
     - [semtree][wibomd-repo-semtree]: Base utilities for "semantic tree" or "knowledge bonsai" building in markdown.
-    - [treehouze][wibomd-repo-treehouze]: Generalized graph utilities with minor specialized features for visualizing WikiBonsai-enabled markdown-based knowledge collections.
-    - [trug][wibomd-repo-trug]: A config handler for WikiBonsai-style knowledge collections.
+    - [treehouze-viz][wibomd-repo-treehouze]: Generalized graph utilities with minor specialized features for visualizing WikiBonsai-enabled markdown-based knowledge collections.
+    - [trug-config][wibomd-repo-trug]: A config handler for WikiBonsai-style knowledge collections.
+    - [twine-utils][wibomd-repo-twine]: Misc helpers for things like string, file, path, math handling.
     - [wikirefs][wibomd-repo-wikirefs]: Base utilities for internal links (`[[wikirefs]]`).
   - Spec:
     - [caml-spec][wibomd-repo-caml-spec]: Test suite for Colon Attribute Markup Language, CAML, (`:colon::attributes`) specification.
@@ -137,6 +148,7 @@ Here's to making the road ahead a bit smoother for those that follow.
 [wibomd-doc-code-of-conduct]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CODE_OF_CONDUCT.md>
 [wibomd-doc-contributing]: <https://github.com/wikibonsai/wikibonsai/tree/main/CONTRIBUTING.md>
 [wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md>
+[wibomd-doc-interop]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/INTEROP.md>
 [wibomd-doc-design--drilling-down-to-standardization-bedrock]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#drilling-down-to-standardization-bedrock>
 [wibomd-doc-design--semantic-space]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#semantic-space8>
 [wibomd-doc-philosophy]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md>
@@ -148,31 +160,40 @@ Here's to making the road ahead a bit smoother for those that follow.
 
 [wibomd-repo-almanac]: <https://github.com/wikibonsai/almanac>
 [wibomd-repo-astro-bloomz]: <https://github.com/wikibonsai/astro-bloomz>
-[wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml-mkdn>
-[wibomd-repo-caml-spec]: <https://github.com/wikibonsai/caml-mkdn/tree/main/spec>
-[wibomd-repo-caudex]: <https://github.com/wikibonsai/caudex>
+[wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml>
+[wibomd-repo-caml-spec]: <https://github.com/wikibonsai/caml/tree/main/spec>
+[wibomd-repo-caudex]: <https://github.com/wikibonsai/caudex-index>
 [wibomd-repo-eleventy-bloomz]: <https://github.com/wikibonsai/eleventy-bloomz>
-[wibomd-repo-transplant-starters]: <https://github.com/wikibonsai/transplant-starters>
+[wibomd-repo-forage]: <https://github.com/wikibonsai/forage-search>
 [wibomd-repo-germinator]: <https://github.com/wikibonsai/germinator>
+[wibomd-repo-hue]: <https://github.com/wikibonsai/hue-styles>
 [wibomd-repo-jekyll-bloomz]: <https://github.com/wikibonsai/jekyll-bloomz>
 [wibomd-repo-jekyll-graph]: <https://github.com/wikibonsai/jekyll-graph>
 [wibomd-repo-jekyll-semtree]: <https://github.com/wikibonsai/jekyll-semtree>
 [wibomd-repo-jekyll-garden]: <https://github.com/wikibonsai/jekyll-garden>
+[wibomd-repo-jekyll-garden-template]: <https://github.com/wikibonsai/jekyll-garden-template>
 [wibomd-repo-jekyll-wikirefs]: <https://github.com/wikibonsai/jekyll-wikirefs>
+[wibomd-repo-marked-caml]: <https://github.com/wikibonsai/marked-caml>
+[wibomd-repo-marked-wikirefs]: <https://github.com/wikibonsai/marked-wikirefs>
 [wibomd-repo-markdown-it-caml]: <https://github.com/wikibonsai/markdown-it-caml>
 [wibomd-repo-markdown-it-wikirefs]: <https://github.com/wikibonsai/markdown-it-wikirefs>
 [wibomd-repo-remark-caml]: <https://github.com/wikibonsai/remark-caml>
 [wibomd-repo-remark-wikirefs]: <https://github.com/wikibonsai/remark-wikirefs>
+[wibomd-repo-ripple]: <https://github.com/wikibonsai/ripple-sync>
 [wibomd-repo-semtree]: <https://github.com/wikibonsai/semtree>
 [wibomd-repo-semtree-germ]: <https://github.com/wikibonsai/semtree-germ>
-[wibomd-repo-tree-trainer]: <https://github.com/wikibonsai/tree-trainer>
-[wibomd-repo-trug]: <https://github.com/wikibonsai/trug>
 [wibomd-repo-tendr-cli]: <https://github.com/wikibonsai/tendr-cli>
 [wibomd-repo-tendr-skill]: <https://github.com/wikibonsai/tendr-skill>
-[wibomd-repo-treehouze]: <https://github.com/wikibonsai/treehouze>
+[wibomd-repo-thresh]: <https://github.com/wikibonsai/thresh-scan>
+[wibomd-repo-transplant-starters]: <https://github.com/wikibonsai/transplant-starters>
+[wibomd-repo-tree-trainer]: <https://github.com/wikibonsai/tree-trainer>
+[wibomd-repo-treehouze]: <https://github.com/wikibonsai/treehouze-viz>
+[wibomd-repo-trug]: <https://github.com/wikibonsai/trug>
+[wibomd-repo-twine]: <https://github.com/wikibonsai/twine-utils>
 [wibomd-repo-vscode-tendr]: <https://github.com/wikibonsai/vscode-tendr>
 [wibomd-repo-wikirefs]: <https://github.com/wikibonsai/wikirefs>
 [wibomd-repo-wikirefs-spec]: <https://github.com/wikibonsai/wikirefs/tree/main/spec>
 
+[wibomd-tendr-app]: <https://tendr.wikibonsai.io>
 [wibomd-tendr-cli]: <https://npmjs.org/tendr-cli>
 [wibomd-vscode-tendr]: <https://marketplace.visualstudio.com/items?itemName=manunamz.vscode-tendr>
