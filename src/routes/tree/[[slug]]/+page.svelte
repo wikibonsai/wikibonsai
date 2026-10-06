@@ -33,9 +33,13 @@
     </div>
     <span class="cvg-legend">
       {#each legendEncyclopedias as encyclopedia (encyclopedia.id)}
-        <span class="cvg-legend-item">
+        <a class="cvg-legend-item"
+           href={encyclopedia.home}
+           target="_blank"
+           rel="noopener"
+           title={encyclopedia.label}>
           <i class="cvg-dot cvg-{encyclopedia.id}"></i>{encyclopedia.short}
-        </span>
+        </a>
       {/each}
     </span>
     <Theme pin={true}></Theme>
@@ -98,8 +102,14 @@
 
   .cvg-legend-item {
     align-items: center;
+    color: var(--text-color);
     display: flex;
     gap: 3px;
+    text-decoration: none;
+  }
+
+  .cvg-legend-item:hover {
+    color: var(--accent-text-color);
   }
 
   .grow-your-own {
@@ -138,7 +148,7 @@
     }
 
     .cvg-legend {
-      align-items: flex-end;
+      align-items: flex-start;
       color: var(--text-color);
       display: flex;
       flex-direction: column;
