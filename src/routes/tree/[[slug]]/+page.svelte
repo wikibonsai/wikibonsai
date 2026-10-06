@@ -41,6 +41,7 @@
           <i class="cvg-dot cvg-{encyclopedia.id}"></i>{encyclopedia.short}
         </a>
       {/each}
+      <span class="cvg-legend-note">wikipedia + grokipedia<br/>attempted for all concepts</span>
     </span>
     <Theme pin={true}></Theme>
   </div>
@@ -110,6 +111,13 @@
 
   .cvg-legend-item:hover {
     color: var(--accent-text-color);
+  }
+
+  .cvg-legend-note {
+    color: var(--accent-text-color);
+    font-size: 0.65rem;
+    font-style: italic;
+    margin-top: 0.2rem;
   }
 
   .grow-your-own {
