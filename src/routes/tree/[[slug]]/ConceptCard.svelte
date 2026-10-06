@@ -123,7 +123,7 @@
 <style>
   .concept-card {
     position: fixed;
-    z-index: var(--preview-window-z);
+    z-index: var(--markmap-z);
     background-color: var(--accent-color-light);
     border-radius: 10px;
     padding: 10px;
