@@ -124,7 +124,9 @@
   .concept-card {
     position: fixed;
     z-index: var(--popover-z);
-    background-color: var(--accent-color-light);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background-color: var(--box-background);
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
