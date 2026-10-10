@@ -93,6 +93,8 @@ graph TD;
 
 A `zombie` is essentially an abstract document where there is no corresponding file. This allows for behaviors to be filled in where a document is expected, but one does not exist. For example, if `file-a.md` links to `[[file-b]]`, but `file-b.md` does not exist, then WikiBonsai will refer to a zombie document called `file-b` instead in places like the graph or in panels displaying forward or backward references.
 
+A `zombie` is a *docstate*: it describes the document layer. `invalid` is the matching classification at the wikiref layer (the link and render layer). A wikiref whose target resolves to a zombie document is an `invalid` wikiref, so the rendered and live-edited link wear the `invalid` class (`a.wiki.invalid`, `.cm-wikilink-invalid`), colored by the muted `--wb-syntax-invalid` token (distinct from `--wb-syntax-error`, the red danger-state color). A missing `#header` on a *live* document is `invalid` in the same way even though no zombie document exists; there only the fragment is dead. The docstate itself surfaces in the view layer as `--wb-view-zombie` (sourced from `--wb-syntax-invalid`), keeping the `zombie` name where the subject is the document rather than the wikiref. In short: a zombie doc is considered an invalid wikiref, but not every invalid wikiref is a zombie.
+
 ### DocStates
 
 `DocState` stands for "state of a document". While [`dockinds`](#dockinds) describe what a document _is_, `docstates` describe what state a document is _in_ with respect to its relationships in the [tree](#tree) and [web](#web):
