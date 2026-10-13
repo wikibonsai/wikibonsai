@@ -113,6 +113,14 @@ The following links point to repositories of the WikiBonsai project and are orga
 
 </details>
 
+## Contributing
+
+The baseline expectations for `wikibonsai` projects live with the toolchains that enforce them; per-project divergences are noted in each repo's own `CONTRIBUTING.md`. Clone any repo with `git clone https://github.com/wikibonsai/<repo-name>`, then head to the toolchain home for your language:
+
+- node / typescript / javascript, plus the code rules: [`base/soil-kit/README.md`][wibomd-contrib-node]
+- python: [`base/soil-kit/python/README.md`][wibomd-contrib-python]
+- ruby: [`base/soil-kit/ruby/README.md`][wibomd-contrib-ruby]
+
 ## Foreword
 
 Here's to making the road ahead a bit smoother for those that follow.
@@ -146,7 +154,10 @@ Here's to making the road ahead a bit smoother for those that follow.
 [wibomd-doc-cite]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md>
 [wibomd-doc-cite-this]: <https://github.com/wikibonsai/wikibonsai/tree/main/CITATION.bib>
 [wibomd-doc-code-of-conduct]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CODE_OF_CONDUCT.md>
-[wibomd-doc-contributing]: <https://github.com/wikibonsai/wikibonsai/tree/main/CONTRIBUTING.md>
+[wibomd-doc-contributing]: <#contributing>
+[wibomd-contrib-node]: <https://github.com/wikibonsai/soil-kit/tree/main/README.md>
+[wibomd-contrib-python]: <https://github.com/wikibonsai/soil-kit/tree/main/python/README.md>
+[wibomd-contrib-ruby]: <https://github.com/wikibonsai/soil-kit/tree/main/ruby/README.md>
 [wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md>
 [wibomd-doc-interop]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/INTEROP.md>
 [wibomd-doc-design--drilling-down-to-standardization-bedrock]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#drilling-down-to-standardization-bedrock>
