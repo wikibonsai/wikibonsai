@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@wikibonsai/caml": "^0.0.12",
+    "@wikibonsai/hue-styles": "file:../base/hue-styles",
     "@wikibonsai/twine-utils": "^0.0.0",
     "@wikibonsai/wikirefs": "^0.0.14",
     "marked": "^15.0.4",

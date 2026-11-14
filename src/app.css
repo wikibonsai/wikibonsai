@@ -1,4 +1,8 @@
 /* Theme inspired by openclaw.ai: glass surfaces, subtle borders, bioluminescent jungle palette (teal / emerald / blue). */
+/* The palette itself (bg, panels, lines, ink, links, accents, bonsai wood + leaf) is the
+   WikiBonsai BRAND palette, --wb-brand-* from @wikibonsai/hue-styles/brand.css (imported in
+   +layout.svelte): light on :root, dark under html[data-theme='dark']. The blocks below alias
+   the site's own token names onto it; only the non-brand one-offs keep literals. */
 
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -17,10 +21,10 @@
   --footer-z: 2;
 
   /* OpenClaw-like tokens (shared) */
-  --border-subtle: rgba(15, 45, 42, 0.14);
-  --border-accent: rgba(20, 184, 166, 0.35);
-  --surface-card: rgba(255, 255, 255, 0.78);
-  --surface-card-strong: rgba(255, 255, 255, 0.9);
+  --border-subtle: var(--wb-brand-line);
+  --border-accent: var(--wb-brand-line-accent);
+  --surface-card: var(--wb-brand-panel);
+  --surface-card-strong: var(--wb-brand-panel-strong);
   --surface-inset-highlight: rgba(255, 255, 255, 0.45);
   --shadow-accent-soft: rgba(20, 184, 166, 0.18);
   --shadow-accent-mid: rgba(20, 184, 166, 0.28);
@@ -28,62 +32,62 @@
   --glow-blue: rgba(59, 130, 246, 0.12);
 
   /* Legacy aliases — mapped to the new system */
-  --hover-color: #0d9488;
-  --btn-color: #0f766e;
-  --btn-color--hover: #0d9488;
+  --hover-color: var(--wb-brand-accent-hover);
+  --btn-color: var(--wb-brand-accent);
+  --btn-color--hover: var(--wb-brand-accent-hover);
 
-  --text-color: #1a2e2a;
-  --accent-text-color: #4a6670;
+  --text-color: var(--wb-brand-text);
+  --accent-text-color: var(--wb-brand-text-dim);
   --background-color: rgba(252, 254, 253, 0.72);
   --box-background: var(--surface-card-strong);
   --accent-color-light: rgba(204, 251, 241, 0.55);
   --accent-color-dark: rgba(13, 148, 136, 0.22);
-  --textbox-color: #f0fdfa;
-  --link-color: #0f766e;
-  --internal-link-color: #0f766e;
-  --external-link-color: #2563eb;
+  --textbox-color: var(--wb-brand-textbox);
+  --link-color: var(--wb-brand-link);
+  --internal-link-color: var(--wb-brand-link);
+  --external-link-color: var(--wb-brand-link-external);
   /* Bonsai SVG / illustration (warm wood + classic sapling green — matches legacy palette, works with teal UI) */
-  --branch-light: #8c6239;
-  --branch-dark: #36290e;
-  --leaf: #3dbd3d;
-  --dirt: #f7f6eb;
+  --branch-light: var(--wb-brand-branch);
+  --branch-dark: var(--wb-brand-branch-dark);
+  --leaf: var(--wb-brand-leaf);
+  --dirt: var(--wb-brand-dirt);
 
-  --bg-deep: #f6fffc;
+  --bg-deep: var(--wb-brand-bg);
   --page-overlay: rgba(255, 255, 255, 0.5);
 }
 
 html[data-theme='light'] {
-  --border-subtle: rgba(15, 45, 42, 0.14);
-  --border-accent: rgba(20, 184, 166, 0.35);
-  --surface-card: rgba(255, 255, 255, 0.78);
-  --surface-card-strong: rgba(255, 255, 255, 0.9);
+  --border-subtle: var(--wb-brand-line);
+  --border-accent: var(--wb-brand-line-accent);
+  --surface-card: var(--wb-brand-panel);
+  --surface-card-strong: var(--wb-brand-panel-strong);
   --surface-inset-highlight: rgba(255, 255, 255, 0.45);
   --shadow-accent-soft: rgba(20, 184, 166, 0.18);
   --shadow-accent-mid: rgba(20, 184, 166, 0.28);
-  --glow-teal: rgba(45, 212, 191, 0.22);
+  --glow-teal: var(--wb-brand-glow);
   --glow-blue: rgba(59, 130, 246, 0.1);
 
-  --text-color: #1a2e2a;
-  --accent-text-color: #4a6670;
+  --text-color: var(--wb-brand-text);
+  --accent-text-color: var(--wb-brand-text-dim);
   --background-color: rgba(252, 254, 253, 0.72);
   --box-background: var(--surface-card-strong);
   --accent-color-light: rgba(204, 251, 241, 0.55);
   --accent-color-dark: rgba(13, 148, 136, 0.22);
-  --textbox-color: #f0fdfa;
-  --link-color: #0f766e;
-  --internal-link-color: #0f766e;
-  --external-link-color: #2563eb;
+  --textbox-color: var(--wb-brand-textbox);
+  --link-color: var(--wb-brand-link);
+  --internal-link-color: var(--wb-brand-link);
+  --external-link-color: var(--wb-brand-link-external);
   /* Bonsai SVG / illustration (warm wood + classic sapling green — matches legacy palette, works with teal UI) */
-  --branch-light: #8c6239;
-  --branch-dark: #36290e;
-  --leaf: #3dbd3d;
-  --dirt: #f7f6eb;
+  --branch-light: var(--wb-brand-branch);
+  --branch-dark: var(--wb-brand-branch-dark);
+  --leaf: var(--wb-brand-leaf);
+  --dirt: var(--wb-brand-dirt);
 
-  --hover-color: #0d9488;
-  --btn-color: #0f766e;
-  --btn-color--hover: #0d9488;
+  --hover-color: var(--wb-brand-accent-hover);
+  --btn-color: var(--wb-brand-accent);
+  --btn-color--hover: var(--wb-brand-accent-hover);
 
-  --bg-deep: #f6fffc;
+  --bg-deep: var(--wb-brand-bg);
   --page-overlay: rgba(255, 255, 255, 0.5);
 
   /* Landing-page graph palette (WikiBonsaiGraph): light theme only — dark reads the site tokens above.
@@ -97,38 +101,38 @@ html[data-theme='light'] {
 }
 
 html[data-theme='dark'] {
-  --border-subtle: rgba(120, 180, 170, 0.12);
-  --border-accent: rgba(45, 212, 191, 0.32);
-  --surface-card: rgba(8, 18, 22, 0.55);
-  --surface-card-strong: rgba(10, 24, 28, 0.72);
+  --border-subtle: var(--wb-brand-line);
+  --border-accent: var(--wb-brand-line-accent);
+  --surface-card: var(--wb-brand-panel);
+  --surface-card-strong: var(--wb-brand-panel-strong);
   --surface-inset-highlight: rgba(255, 255, 255, 0.06);
   --shadow-accent-soft: rgba(45, 212, 191, 0.14);
   --shadow-accent-mid: rgba(45, 212, 191, 0.24);
-  --glow-teal: rgba(45, 212, 191, 0.28);
+  --glow-teal: var(--wb-brand-glow);
   --glow-blue: rgba(59, 130, 246, 0.14);
 
-  --text-color: #e4f4ef;
-  --accent-text-color: #8aa99e;
+  --text-color: var(--wb-brand-text);
+  --accent-text-color: var(--wb-brand-text-dim);
   --background-color: rgba(5, 12, 14, 0.4);
   --box-background: var(--surface-card-strong);
   --accent-color-light: rgba(45, 212, 191, 0.12);
   --accent-color-dark: rgba(72, 110, 102, 0.35);
-  --textbox-color: #0c1618;
-  --link-color: #5eead4;
-  --internal-link-color: #5eead4;
-  --external-link-color: #7dd3fc;
+  --textbox-color: var(--wb-brand-textbox);
+  --link-color: var(--wb-brand-link);
+  --internal-link-color: var(--wb-brand-link);
+  --external-link-color: var(--wb-brand-link-external);
   /* Bonsai SVG: dark cool bark (espresso / charcoal wood) — enough chroma to read as trunk vs branches vs bg, without tan or neon leaf */
   --branch-light: #454038;
-  --branch-dark: #221c17;
+  --branch-dark: var(--wb-brand-branch-dark);
   /* Canopy green shifted toward --text-color (#e4f4ef): cooler mint-green, still reads as foliage */
-  --leaf: #48a882;
-  --dirt: #2c2723;
+  --leaf: var(--wb-brand-leaf);
+  --dirt: var(--wb-brand-dirt);
 
-  --hover-color: #2dd4bf;
-  --btn-color: #14b8a6;
-  --btn-color--hover: #2dd4bf;
+  --hover-color: var(--wb-brand-accent-hover);
+  --btn-color: var(--wb-brand-accent);
+  --btn-color--hover: var(--wb-brand-accent-hover);
 
-  --bg-deep: #050b0d;
+  --bg-deep: var(--wb-brand-bg);
   --page-overlay: rgba(5, 12, 14, 0.25);
 }
 
@@ -140,7 +144,7 @@ html {
     radial-gradient(1200px circle at 12% -10%, rgba(61, 189, 61, 0.065), transparent 58%),
     radial-gradient(900px circle at 88% -12%, rgba(140, 98, 57, 0.055), transparent 56%),
     radial-gradient(ellipse 100% 60% at 50% 100%, rgba(22, 163, 74, 0.045), transparent 50%),
-    linear-gradient(180deg, #f6fffc 0%, #f0fdf9 100%);
+    linear-gradient(180deg, var(--wb-brand-bg) 0%, var(--wb-brand-bg-accent) 100%);
   background-attachment: fixed;
 }
 
@@ -149,7 +153,7 @@ html[data-theme='dark'] {
     radial-gradient(ellipse 120% 80% at 12% 8%, rgba(61, 189, 61, 0.09), transparent 52%),
     radial-gradient(ellipse 90% 70% at 88% 18%, rgba(45, 86, 94, 0.11), transparent 48%),
     radial-gradient(ellipse 100% 85% at 48% 100%, rgba(21, 101, 52, 0.08), transparent 55%),
-    linear-gradient(180deg, #050b0d 0%, #071a18 45%, #050b0d 100%);
+    linear-gradient(180deg, var(--wb-brand-bg) 0%, var(--wb-brand-bg-accent) 45%, var(--wb-brand-bg) 100%);
 }
 
 /* Soft color clouds — same pigment story as the hero bonsai (leaf / branch-light / branch-dark) */
