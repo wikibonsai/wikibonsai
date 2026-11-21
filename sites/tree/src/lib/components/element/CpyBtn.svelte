@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import { isMarkdown, theme } from '$lib/util/store';
+  import { isMarkdown, theme } from '$ui/util/store';
 
   export let markdown: string = '';
   export let svg: SVGElement | null = null;

@@ -1,5 +1,3 @@
 [build]
 	command = "yarn build"
 	publish = "build"
-	# https://github.com/sveltejs/kit/issues/5163#issuecomment-1146906971
-	included_files = ["trees/**/*.md"]

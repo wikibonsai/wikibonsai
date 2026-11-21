@@ -1,8 +1,8 @@
 <script lang='ts'>
   import { onMount } from 'svelte';
-  import { isDark, theme } from '$lib/util/store';
-  import ThemeMoonIcon from '$lib/components/icons/ThemeMoonIcon.svelte';
-  import ThemeSunIcon from '$lib/components/icons/ThemeSunIcon.svelte';
+  import { isDark, theme } from '../util/store';
+  import ThemeMoonIcon from '../icons/ThemeMoonIcon.svelte';
+  import ThemeSunIcon from '../icons/ThemeSunIcon.svelte';
 
   export let pin: boolean = false;
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tree.wikibonsai.io/sitemap.xml

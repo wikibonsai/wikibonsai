@@ -1,7 +1,7 @@
 <script lang='ts'>
   import { DEMO_MKDN, URL_GERMINATOR, URL_TREE_TRAINER } from '$lib/util/const';
-  import { goTo } from '$lib/util/url';
-  import MarkMap from '$lib/components/component/MarkMap.svelte';
+  import { goTo } from '$ui/util/url';
+  import MarkMap from '$ui/component/MarkMap.svelte';
   import SentenceTree from '$lib/components/component/SentenceTree.svelte';
 
 

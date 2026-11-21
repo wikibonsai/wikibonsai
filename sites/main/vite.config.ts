@@ -43,10 +43,10 @@ export default defineConfig({
       compiler: 'svelte',
     })
   ],
-  // allows vite access to top level markdown dirs (./trees, ./_content)
+  // allows vite access to the site's markdown dirs (./_content) and the shared ui package
   server: {
     fs: {
-      allow: ['./']
+      allow: ['./', '../../packages']
     }
   },
   // bundle the local wikibonsai packages in ssr: their cjs builds hide re-exported

@@ -2,14 +2,14 @@
   import type { PageData } from './$types'
   import { page } from '$app/stores';
   import type { Encyclopedia } from '$lib/util/encyclopedia';
-  import { ROUTE_ROOT, ROUTE_TREE, URL_GERMINATOR } from '$lib/util/const';
+  import { ROUTE_ROOT, URL_GERMINATOR, URL_ROOT } from '$lib/util/const';
   import { TREE_ENCYCLOPEDIAS } from '$lib/data/tree-encyclopedias';
   import { ENCYCLOPEDIAS, decorateCoverage } from '$lib/util/encyclopedia';
-  import { goTo } from '$lib/util/url';
-  import { resultMkmp } from '$lib/util/store';
+  import { goTo } from '$ui/util/url';
+  import { resultMkmp } from '$ui/util/store';
   import HamburgerMenu from '$lib/components/component/HamburgerMenu.svelte';
-  import MarkMap from '$lib/components/component/MarkMap.svelte';
-  import Theme from '$lib/components/element/Theme.svelte';
+  import MarkMap from '$ui/component/MarkMap.svelte';
+  import Theme from '$ui/element/Theme.svelte';
   import ConceptCard from './ConceptCard.svelte';
   import PreviewWindow from './PreviewWindow.svelte';
 
@@ -25,7 +25,7 @@
   <div class="tree-toolbar">
     <div class="ctrl-panel">
       <HamburgerMenu tree={data.tree}></HamburgerMenu>
-      <button on:click={goTo(($page.url.pathname === ROUTE_TREE) ? ROUTE_ROOT : ROUTE_TREE)}
+      <button on:click={goTo(($page.url.pathname === ROUTE_ROOT) ? URL_ROOT : ROUTE_ROOT)}
               class="back-btn img-btn"
               title="Back">
         ←

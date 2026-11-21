@@ -4,9 +4,10 @@
 // local routes
 export const ROUTE_ROOT          : string = '/';
 export const ROUTE_CONSULT       : string = '/consult';
-export const ROUTE_TREE          : string = '/tree';
 ////
 // external urls
+// sites
+export const URL_TREE            : string = 'https://tree.wikibonsai.io';
 // apps
 export const URL_GERMINATOR      : string = 'https://germ-inator.netlify.app/';
 export const URL_TREE_TRAINER    : string = 'https://tree-trainer.netlify.app/';

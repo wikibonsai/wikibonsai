@@ -6,8 +6,8 @@
     URL_SOCIAL_SUBSTACK,
   } from '$lib/util/const';
   import { clickOutside } from '$lib/util/func';
-  import Logo from '$lib/components/element/Logo.svelte';
-  import Theme from '$lib/components/element/Theme.svelte';
+  import Logo from '$ui/element/Logo.svelte';
+  import Theme from '$ui/element/Theme.svelte';
 
   let isMenuOpen: boolean = false;
   let screensize: string = 'small';

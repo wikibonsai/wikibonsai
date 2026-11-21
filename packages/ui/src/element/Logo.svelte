@@ -1,9 +1,10 @@
 <script lang='ts'>
-  import { theme } from '$lib/util/store';
+  import { theme } from '../util/store';
 
   // note: 'wTxt' is short for 'with text'
   export let wTxt: boolean = false;
   export let size: string = 'medium';
+  export let href: string = '/';
   $: logo = `/img/logo/wikibonsai-${$theme}.svg`;
 
   $: dimensions = {
@@ -14,7 +15,7 @@
 </script>
 
 <div class="logo-container">
-  <a href="/">
+  <a {href}>
     <img id="wikibonsai-logo"
         src={logo}
         style={`width: ${dimensions.width}; height: ${dimensions.height};`}

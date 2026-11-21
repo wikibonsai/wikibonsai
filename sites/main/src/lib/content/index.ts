@@ -1,6 +1,6 @@
 // content collections loader (server-only)
 //
-// Mirrors the tree route's build-time approach (lib/data/trees.ts): read each
+// Mirrors the trees loader's build-time approach ($ui/data/trees): read each
 // collection's markdown dir with `fs` at build/prerender time, parse CAML
 // frontmatter, and render to HTML. Two passes so wikirefs resolve across every
 // collection (posts, threads, docs, then trees; first match wins).
@@ -14,7 +14,9 @@ if (browser) {
 }
 
 import { collections, twitter, xUserUrl, xStatusUrl } from './config';
-import { trees } from '$lib/data/trees';
+import type { Tree } from '$ui/data/trees';
+import { loadTrees } from '$ui/data/trees';
+import { URL_TREE } from '$lib/util/const';
 import { createRenderer, beginDoc, getDocToc } from './markdown';
 import {
   slugify, humanize, parseDoc, deriveSlug, deriveDate,
@@ -23,6 +25,9 @@ import {
 } from './render-rules';
 import { mediaUrl, isMediaName } from './media';
 import type { CollectionConfig, Doc, DocMeta, ExternalLink, ThreadMeta, TocItem } from './types';
+
+// the trees live with the tree site; wikirefs to them resolve to absolute tree site urls
+const trees: Tree[] = loadTrees('../tree/trees', URL_TREE);
 
 /** twitter/X info for a thread doc (null for non-threads) */
 function threadMeta(cfg: CollectionConfig, data: Record<string, string>): ThreadMeta | null {

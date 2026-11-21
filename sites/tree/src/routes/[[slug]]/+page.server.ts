@@ -1,5 +1,6 @@
-import type { EntryGenerator, PageServerLoad, Tree } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
+import type { Tree } from '$ui/data/trees';
 import { trees } from '$lib/data/trees';
 
 

@@ -1,9 +1,9 @@
 <script lang='ts'>
-  import { goTo } from '$lib/util/url';
   import AbtBtn from '$lib/components/element/AbtBtn.svelte';
   import CpyBtn from '$lib/components/element/CpyBtn.svelte';
-  import DropDown from '$lib/components/element/DropDown.svelte';
-  import Logo from '$lib/components/element/Logo.svelte';
+  import type { Tree } from '$ui/data/trees';
+  import { URL_ROOT } from '$lib/util/const';
+  import Logo from '$ui/element/Logo.svelte';
 
   export let tree: Tree;
 
@@ -26,7 +26,7 @@
 
 <div class="menu" class:open={isOpen}>
   <nav>
-    <Logo></Logo>
+    <Logo href={URL_ROOT}></Logo>
     <div class="nav-items">
       <AbtBtn></AbtBtn>
       <CpyBtn markdown={tree.markdown}></CpyBtn>

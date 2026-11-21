@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import { slugify } from '$lib/util/url';
+  import { slugify } from '$ui/util/url';
 
   export let title: string;
   export let description: string = '';

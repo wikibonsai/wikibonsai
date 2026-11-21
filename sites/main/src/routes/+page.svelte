@@ -2,7 +2,7 @@
   import type { PageData } from './$types';
   import {
     ROUTE_CONSULT,
-    ROUTE_TREE,
+    URL_TREE,
     URL_DOCS,
     URL_DOCS_DESIGN_PRSRV,
     URL_DOCS_PHIL,
@@ -26,7 +26,7 @@
     URL_VSCODE_PLUGIN,
   } from '$lib/util/const';
   import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
-  import { goTo } from '$lib/util/url';
+  import { goTo } from '$ui/util/url';
   import DropDown from '$lib/components/element/DropDown.svelte';
   import Footer from '$lib/components/section/Footer.svelte';
   import Header from '$lib/components/section/Header.svelte';
@@ -58,7 +58,7 @@
     </p>
     <div class="btn-container">
       <button class="btn btn-primary" on:click={goTo(URL_DOCS_USE)}>Get Started</button>
-      <button class="btn" on:click={goTo(ROUTE_TREE)}>View Wikipedia's Missing Feature</button>
+      <button class="btn" on:click={goTo(URL_TREE)}>View Wikipedia's Missing Feature</button>
     </div>
   </section>
   <WikiBonsaiGraph height="min(120vh, 100vw)" />

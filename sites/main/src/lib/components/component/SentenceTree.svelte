@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import mermaid from 'mermaid';
-  import { theme } from '$lib/util/store';
+  import { theme } from '$ui/util/store';
   import { DEMO_MERMD } from '$lib/util/const';
 
 

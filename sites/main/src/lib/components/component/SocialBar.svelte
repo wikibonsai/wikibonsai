@@ -1,6 +1,6 @@
 <script lang='ts'>
   import { URL_SOCIAL_GITHUB, URL_SOCIAL_SUBSTACK, URL_SOCIAL_X } from '$lib/util/const';
-  import { theme } from '$lib/util/store';
+  import { theme } from '$ui/util/store';
 
   $: logoGitHub = `/img/social/github-mark-${$theme}.svg`;
   $: logoSubstack = `/img/social/substack-${$theme}.svg`;

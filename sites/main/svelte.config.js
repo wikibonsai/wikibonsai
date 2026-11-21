@@ -27,6 +27,10 @@ const config = {
       precompress: false,
       strict: true
     }),
+    // components, stores, and styles shared by the sites (packages/ui)
+    alias: {
+      $ui: '../../packages/ui/src',
+    },
   }
 };
 

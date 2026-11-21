@@ -13,7 +13,7 @@
     URL_DOCS_USE,
   } from '$lib/util/const';
 
-  import Logo from '$lib/components/element/Logo.svelte';
+  import Logo from '$ui/element/Logo.svelte';
   import SocialBar from '$lib/components/component/SocialBar.svelte';
 </script>
 
