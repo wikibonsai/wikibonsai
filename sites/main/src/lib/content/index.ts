@@ -193,10 +193,10 @@ for (const d of rawDocs) {
 let readmeHtml = '';
 let readmeToc: TocItem[] = [];
 try {
-  const readmeRaw: string = fs.readFileSync(process.env.WB_README ?? 'README.md', 'utf-8');
+  const readmeRaw: string = fs.readFileSync(process.env.WB_README ?? '../../README.md', 'utf-8');
   beginDoc();
   readmeHtml = embedThreadLinks((await Promise.resolve(renderer.parse(readmeRaw))) as string, tw)
-    .replace(/\.\/static\//g, '/'); // README paths are repo-relative; static/ is served at root
+    .replace(/\.\/sites\/main\/static\//g, '/'); // README paths are repo-relative; sites/main/static/ is served at root
   readmeToc = getDocToc();
 } catch {
   /* no README -> empty landing */

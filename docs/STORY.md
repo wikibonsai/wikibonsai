@@ -29,7 +29,7 @@ Altogether, we make a decentralized network of sense-making. Altogether, our lin
 These are the paths that led to the soul of this project: To learn in a manner we were meant to. To map the territory that we explore. And to tend one's own garden of the mind, while venturing through the jungle of digital collective consciousness.
 
 <p align="center">
-  <img src="../static/natures-jungle-gym.jpeg" width=50%/>
+  <img src="../sites/main/static/natures-jungle-gym.jpeg" width=50%/>
 </p>
 
 > "For everyone practicing evil hates the light and does not come to the light, lest his deeds should be exposed. But he who does the truth comes to the light, that his deeds may be clearly seen..."
