@@ -143,7 +143,7 @@
       <h1><span class="line">Tend your notes.</span> <span class="line">Keep your files.</span> <span class="line grad">Keep the fruit.</span></h1>
       <p class="lede">
         tendr is a desktop app and a command line tool for a folder of markdown notes.
-        Link ideas with <code>[[wikirefs]]</code>, give them <code>:attributes::</code>, and grow them into a <code>- tree</code>.
+        Link ideas with <code>[[wikirefs]]</code>, formalize them with <code>:attributes::</code>, and structure them into a <code>- tree</code>.
         What grows is yours: plain text on your disk, for you and your agents, not anyone else's algorithm or model.
       </p>
       <div class="hero-actions">
