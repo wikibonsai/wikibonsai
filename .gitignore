@@ -10,15 +10,15 @@ node_modules
 # distribution
 dist/
 releases/
-/build
+build/
 # svelte
-/.svelte-kit
+.svelte-kit/
 # vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 # netlify
-/.netlify
-/package
+.netlify/
+package/
 # test output
 .nyc_output/
 # vim

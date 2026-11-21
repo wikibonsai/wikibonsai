@@ -3,6 +3,8 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 
+// doc paths are relative to the repo root (this site lives in sites/main)
+const repoRoot = '../..';
 const docs = [
   'README.md',
   'docs/PHILOSOPHY.md',
@@ -22,7 +24,7 @@ if (!existsSync(outDir)) {
 }
 
 const full = docs
-  .map((path) => `<!-- source: ${path} -->\n\n${readFileSync(path, 'utf8').trim()}`)
+  .map((path) => `<!-- source: ${path} -->\n\n${readFileSync(`${repoRoot}/${path}`, 'utf8').trim()}`)
   .join('\n\n---\n\n');
 
 writeFileSync(`${outDir}/llms-full.txt`, full + '\n');
