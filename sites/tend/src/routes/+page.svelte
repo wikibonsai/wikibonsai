@@ -260,7 +260,7 @@
   <!-- no ai inside -->
   <section class="band slim statement tint">
     <div class="wrap narrow">
-      <h2 class="center">No AI Inside</h2>
+      <h2 class="center">No AI Inside…</h2>
       <p class="lede">
         tendr is traditional, deterministic software. The same command on the same notes gives the same result, every time.
         Your agent brings the intelligence. tendr keeps the garden consistent.
@@ -277,7 +277,7 @@
     <div class="wrap split agents">
       <div>
         <p class="kicker">For agents</p>
-        <h2>Your Agent Can Tend It Too</h2>
+        <h2>…But Your Agent Can Tend It Too</h2>
         <p>
           Your agent keeps its memory in the same plain files you read.
           See what it knows, and fix what it got wrong.
