@@ -168,7 +168,8 @@ body::before {
     radial-gradient(ellipse 74% 76% at 84% 18%, rgba(140, 98, 57, 0.085), transparent 52%),
     radial-gradient(ellipse 92% 58% at 52% 90%, rgba(22, 163, 74, 0.075), transparent 55%),
     radial-gradient(ellipse 46% 44% at 68% 48%, rgba(54, 41, 14, 0.065), transparent 50%);
-  background-attachment: fixed;
+  /* its own layer: the breathing is a compositor-only opacity animation */
+  will-change: opacity;
   animation: nebula-breathe-light 22s ease-in-out infinite alternate;
 }
 
@@ -178,7 +179,6 @@ html[data-theme='dark'] body::before {
     radial-gradient(ellipse 74% 76% at 84% 18%, rgba(45, 86, 94, 0.12), transparent 52%),
     radial-gradient(ellipse 92% 58% at 52% 90%, rgba(21, 101, 52, 0.09), transparent 55%),
     radial-gradient(ellipse 46% 44% at 68% 48%, rgba(29, 29, 31, 0.14), transparent 50%);
-  background-attachment: fixed;
   animation: nebula-breathe-dark 22s ease-in-out infinite alternate;
 }
 
@@ -200,41 +200,8 @@ html[data-theme='dark'] body::before {
   }
 }
 
-/* Tiled leaf + branch-mist art (see static/img); blur reads as canopy haze */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url('/img/bg-leaf-clouds.svg');
-  background-size: min(120vw, 1400px) min(120vh, 1400px);
-  background-repeat: repeat;
-  background-position: 48% 42%;
-  filter: blur(28px) saturate(1.05);
-  opacity: 0.34;
-  mix-blend-mode: soft-light;
-  animation: leaf-cloud-drift 28s ease-in-out infinite alternate;
-}
-
-html[data-theme='dark'] body::after {
-  filter: blur(42px) saturate(1.08);
-  opacity: 0.48;
-  mix-blend-mode: soft-light;
-}
-
-@keyframes leaf-cloud-drift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-1.2%, 0.8%) scale(1.02);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  body::before {
     animation: none;
   }
 
@@ -244,14 +211,6 @@ html[data-theme='dark'] body::after {
 
   html[data-theme='dark'] body::before {
     opacity: 0.82;
-  }
-
-  body::after {
-    opacity: 0.32;
-  }
-
-  html[data-theme='dark'] body::after {
-    opacity: 0.5;
   }
 }
 
