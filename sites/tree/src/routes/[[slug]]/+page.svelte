@@ -4,56 +4,45 @@
   import type { Encyclopedia } from '$lib/util/encyclopedia';
   import { ROUTE_ROOT, URL_GERMINATOR, URL_ROOT } from '$lib/util/const';
   import { TREE_ENCYCLOPEDIAS } from '$lib/data/tree-encyclopedias';
-  import { ENCYCLOPEDIAS, decorateCoverage } from '$lib/util/encyclopedia';
+  import { ENCYCLOPEDIAS } from '$lib/util/encyclopedia';
   import { goTo } from '$ui/util/url';
-  import { resultMkmp } from '$ui/util/store';
-  import HamburgerMenu from '$lib/components/component/HamburgerMenu.svelte';
-  import MarkMap from '$ui/component/MarkMap.svelte';
+  import TreeMindmap from '$lib/components/component/TreeMindmap.svelte';
   import Theme from '$ui/element/Theme.svelte';
   import ConceptCard from './ConceptCard.svelte';
   import PreviewWindow from './PreviewWindow.svelte';
 
   export let data: PageData;
   let windowComponent: any ;
+  let mindmap: TreeMindmap;
+  let card: ConceptCard;
 
-  // coverage-dotted markdown for the markmap; dots legend shows mapped layers only
+  // the dots legend shows mapped layers only
   const legendEncyclopedias: Encyclopedia[] = ENCYCLOPEDIAS.filter((encyclopedia: Encyclopedia): boolean => encyclopedia.mapped);
-  $: treeMarkdown = decorateCoverage(data.tree.markdown);
 </script>
 
 <div class="main">
-  <div class="tree-toolbar">
-    <div class="ctrl-panel">
-      <HamburgerMenu tree={data.tree}></HamburgerMenu>
-      <button on:click={goTo(($page.url.pathname === ROUTE_ROOT) ? URL_ROOT : ROUTE_ROOT)}
-              class="back-btn img-btn"
-              title="Back">
-        ←
-      </button>
-    </div>
-    <span class="cvg-legend">
-      {#each legendEncyclopedias as encyclopedia (encyclopedia.id)}
-        <a class="cvg-legend-item"
-           href={encyclopedia.home}
-           target="_blank"
-           rel="noopener"
-           title={encyclopedia.label}>
-          <i class="cvg-dot cvg-{encyclopedia.id}"></i>{encyclopedia.short}
-        </a>
-      {/each}
-      <span class="cvg-legend-note">wikipedia + grokipedia<br/>attempted for all concepts</span>
-    </span>
-    <Theme pin={true}></Theme>
-  </div>
-  <MarkMap markdown={treeMarkdown}
-         bind:markmap={$resultMkmp}
-         on:externalLinkClicked={(event) => {
-          windowComponent.show = true;
-          windowComponent.url = event.detail.url;
-        }}
-         height={100}
-         width={100} />
-  <ConceptCard boundEncyclopediaId={TREE_ENCYCLOPEDIAS[data.tree.fname]} />
+  <button on:click={goTo(($page.url.pathname === ROUTE_ROOT) ? URL_ROOT : ROUTE_ROOT)}
+          class="back-btn img-btn"
+          title="Back"
+          aria-label="Back">
+    ←
+  </button>
+  <span class="cvg-legend">
+    {#each legendEncyclopedias as encyclopedia (encyclopedia.id)}
+      <a class="cvg-legend-item"
+         href={encyclopedia.home}
+         target="_blank"
+         rel="noopener"
+         title={encyclopedia.label}>
+        <i class="cvg-dot cvg-{encyclopedia.id}"></i>{encyclopedia.short}
+      </a>
+    {/each}
+    <span class="cvg-legend-note">wikipedia + grokipedia<br/>attempted for all concepts</span>
+  </span>
+  <TreeMindmap bind:this={mindmap} markdown={data.tree.markdown} on:unpick={() => card.closeCard()}>
+    <Theme slot="corner"></Theme>
+  </TreeMindmap>
+  <ConceptCard bind:this={card} boundEncyclopediaId={TREE_ENCYCLOPEDIAS[data.tree.fname]} on:close={() => mindmap.unpick()} />
   <PreviewWindow bind:this={windowComponent}
           on:close={() => (windowComponent.show = false)} />
   <span class="grow-your-own">
@@ -64,24 +53,15 @@
 <style>
   .back-btn {
     color: var(--text-color);
-    padding: 0.5rem;
     font-size: 2rem;
+    left: 1rem;
+    padding: 0.5rem;
+    position: absolute;
+    top: 0.5rem;
+    z-index: 3;
   }
 
-  .ctrl-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    /* small */
-    max-width: 45vw;
-  }
-
-  /* coverage dots render inside markmap-injected nodes, so :global */
-  :global(.cvg) {
-    margin-left: 0.15rem;
-    white-space: nowrap;
-  }
-
+  /* coverage dots render inside the mind map's chips, so :global */
   :global(.cvg-dot) {
     border-radius: 50%;
     display: inline-block;
@@ -97,7 +77,7 @@
   :global(.cvg-sep) { background-color: #DA3434; }
 
   .cvg-legend {
-    /* small: markmap already crowds the viewport */
+    /* small: the mind map already crowds the viewport */
     display: none;
   }
 
@@ -132,28 +112,14 @@
   }
 
   .main {
-    height: 100vh;
-    width: 100vw;
     font-family: sans-serif;
-  }
-
-  .tree-toolbar {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: var(--tree-toolbar-z);
-    padding: 1rem;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    width: 100vw;
   }
 
   @media(min-width: 768px) {
-
-    .ctrl-panel {
-      max-width: 20vw;
-    }
 
     .cvg-legend {
       align-items: flex-start;
@@ -166,6 +132,7 @@
       position: absolute;
       right: 20px;
       top: 60px;
+      z-index: 3;
     }
   }
 </style>

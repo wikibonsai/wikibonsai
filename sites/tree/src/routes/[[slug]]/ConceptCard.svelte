@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ConceptLink } from '$lib/util/encyclopedia';
   import { DEFAULT_ENCYCLOPEDIA_ID, coverage, wikipediaToken } from '$lib/util/encyclopedia';
+  import { createEventDispatcher } from 'svelte';
   import { openPopover } from './popover';
   import Loader from '$lib/components/element/Loader.svelte';
 
@@ -11,6 +12,9 @@
     description: string;
     thumbnail: string;
   }
+
+  // `close`: the card was dismissed (its X, Esc, or a click outside it)
+  const dispatch = createEventDispatcher<{ close: null }>();
 
   let isVisible: boolean = false;
   let isLoading: boolean = false;
@@ -24,7 +28,11 @@
 
   function handleLinkClick(event: MouseEvent): void {
     const link: HTMLAnchorElement | null = (event.target as HTMLElement).closest('a');
-    if (!link) { return; }
+    // a click outside the card closes it, but not one inside an element that handles its own (the map)
+    if (!link) {
+      if (isVisible && (event.target as HTMLElement).closest('[data-popover-keep]') === null) { closeCard(); }
+      return;
+    }
     const token: string | undefined = wikipediaToken(link.href);
     if (token === undefined) { return; }
     event.preventDefault();
@@ -55,7 +63,8 @@
     isLoading = false;
   }
 
-  function closeCard(): void {
+  export function closeCard(): void {
+    if (isVisible) { dispatch('close', null); }
     isVisible = false;
     if ($openPopover === 'concept') { $openPopover = null; }
   }

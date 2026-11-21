@@ -124,18 +124,12 @@ export function coverage(token: string, boundId?: string): ConceptLink[] {
   return links;
 }
 
-// markdown link form: '](https://en.wikipedia.org/wiki/<token>)'
-const WIKIPEDIA_MD_LINK_RGX: RegExp = /\]\(https:\/\/en\.wikipedia\.org\/wiki\/([^()\s]*(?:\([^()\s]*\))?[^()\s]*)\)/g;
-
-// append per-concept coverage dots (rendered by markmap inside tree nodes)
-export function decorateCoverage(markdown: string): string {
-  return markdown.replace(WIKIPEDIA_MD_LINK_RGX, (match: string, token: string): string => {
-    const layers: ConceptLink[] = coverage(token).filter((layer: ConceptLink): boolean => layer.encyclopedia.mapped);
-    if (layers.length === 0) { return match; }
-    const names: string = layers.map((layer: ConceptLink): string => layer.encyclopedia.short).join(', ');
-    const dots: string = layers.map((layer: ConceptLink): string => `<i class="cvg-dot cvg-${layer.encyclopedia.id}"></i>`).join('');
-    return `${match}<sup class="cvg" title="${names}">${dots}</sup>`;
-  });
+// the mapped encyclopedias covering a concept linked at 'url' (its coverage dots); none for a non-wikipedia link
+export function coverageDots(url: string): ConceptLink[] {
+  if (!/^https?:\/\//.test(url)) { return []; }
+  const token: string | undefined = wikipediaToken(url);
+  if (token === undefined) { return []; }
+  return coverage(token).filter((layer: ConceptLink): boolean => layer.encyclopedia.mapped);
 }
 
 // parse the title token from an 'en.wikipedia.org/wiki/<token>' url

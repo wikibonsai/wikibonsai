@@ -1,0 +1,289 @@
+<script lang='ts'>
+  import { createEventDispatcher, onDestroy, onMount, tick } from 'svelte';
+  import type { MindmapMount, MindmapMountOpts } from '$lib/mindmap/mount';
+  import type { TreeGarden, TreeItem } from '$lib/mindmap/garden';
+  import type { ConceptLink } from '$lib/util/encyclopedia';
+  import { treeGarden } from '$lib/mindmap/garden';
+  import { coverageDots } from '$lib/util/encyclopedia';
+  import { theme } from '$ui/util/store';
+
+  export let markdown: string;
+
+  // `unpick`: a map click off the picked leaf dropped it
+  const dispatch = createEventDispatcher<{ unpick: null }>();
+
+  // the page's card closed: the map drops its picked leaf
+  export function unpick(): void { picked = null; stage?.unpick(); }
+
+  type Dim = '2d' | '3d';
+  const DIMS: Dim[] = ['2d', '3d'];
+  // memory-den's tree theme the maps wear
+  const SKIN: string = 'bonsai';
+
+  let host: HTMLDivElement;
+  let link: HTMLAnchorElement;
+  let dim: Dim = '2d';
+  let reducedMotion: boolean = false;
+  let mounted: boolean = false;
+  let destroyed: boolean = false;
+  let ready: boolean = false;
+  let failure: string = '';
+  let picked: TreeItem | null = null;
+  let stage: MindmapMount | null = null;
+
+  let tree: TreeGarden;
+  $: tree = treeGarden(markdown);
+  // the 2D drawing paints its own paper, so a theme flip redraws it
+  $: if (mounted) { start(tree, dim, $theme); }
+
+  function dotsOf(item: TreeItem | null): ConceptLink[] {
+    return (item === null || item.url === null) ? [] : coverageDots(item.url);
+  }
+
+  function isExternal(item: TreeItem): boolean {
+    return item.url !== null && /^https?:\/\//.test(item.url);
+  }
+
+  function fail(err: Error): void {
+    failure = err.message;
+    console.error(err);
+  }
+
+  // a leaf opens through a real anchor, so the concept card and the router see an ordinary link click
+  async function open(ref: string): Promise<void> {
+    const item: TreeItem | undefined = tree.items.get(ref);
+    if (item === undefined) { throw new Error(`tree mindmap: picked '${ref}', which the tree does not hold`); }
+    picked = item;
+    if (item.url === null) { return; }
+    await tick();
+    link.click();
+  }
+
+  // one stage at a time, each torn down (its GPU context freed) before the next: 2D is memory-den's flat mind map, 3D its radial tree
+  function start(garden: TreeGarden, face: Dim, _theme: string): void {
+    stage?.dispose();
+    stage = null;
+    ready = false;
+    failure = '';
+    const load: Promise<void> = (face === '2d')
+      ? import('$lib/mindmap/mount-flat').then(async (m: typeof import('$lib/mindmap/mount-flat')): Promise<void> => {
+        await tick();
+        if (destroyed || garden !== tree || face !== dim) { return; }
+        stage = m.mountFlatMindmap(host, garden.garden, stageOpts());
+      })
+      : import('$lib/mindmap/mount').then(async (m: typeof import('$lib/mindmap/mount')): Promise<void> => {
+        await tick();
+        if (destroyed || garden !== tree || face !== dim) { return; }
+        stage = m.mountMindmap(host, garden.garden, stageOpts());
+      });
+    load.catch((err: Error): void => fail(new Error(`the ${face.toUpperCase()} map could not start: ${err.message}`)));
+  }
+
+  function stageOpts(): MindmapMountOpts {
+    return {
+      skin: SKIN,
+      theme: 'bonsai',
+      reducedMotion,
+      paper: ($theme === 'light') ? 'light' : 'dark',
+      // the map names what the pointer is over itself
+      onHover: (): void => {},
+      onPick: (ref: string): void => { open(ref).catch(fail); },
+      onUnpick: (): void => { picked = null; dispatch('unpick', null); },
+      onReady: (): void => { ready = true; },
+    };
+  }
+
+  function onDimKey(e: KeyboardEvent): void {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
+    e.preventDefault();
+    dim = (dim === '2d') ? '3d' : '2d';
+  }
+
+  onMount((): void => {
+    reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    mounted = true;
+  });
+
+  onDestroy((): void => {
+    destroyed = true;
+    stage?.dispose();
+    stage = null;
+  });
+</script>
+
+<div class="mindmap" class:still={reducedMotion}>
+  <div class="mindmap-face" class:ready>
+    {#key dim}
+      <!-- the map handles its own clicks: the page card ignores them -->
+      <div class="mindmap-stage" bind:this={host} data-popover-keep></div>
+    {/key}
+  </div>
+
+  {#if !ready && failure === ''}
+    <p class="mindmap-status" aria-live="polite">growing the tree…</p>
+  {/if}
+  {#if failure !== ''}
+    <p class="mindmap-status" role="alert">{failure}</p>
+  {/if}
+
+
+  <!-- the corner row: the folds, the view toggle, then whatever the page adds (its theme toggle), side by side so none covers another -->
+  <div class="mindmap-corner">
+    {#if ready}
+      <div class="mindmap-folds" role="group" aria-label="the map's folds">
+        <button class="mindmap-btn" title="the whole tree (f)" on:click={() => stage?.fit()}>fit</button>
+        <button class="mindmap-btn" title="expand all (])" on:click={() => stage?.fold('expand')}>expand all</button>
+        <button class="mindmap-btn" title="collapse all ([)" on:click={() => stage?.fold('collapse')}>collapse all</button>
+      </div>
+    {/if}
+    <div class="mindmap-dims" role="radiogroup" aria-label="map view">
+      {#each DIMS as d (d)}
+        <button role="radio"
+                class="mindmap-dim"
+                class:on={dim === d}
+                aria-checked={dim === d}
+                tabindex={dim === d ? 0 : -1}
+                on:keydown={onDimKey}
+                on:click={() => (dim = d)}>{d.toUpperCase()}</button>
+      {/each}
+    </div>
+    <slot name="corner" />
+  </div>
+
+  {#if picked !== null && picked.url !== null}
+    <a class="mindmap-picked"
+       bind:this={link}
+       href={picked.url}
+       target={isExternal(picked) ? '_blank' : undefined}
+       rel={isExternal(picked) ? 'noopener' : undefined}>
+      {picked.name}
+      {#each dotsOf(picked) as layer (layer.encyclopedia.id)}<i class="cvg-dot cvg-{layer.encyclopedia.id}"></i>{/each}
+    </a>
+  {/if}
+</div>
+
+<style>
+  .mindmap {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .mindmap-face {
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+    width: 100%;
+  }
+
+  .mindmap-face.ready {
+    opacity: 1;
+  }
+
+  .still .mindmap-face {
+    transition: none;
+  }
+
+  .mindmap-stage {
+    height: 100%;
+    width: 100%;
+  }
+
+  .mindmap-stage :global(canvas) {
+    display: block;
+    outline: none;
+  }
+
+  .mindmap-status {
+    color: var(--accent-text-color);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    left: 50%;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .mindmap-corner {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    z-index: 3;
+  }
+
+  .mindmap-dims {
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .mindmap-dim,
+  .mindmap-btn {
+    background: none;
+    border: none;
+    color: var(--accent-text-color);
+    cursor: pointer;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .mindmap-dim {
+    border-radius: 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mindmap-dim:not(.on):hover {
+    background-color: var(--surface-card);
+    color: var(--text-color);
+  }
+
+  /* the selected view: the brand green, white text */
+  .mindmap-dim.on {
+    background-color: var(--btn-color);
+    color: #fff;
+    cursor: default;
+    font-weight: bold;
+  }
+
+  .mindmap-dim:focus-visible,
+  .mindmap-btn:focus-visible {
+    outline: 2px solid var(--btn-color);
+    outline-offset: 1px;
+  }
+
+  .still .mindmap-dim {
+    transition: none;
+  }
+
+  .mindmap-folds {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .mindmap-btn {
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-color);
+  }
+
+  .mindmap-btn:hover {
+    background-color: var(--surface-card);
+  }
+
+  .mindmap-picked {
+    bottom: 2.6rem;
+    color: var(--text-color);
+    font-size: 0.8rem;
+    left: 0.75rem;
+    position: absolute;
+    z-index: 3;
+  }
+</style>

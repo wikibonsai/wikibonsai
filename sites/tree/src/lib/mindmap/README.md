@@ -1,0 +1,38 @@
+# mindmap
+
+The tree site's two map views, copied from memory-den (`game/memory-den/src/den/`) until they move into a shared package.
+
+- **2D**: memory-den's flat drawing (`semtree-flatmap-draw.ts`, a 2D canvas) mounted by `mount-flat.ts`, in its arch layout: subjects stand upright on an arch round the trunk, the wood thickening toward the root. It opens at memory-den's default folds for the pane's shape, every branch labelled where it fits (`labelMode: 'branches'`), on the paper of the page's theme. Drag pans; the wheel or a pinch zooms at the pointer; a double click frames a leaf's file or a branch's subtree.
+- **3D**: memory-den's radial mind map (`semtree-mindmap-view.ts`, shape `'radial'`) on a WebGL stage (`mount.ts`), in the 2D map's colours (`flatTheme().colors`). Its labels are painted on a canvas over the WebGL one (`MapLabelOverlay`), always whole and on top. Drag turns it; a double click orbits a leaf or a branch.
+
+Both follow memory-den's demo click grammar, without its sidebar:
+
+- A leaf's click picks it where it hangs and opens its concept card. Its file becomes the focus: the path to the root stays lit and labelled, the labels off it fade (`MAP_LABEL_OUT_ALPHA`), and the last eight picks stay touched. The 2D view moves only when the leaf sits at the pane's edge; the 3D camera nudges just enough to keep it in view.
+- A branch's name focuses it; its knot folds or unfolds it in place.
+- A click anywhere else on the map drops the pick and closes the card; on bare space it clears the focus too. Closing the card (its X, Esc, or a click outside it) drops the pick as well.
+- Keys while a map's canvas has focus: `]` expand all, `[` collapse all, `r` reset, `f` fit, Esc clears the pick and fits, `=` and `-` zoom.
+
+The 2D map is a 2D canvas, the 3D one a WebGL stage. Both load on the client only (dynamic `import()` from `TreeMindmap.svelte`), so prerender never touches `three` or the DOM. One stage runs at a time; switching frees the other's resources.
+
+## Layout
+
+The copied files keep memory-den's paths under `src/den/` so their relative imports work unchanged. Each starts with a one line comment naming its origin.
+
+| here | memory-den |
+| --- | --- |
+| `lib/foliage/semtree-mindmap*.ts`, `semtree-demo.ts` | `src/den/lib/foliage/` (whole files) |
+| `lib/room/tree-view.ts`, `lib/scene/dispose.ts`, `lib/util/rng.ts` | same paths (whole files) |
+| `adapter.ts` | `src/den/adapter.ts`, trimmed to `GardenNode` |
+| `lib/foliage/semtree.ts` | trimmed to `semtreeAge` (the garden's validation) and `FOLIAGE_TIER_D` |
+| `lib/foliage/semtree-world.ts` | trimmed to `gardenTheme` and `gardenTreeTone` |
+| `lib/skins/textures.ts` | trimmed to `blockFace` and the helpers it paints with |
+
+One edit is the site's own, marked `(tree site only)`: a label off the focus fades whole (`MAP_LABEL_OUT_ALPHA` in `semtree-mindmap-labels.ts`, applied in `semtree-flatmap-draw.ts` and `semtree-mindmap-view.ts`). Carry it over on a re-copy.
+
+Site code: `garden.ts` (a tree file's nested list as a `GardenNode`), `mount-flat.ts` (the 2D stage), `mount.ts` (the 3D stage). The index tree arrives with every tree it links to grafted in (`$lib/data/trees.ts`).
+
+## Constraints
+
+- A concept cited twice in one tree keeps its name; `garden.ts` appends zero width spaces to its ref after the first citation, since both maps key and label by ref.
+- The tree page never scrolls (the map fills the window), so wheel and pinch zoom are always on.
+- Under `prefers-reduced-motion` folds and camera moves land at once and the fade in is skipped.
