@@ -1,12 +1,11 @@
 <script lang='ts'>
   import type { PageData } from './$types'
-  import { page } from '$app/stores';
   import type { Encyclopedia } from '$lib/util/encyclopedia';
-  import { ROUTE_ROOT, URL_GERMINATOR, URL_ROOT } from '$lib/util/const';
+  import { URL_GERMINATOR, URL_ROOT } from '$lib/util/const';
   import { TREE_ENCYCLOPEDIAS } from '$lib/data/tree-encyclopedias';
   import { ENCYCLOPEDIAS } from '$lib/util/encyclopedia';
-  import { goTo } from '$ui/util/url';
   import TreeMindmap from '$lib/components/component/TreeMindmap.svelte';
+  import Logo from '$ui/element/Logo.svelte';
   import Theme from '$ui/element/Theme.svelte';
   import ConceptCard from './ConceptCard.svelte';
   import PreviewWindow from './PreviewWindow.svelte';
@@ -21,12 +20,9 @@
 </script>
 
 <div class="main">
-  <button on:click={goTo(($page.url.pathname === ROUTE_ROOT) ? URL_ROOT : ROUTE_ROOT)}
-          class="back-btn img-btn"
-          title="Back"
-          aria-label="Back">
-    ←
-  </button>
+  <span class="home-logo" title="WikiBonsai">
+    <Logo href={URL_ROOT} size="small" />
+  </span>
   <span class="cvg-legend">
     {#each legendEncyclopedias as encyclopedia (encyclopedia.id)}
       <a class="cvg-legend-item"
@@ -51,13 +47,10 @@
 </div>
 
 <style>
-  .back-btn {
-    color: var(--text-color);
-    font-size: 2rem;
+  .home-logo {
     left: 1rem;
-    padding: 0.5rem;
     position: absolute;
-    top: 0.5rem;
+    top: 0.75rem;
     z-index: 3;
   }
 

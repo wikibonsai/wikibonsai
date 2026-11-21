@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { URL_GERMINATOR } from '$lib/util/const';
+  import { URL_GERMINATOR, URL_ROOT } from '$lib/util/const';
   import { WIKIPEDIA_HOST } from '$lib/util/encyclopedia';
   import { openPopover } from './popover';
   import Loader from '$lib/components/element/Loader.svelte';
@@ -12,6 +12,9 @@
   // yield to the other popover (see ./popover)
   $: if (isVisible && $openPopover !== 'preview') { isVisible = false; }
 
+  // the wikibonsai sites open as themselves, never in the preview
+  const SITE_ORIGINS: string[] = [URL_ROOT, URL_GERMINATOR].map((u: string): string => new URL(u).origin);
+
   function handleLinkClick(event: MouseEvent) {
     const link: HTMLAnchorElement | null = (event.target as HTMLElement).closest('a');
     if (!link) return;
@@ -20,7 +23,7 @@
     // if external link, open in iframe (wikipedia concept links belong to ConceptCard)
     if ((link instanceof HTMLAnchorElement)
       && (linkOrigin !== currentOrigin)
-      && (link.href !== URL_GERMINATOR)
+      && !SITE_ORIGINS.includes(linkOrigin)
       && (new URL(link.href).hostname !== WIKIPEDIA_HOST)
     ) {
       event.preventDefault();
