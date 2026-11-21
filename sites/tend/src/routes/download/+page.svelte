@@ -1,0 +1,369 @@
+<script lang='ts'>
+  import { onMount } from 'svelte';
+  import PlatformIcon from '$lib/components/PlatformIcon.svelte';
+  import SiteFooter from '$ui/component/SiteFooter.svelte';
+  import SiteHeader from '$ui/component/SiteHeader.svelte';
+  import { BRAND, NAV_CTA, NAV_LINKS } from '$lib/data/site-nav';
+  import { detectOS, downloadHref, release } from '$lib/data/release';
+  import type { OS } from '$lib/data/release';
+  import { URL_NPM_CLI, URL_REPO_SKILL, URL_ROOT, URL_VSCODE_PLUGIN } from '$lib/util/const';
+
+  // the visitor's platform gets a subtle 'your system' tag; null before detection or when unknown
+  let yourOS: OS | null = null;
+
+  onMount(() => {
+    yourOS = detectOS(navigator.userAgent);
+  });
+</script>
+
+<svelte:head>
+  <title>Download tendr</title>
+</svelte:head>
+
+<SiteHeader brand={BRAND} links={NAV_LINKS} cta={NAV_CTA}></SiteHeader>
+
+<main>
+  <section class="intro">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Download</p>
+      <h1>Get tendr</h1>
+      <p class="lede">The app for your desktop, and the cli for your terminal and your agents.</p>
+    </div>
+  </section>
+
+  <!-- app -->
+  <section id="platforms">
+    <div class="wrap">
+      <div class="platforms">
+        {#each release.platforms as platform (platform.os)}
+          <div class="card platform" class:yours={platform.os === yourOS}>
+            <div class="platform-head">
+              <span class="icon"><PlatformIcon os={platform.os} size={40}></PlatformIcon></span>
+              {#if platform.os === yourOS}<span class="yours-tag">your system</span>{/if}
+            </div>
+            <h2>{platform.name}</h2>
+            {#if platform.installers.length > 0}
+              <ul class="installers">
+                {#each platform.installers as installer, i (installer.file)}
+                  <li>
+                    <a class="button" class:quiet={i > 0} href={downloadHref(installer)}>{installer.label}</a>
+                    <code class="sha" title="SHA256">sha256 {installer.sha256}</code>
+                  </li>
+                {/each}
+              </ul>
+            {:else}
+              <span class="button disabled" aria-disabled="true">Coming soon</span>
+            {/if}
+            <p class="req">
+              {release.version ? `v${release.version} · ` : ''}Requirements: {platform.requirements}
+              {#if release.notesUrl}· <a href={release.notesUrl}>Release notes</a>{/if}
+            </p>
+          </div>
+        {/each}
+      </div>
+
+      <div class="notes">
+        <div class="note">
+          <h3>First Launch</h3>
+          <p>
+            Early builds are not signed yet. On macOS, right click the app and choose Open.
+            On Windows, choose "More info" and then "Run anyway".
+          </p>
+        </div>
+        <div class="note">
+          <h3>Updates</h3>
+          <p>
+            tendr does not update itself yet. Check this page
+            {#if release.notesUrl}or the <a href={release.notesUrl}>release notes</a>{/if}
+            for new versions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- cli + vscode -->
+  <section class="tint">
+    <div class="wrap">
+      <h2 class="center">More Ways to Tend</h2>
+      <div class="more-ways">
+        <div class="card way">
+          <p class="kicker">tendr-cli</p>
+          <h3>For Your Terminal and Your Agents</h3>
+          <p>Note-aware commands for your vault. Installs <code>tendr</code> and the short form <code>tend</code>. Needs Node.js.</p>
+          <a class="button" href={URL_NPM_CLI}>View on npm</a>
+          <p class="aside">For AI agents, add <a href={URL_REPO_SKILL}>tendr-skill</a>.</p>
+        </div>
+        <div class="card way">
+          <p class="kicker">vscode-tendr</p>
+          <h3>For VS Code</h3>
+          <p>The VS Code extension. An earlier release that lags behind the app and the cli.</p>
+          <a class="button quiet" href={URL_VSCODE_PLUGIN}>VS Code Marketplace</a>
+        </div>
+      </div>
+      <p class="later">Homebrew, winget, Flathub, and app store builds may come later.</p>
+    </div>
+  </section>
+</main>
+
+<SiteFooter logoHref={URL_ROOT}></SiteFooter>
+
+<style>
+  main {
+    color: var(--text-color);
+    overflow-x: clip;
+  }
+
+  section {
+    position: relative;
+    padding: 4rem 0;
+  }
+
+  .wrap {
+    position: relative;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .intro {
+    padding: 5rem 0 1rem;
+    text-align: center;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 0 0 -10rem;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 45% 50% at 50% 40%, var(--glow-teal), transparent 70%),
+      radial-gradient(ellipse 35% 40% at 25% 70%, var(--glow-blue), transparent 70%);
+    filter: blur(10px);
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  h2 {
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+  }
+
+  a {
+    color: var(--btn-color);
+  }
+
+  .center {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 0 0 0.75rem;
+    color: var(--btn-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .lede {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--accent-text-color);
+  }
+
+  .card {
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    background: var(--surface-card-strong);
+    backdrop-filter: blur(8px);
+  }
+
+  /* platforms: three equal cards */
+
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .platform {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .platform h2 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .platform.yours {
+    border-color: var(--border-accent);
+  }
+
+  .platform-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+  }
+
+  .yours-tag {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    color: var(--btn-color);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--btn-color);
+  }
+
+  .installers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .installers li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .sha {
+    display: block;
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+    color: var(--accent-text-color);
+  }
+
+  .req,
+  .aside,
+  .later {
+    color: var(--accent-text-color);
+  }
+
+  .req {
+    margin: auto 0 0;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 820px) {
+    .platforms {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* notes */
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .note {
+    padding-left: 1rem;
+    border-left: 3px solid var(--border-accent);
+  }
+
+  .note h3 {
+    font-size: 1rem;
+  }
+
+  .note p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--accent-text-color);
+  }
+
+  /* more ways */
+
+  .tint {
+    margin-top: 2rem;
+    background: var(--surface-card);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .more-ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .way p {
+    margin: 0 0 1.25rem;
+    line-height: 1.55;
+  }
+
+  .way .kicker {
+    margin-bottom: 0.5rem;
+  }
+
+  .way .aside {
+    margin: 1rem 0 0;
+  }
+
+  .later {
+    margin: 2rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  /* buttons */
+
+  .button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--btn-color) 0%, #0d5c56 100%);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px var(--shadow-accent-soft);
+  }
+
+  .button.quiet {
+    background: var(--surface-card);
+    color: var(--text-color);
+    border-color: var(--border-subtle);
+    box-shadow: none;
+  }
+
+  .button.disabled {
+    background: transparent;
+    color: var(--accent-text-color);
+    border-style: dashed;
+    box-shadow: none;
+    cursor: default;
+  }
+</style>

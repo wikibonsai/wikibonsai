@@ -1,0 +1,127 @@
+/* tendr-app theme tokens for the css recreations of the app (AppWindow + demo views).
+   names and values follow @wikibonsai/hue-styles theme/theme.css and tendr-app's
+   styles/app.css, scoped to .tendr-app so they never leak into the site's brand tokens.
+   dark is the base (the site defaults to dark); light ("parchment") overrides below. */
+
+.tendr-app {
+  --wb-syntax-wiki: #6cbf78;
+  --wb-syntax-caml-key: #79a8d6;
+  --wb-syntax-caml-val: #68beb9;
+  --wb-syntax-bracket: #6c7570;
+  --wb-syntax-invalid: #a49e92;
+  --wb-syntax-heading: #c89d68;
+  --wb-hover-color: #6cbf78;
+  --wb-accent: #5fbd6e;
+  --wb-hover-bg: rgba(255, 255, 255, 0.08);
+  --wb-text-color: #ebe6dc;
+  --wb-accent-text-color: #9a948a;
+  --wb-background-color: #27262b;
+  --wb-background-accent-color: #1f1e23;
+  --wb-accent-color-light: #44434d;
+  --wb-accent-color-dark: #252429;
+  --wb-textbox-color: #2f3038;
+  --wb-box-background: #44434d;
+  --wb-editor-content-bg: #232228;
+  --wb-editor-banner-bg: #232228;
+  --wb-dirt: #2f3038;
+  --wb-view-link: var(--wb-text-color);
+  --wb-view-zombie: var(--wb-syntax-invalid);
+  --wb-snippet-text: color-mix(in srgb, var(--wb-text-color) 10%, var(--wb-accent-text-color));
+  --wb-snippet-mark: #7bce85;
+  --wb-context-box-bg: #2d2c33;
+  /* node dots: fixed band in dark */
+  --wb-node-zombie: var(--wb-accent-text-color);
+  --wb-node-band-fixed: var(--wb-accent-color-light);
+  /* graph (treehouze): links take --wb-accent-color-light, background the editor bg */
+  --th-link: var(--wb-accent-color-light);
+  --th-text: #e0e0e0;
+  --th-text-secondary: #ccc;
+  --th-text-muted: #888;
+  --th-bg: #2a2a2a;
+  --th-bg-hover: #333;
+  --th-bg-input: #1e1e1e;
+  --th-border: #444;
+  --th-border-subtle: #3a3a3a;
+  /* the starter's t.doc.toml colors, nudged 10% toward white for dark (doctype-colors.ts) */
+  --dt-index: #f2cc35;
+  --dt-entry: #46b746;
+  --dt-doc: #46b746;
+  --dt-book: #fc5240;
+  --dt-zombie: var(--wb-node-zombie);
+  font-family: 'Open Sans', system-ui, sans-serif;
+  color: var(--wb-text-color);
+}
+
+:root[data-theme='light'] .tendr-app {
+  --wb-syntax-wiki: #3f8c4d;
+  --wb-syntax-caml-key: #336a99;
+  --wb-syntax-caml-val: #357d78;
+  --wb-syntax-bracket: #8aaa9a;
+  --wb-syntax-invalid: #9a9388;
+  --wb-syntax-heading: #9a673b;
+  --wb-hover-color: #b59a48;
+  --wb-accent: #4ea85f;
+  --wb-hover-bg: rgba(0, 0, 0, 0.06);
+  --wb-text-color: #2f2820;
+  --wb-accent-text-color: #7c7260;
+  --wb-background-color: #f0e8cf;
+  --wb-background-accent-color: #e9e0c3;
+  --wb-accent-color-light: #e3d8b2;
+  --wb-accent-color-dark: #c9bc8a;
+  --wb-textbox-color: #f6f2e0;
+  --wb-box-background: #ffffff;
+  --wb-editor-content-bg: #f6f2e0;
+  --wb-editor-banner-bg: #f6f2e0;
+  --wb-dirt: #f6f2e0;
+  --wb-snippet-text: color-mix(in srgb, var(--wb-text-color) 35%, var(--wb-accent-text-color));
+  --wb-snippet-mark: var(--wb-syntax-wiki);
+  --wb-context-box-bg: color-mix(in srgb, var(--wb-accent-color-dark) 50%, white);
+  /* light: no fixed band, each dot's band is its own color 30% toward black */
+  --wb-node-band-fixed: initial;
+  --th-text: var(--wb-text-color);
+  --th-text-secondary: var(--wb-accent-text-color);
+  --th-text-muted: var(--wb-accent-text-color);
+  --th-bg: var(--wb-background-accent-color);
+  --th-bg-hover: var(--wb-hover-bg);
+  --th-bg-input: var(--wb-textbox-color);
+  --th-border: var(--wb-accent-color-dark);
+  --th-border-subtle: var(--wb-accent-color-light);
+  /* 15% toward black for light */
+  --dt-index: #cca81a;
+  --dt-entry: #2a952a;
+  --dt-doc: #2a952a;
+  --dt-book: #d53625;
+}
+
+/* the "many views" section pulses the open note wherever a pane shows it */
+.tendr-app .note-focus {
+  border-radius: 3px;
+}
+
+.views-pulse .tendr-app .note-focus {
+  animation: note-pulse 1.6s ease-in-out;
+}
+
+@keyframes note-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: 0 0 0 2px var(--wb-accent), 0 0 14px 2px color-mix(in srgb, var(--wb-accent) 55%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .views-pulse .tendr-app .note-focus {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--wb-accent);
+  }
+}
+
+/* decorative panes clip to their height with a soft bottom fade instead of scrolling,
+   so the wheel always scrolls the page */
+.tendr-app {
+  --clip-fade: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+}
+
+/* demo controls that do nothing on this page: greyed out (paired with aria-disabled) */
+.tendr-app .demo-off {
+  opacity: 0.35;
+  cursor: default;
+}

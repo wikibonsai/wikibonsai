@@ -1,0 +1,44 @@
+{
+  "name": "wikibonsai-tend",
+  "displayName": "WikiBonsai Tendr",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "tend.wikibonsai.io: the WikiBonsai app for tending a digital garden of plain-text notes.",
+  "license": "GPL-3.0",
+  "author": {
+    "name": "manunamz",
+    "email": "manunamz@pm.me"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wikibonsai/wikibonsai",
+    "directory": "sites/tend"
+  },
+  "scripts": {
+    "build": "vite build",
+    "clean": "del-cli .svelte-kit .netlify build",
+    "rebuild": "yarn clean && yarn build",
+    "postbuild": "npx svelte-sitemap --domain https://tend.wikibonsai.io",
+    "dev": "vite dev",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@wikibonsai/hue-styles": "file:../../../base/hue-styles"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.2",
+    "@sveltejs/kit": "^2.5.10",
+    "@sveltejs/vite-plugin-svelte": "^3.1.0",
+    "@types/node": "^12.6.6",
+    "del-cli": "^5.1.0",
+    "svelte": "^4.2.17",
+    "svelte-check": "^3.7.1",
+    "svelte-preprocess": "^5.1.4",
+    "svelte-sitemap": "^2.6.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.12"
+  }
+}
