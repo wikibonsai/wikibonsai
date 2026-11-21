@@ -7,6 +7,8 @@ export default defineConfig({
   ],
   // allows vite access to the trees dir and the shared ui package
   server: {
+    port: 5192,
+    strictPort: true,
     fs: {
       allow: ['./', '../../packages']
     }

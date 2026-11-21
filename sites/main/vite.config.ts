@@ -45,6 +45,8 @@ export default defineConfig({
   ],
   // allows vite access to the site's markdown dirs (./_content) and the shared ui package
   server: {
+    port: 5191,
+    strictPort: true,
     fs: {
       allow: ['./', '../../packages']
     }

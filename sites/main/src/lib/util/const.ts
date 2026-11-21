@@ -7,7 +7,8 @@ export const ROUTE_CONSULT       : string = '/consult';
 ////
 // external urls
 // sites
-export const URL_TREE            : string = 'https://tree.wikibonsai.io';
+// (`yarn dev` at the repo root points these at the local dev servers)
+export const URL_TREE            : string = import.meta.env.VITE_URL_TREE ?? 'https://tree.wikibonsai.io';
 // apps
 export const URL_GERMINATOR      : string = 'https://germ-inator.netlify.app/';
 export const URL_TREE_TRAINER    : string = 'https://tree-trainer.netlify.app/';

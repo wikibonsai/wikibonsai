@@ -3,6 +3,9 @@
   "private": true,
   "description": "WikiBonsai sites: wikibonsai.io and its subdomains.",
   "license": "GPL-3.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs"
+  },
   "workspaces": [
     "sites/*",
     "packages/*"

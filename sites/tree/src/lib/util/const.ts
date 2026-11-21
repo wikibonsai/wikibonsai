@@ -6,7 +6,8 @@ export const ROUTE_ROOT          : string = '/';
 ////
 // external urls
 // sites
-export const URL_ROOT            : string = 'https://wikibonsai.io';
+// (`yarn dev` at the repo root points these at the local dev servers)
+export const URL_ROOT            : string = import.meta.env.VITE_URL_MAIN ?? 'https://wikibonsai.io';
 // apps
 export const URL_GERMINATOR      : string = 'https://germ-inator.netlify.app/';
 export const URL_VSCODE_PLUGIN   : string = 'https://marketplace.visualstudio.com/items?itemName=manunamz.vscode-tendr';
