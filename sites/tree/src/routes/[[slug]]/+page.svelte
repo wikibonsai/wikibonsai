@@ -121,10 +121,10 @@
       flex-direction: column;
       font-size: 0.7rem;
       gap: 0.4rem;
-      /* stacked beneath the pinned theme icon (top 20px right 20px) */
+      /* stacked beneath the map's control panel (top 18px, about 50px tall) */
       position: absolute;
       right: 20px;
-      top: 60px;
+      top: 80px;
       z-index: 3;
     }
   }

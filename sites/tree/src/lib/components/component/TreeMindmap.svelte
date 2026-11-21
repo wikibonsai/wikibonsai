@@ -6,6 +6,9 @@
   import { treeGarden } from '$lib/mindmap/garden';
   import { coverageDots } from '$lib/util/encyclopedia';
   import { theme } from '$ui/util/store';
+  import CollapseAllIcon from '$lib/components/icons/CollapseAllIcon.svelte';
+  import ExpandAllIcon from '$lib/components/icons/ExpandAllIcon.svelte';
+  import FitIcon from '$lib/components/icons/FitIcon.svelte';
 
   export let markdown: string;
 
@@ -127,14 +130,15 @@
   {/if}
 
 
-  <!-- the corner row: the folds, the view toggle, then whatever the page adds (its theme toggle), side by side so none covers another -->
-  <div class="mindmap-corner">
+  <!-- the control panel: the folds, the view toggle, then whatever the page adds (its theme toggle), one row so none covers another -->
+  <div class="mindmap-corner" role="toolbar" aria-label="map controls">
     {#if ready}
       <div class="mindmap-folds" role="group" aria-label="the map's folds">
-        <button class="mindmap-btn" title="the whole tree (f)" on:click={() => stage?.fit()}>fit</button>
-        <button class="mindmap-btn" title="expand all (])" on:click={() => stage?.fold('expand')}>expand all</button>
-        <button class="mindmap-btn" title="collapse all ([)" on:click={() => stage?.fold('collapse')}>collapse all</button>
+        <button class="mindmap-btn" title="the whole tree (f)" aria-label="fit the whole tree" on:click={() => stage?.fit()}><FitIcon /></button>
+        <button class="mindmap-btn" title="expand all (])" aria-label="expand all" on:click={() => stage?.fold('expand')}><ExpandAllIcon /></button>
+        <button class="mindmap-btn" title="collapse all ([)" aria-label="collapse all" on:click={() => stage?.fold('collapse')}><CollapseAllIcon /></button>
       </div>
+      <span class="mindmap-sep" aria-hidden="true"></span>
     {/if}
     <div class="mindmap-dims" role="radiogroup" aria-label="map view">
       {#each DIMS as d (d)}
@@ -147,6 +151,7 @@
                 on:click={() => (dim = d)}>{d.toUpperCase()}</button>
       {/each}
     </div>
+    <span class="mindmap-sep" aria-hidden="true"></span>
     <slot name="corner" />
   </div>
 
@@ -208,17 +213,26 @@
 
   .mindmap-corner {
     align-items: center;
+    background-color: color-mix(in srgb, var(--background-color, transparent) 85%, transparent);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
     display: flex;
-    gap: 1rem;
+    gap: 0.35rem;
+    padding: 3px 6px;
     position: absolute;
     right: 20px;
     top: 18px;
     z-index: 3;
   }
 
+  .mindmap-sep {
+    align-self: stretch;
+    background-color: var(--border-subtle);
+    margin: 4px 0.1rem;
+    width: 1px;
+  }
+
   .mindmap-dims {
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
     display: inline-flex;
     gap: 2px;
     padding: 2px;
@@ -230,9 +244,9 @@
     border: none;
     color: var(--accent-text-color);
     cursor: pointer;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    padding: 0.3rem 0.7rem;
+    display: inline-flex;
+    font-size: 1.05rem;
+    padding: 0.35rem 0.45rem;
   }
 
   .mindmap-dim {
@@ -265,11 +279,10 @@
 
   .mindmap-folds {
     display: flex;
-    gap: 0.4rem;
+    gap: 2px;
   }
 
   .mindmap-btn {
-    border: 1px solid var(--border-subtle);
     border-radius: 6px;
     color: var(--text-color);
   }
