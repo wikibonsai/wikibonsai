@@ -106,9 +106,29 @@ export function paintMapLeader(ctx: CanvasRenderingContext2D, p: MapLabelPaint, 
   ctx.globalAlpha = 1;
 }
 /** THE LABELS painted in one paper's tokens: every leader first, then every chip over them (the better ranked last, on top) */
+/** (tree site only) the coloured dots a label carries in a row under its chip's underline: a ref's colours, none by default */
+let labelDots: (ref: string) => readonly string[] = (): readonly string[] => [];
+export function setMapLabelDots(dots: (ref: string) => readonly string[]): void { labelDots = dots; }
+const LABEL_DOT_R: number = 2.5;
+const LABEL_DOT_GAP: number = 2;
+function paintMapLabelDots(ctx: CanvasRenderingContext2D, p: MapLabelPaint): void {
+  const dots: readonly string[] = labelDots(p.ref);
+  if (dots.length === 0) { return; }
+  const y: number = p.y1 + LABEL_DOT_GAP + LABEL_DOT_R;
+  ctx.save();
+  ctx.globalAlpha = p.alpha;
+  dots.forEach((c: string, i: number): void => {
+    ctx.beginPath();
+    ctx.arc(p.x0 + LABEL_DOT_GAP + LABEL_DOT_R + i * (2 * LABEL_DOT_R + LABEL_DOT_GAP), y, LABEL_DOT_R, 0, Math.PI * 2);
+    ctx.fillStyle = c;
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
 export function paintMapLabels(ctx: CanvasRenderingContext2D, ps: ReadonlyArray<MapLabelPaint>, tok: MapLabelTokens): void {
   for (const p of ps) { paintMapLeader(ctx, p, tok.leaderHalo); }
-  for (const p of ps) { paintMapLabel(ctx, p, tok.chip, tok.halo); }
+  for (const p of ps) { paintMapLabel(ctx, p, tok.chip, tok.halo); paintMapLabelDots(ctx, p); }
 }
 
 /**

@@ -9,7 +9,7 @@ import { foldBase, handFoldsOf, mapFoldAction, withHandFolds, withPath, type Map
 import { gardenTreeTone } from './lib/foliage/semtree-world';
 import { treeViewKey, type TreeViewKey } from './lib/room/tree-view';
 import { flatTheme, type FlatPaperId, type FlatTheme } from './lib/foliage/semtree-flatmap-look';
-import { MapLabelOverlay, mapLabelTokens } from './lib/foliage/semtree-mindmap-labels-draw';
+import { MapLabelOverlay, mapLabelTokens, setMapLabelDots } from './lib/foliage/semtree-mindmap-labels-draw';
 
 
 export interface MindmapHover { ref: string; kind: 'tag' | 'note'; x: number; y: number }
@@ -26,6 +26,8 @@ export interface MindmapMountOpts {
   onUnpick: () => void;
   // the first frame is drawn (the page fades the map in)
   onReady: () => void;
+  // the coverage dots a node's label carries (its encyclopedias' colours)
+  labelDots: (ref: string) => readonly string[];
 }
 
 export interface MindmapMount {
@@ -44,6 +46,7 @@ const CLICK_SLOP_PX: number = 5;
 export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: MindmapMountOpts): MindmapMount {
   const reducedMotion: boolean = opts.reducedMotion;
   const idx: Map<string, TagInfo> = tagIndex(garden);
+  setMapLabelDots(opts.labelDots);
   const parentOf: Map<string, string> = new Map();
   for (const t of idx.values()) { for (const n of t.notes) { parentOf.set(n, t.ref); } }
 

@@ -4,6 +4,7 @@ import { MAP_BUDGET } from './lib/foliage/semtree-mindmap-view';
 import { mapDefaultFolds } from './lib/foliage/semtree-mindmap-nav';
 import { foldBase, mapFoldAction, withHandFolds, handFoldsOf, type MapAll, type MapFoldAction } from './lib/foliage/semtree-mindmap-folds';
 import { mountFlatMap, type FlatMap } from './lib/foliage/semtree-flatmap-draw';
+import { setMapLabelDots } from './lib/foliage/semtree-mindmap-labels-draw';
 import { flatTheme, type FlatPaperId, type FlatTheme } from './lib/foliage/semtree-flatmap-look';
 import type { FlatHit } from './lib/foliage/semtree-flatmap';
 import { gardenTreeTone } from './lib/foliage/semtree-world';
@@ -18,6 +19,7 @@ const KEY_ZOOM: number = 1.25;
 export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: MindmapMountOpts): MindmapMount {
   const reducedMotion: boolean = opts.reducedMotion;
   const idx: Map<string, TagInfo> = tagIndex(garden);
+  setMapLabelDots(opts.labelDots);
   const paper: FlatPaperId = opts.paper;
   const th: FlatTheme = flatTheme(idx, { theme: opts.theme, tone: gardenTreeTone(opts.skin), paper });
   // memory-den's default folds at first (the top levels open, the rest folded with their "+N"), so a wide tree reads at fit

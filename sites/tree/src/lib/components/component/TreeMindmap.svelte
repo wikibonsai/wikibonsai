@@ -93,6 +93,7 @@
       onPick: (ref: string): void => { open(ref).catch(fail); },
       onUnpick: (): void => { picked = null; dispatch('unpick', null); },
       onReady: (): void => { ready = true; },
+      labelDots: (ref: string): string[] => dotsOf(tree.items.get(ref) ?? null).map((l: ConceptLink): string => l.encyclopedia.dot ?? '').filter((c: string): boolean => c !== ''),
     };
   }
 
