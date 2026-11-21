@@ -162,7 +162,7 @@
        target={isExternal(picked) ? '_blank' : undefined}
        rel={isExternal(picked) ? 'noopener' : undefined}>
       {picked.name}
-      {#each dotsOf(picked) as layer (layer.encyclopedia.id)}<i class="cvg-dot cvg-{layer.encyclopedia.id}"></i>{/each}
+      {#each dotsOf(picked) as layer (layer.encyclopedia.id)}<i class="cvg-dot" style:background-color={layer.encyclopedia.dot}></i>{/each}
     </a>
   {/if}
 </div>

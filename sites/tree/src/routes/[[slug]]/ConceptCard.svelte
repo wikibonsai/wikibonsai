@@ -98,7 +98,7 @@
              target="_blank"
              rel="noopener"
              title={conceptLink.encyclopedia.mapped ? conceptLink.encyclopedia.label : `${conceptLink.encyclopedia.label} (coverage unverified)`}>
-            {#if conceptLink.encyclopedia.mapped}<i class="cvg-dot cvg-{conceptLink.encyclopedia.id}"></i>{/if}
+            {#if conceptLink.encyclopedia.mapped}<i class="cvg-dot" style:background-color={conceptLink.encyclopedia.dot}></i>{/if}
             {conceptLink.encyclopedia.short}
           </a>
         {/each}

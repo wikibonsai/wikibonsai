@@ -30,7 +30,7 @@
          target="_blank"
          rel="noopener"
          title={encyclopedia.label}>
-        <i class="cvg-dot cvg-{encyclopedia.id}"></i>{encyclopedia.short}
+        <i class="cvg-dot" style:background-color={encyclopedia.dot}></i>{encyclopedia.short}
       </a>
     {/each}
     <span class="cvg-legend-note">wikipedia + grokipedia<br/>attempted for all concepts</span>
@@ -63,11 +63,6 @@
     width: 5px;
   }
 
-  :global(.cvg-simple-wikipedia) { background-color: #EEC746; }
-  :global(.cvg-encyclopedia-of-mathematics) { background-color: #31AF31; }
-  :global(.cvg-mathworld) { background-color: #EDA02E; }
-  :global(.cvg-britannica) { background-color: #4A90D9; }
-  :global(.cvg-sep) { background-color: #DA3434; }
 
   .cvg-legend {
     /* small: the mind map already crowds the viewport */

@@ -24,6 +24,8 @@ export interface Encyclopedia {
   // per-concept presence known from the concept map (drives tree coverage dots);
   // unmapped entries link blind: wikipedia is universal, grokipedia is unverifiable
   mapped: boolean;
+  // the coverage dot's colour (legend, card chips, map labels); null for the unmapped
+  dot: string | null;
   // 'token' is the underscored wikipedia title, e.g. 'Number_theory'; undefined = concept not covered
   url: (token: string) => string | undefined;
 }
@@ -38,6 +40,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'Wikipedia',
     home: 'https://en.wikipedia.org',
     mapped: false,
+    dot: null,
     url: (token: string): string | undefined => `https://${WIKIPEDIA_HOST}/wiki/${token}`,
   },
   {
@@ -46,6 +49,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'Grokipedia',
     home: 'https://grokipedia.com',
     mapped: false,
+    dot: null,
     url: (token: string): string | undefined => `https://grokipedia.com/page/${token}`,
   },
   {
@@ -54,6 +58,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'Simple Wikipedia',
     home: 'https://simple.wikipedia.org',
     mapped: true,
+    dot: '#EEC746',
     url: (token: string): string | undefined => {
       const title: string | undefined = CONCEPT_MAP[token]?.simple;
       return (title !== undefined) ? `https://simple.wikipedia.org/wiki/${title.replace(/ /g, '_')}` : undefined;
@@ -65,6 +70,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'Encyclopedia of Math',
     home: 'https://encyclopediaofmath.org',
     mapped: true,
+    dot: '#31AF31',
     url: (token: string): string | undefined => {
       const articleId: string | undefined = CONCEPT_MAP[token]?.eom;
       return (articleId !== undefined) ? `https://encyclopediaofmath.org/wiki/${articleId}` : undefined;
@@ -76,6 +82,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'MathWorld',
     home: 'https://mathworld.wolfram.com',
     mapped: true,
+    dot: '#EDA02E',
     url: (token: string): string | undefined => {
       const articleId: string | undefined = CONCEPT_MAP[token]?.mathworld;
       return (articleId !== undefined) ? `https://mathworld.wolfram.com/${articleId}.html` : undefined;
@@ -87,6 +94,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'Britannica',
     home: 'https://www.britannica.com',
     mapped: true,
+    dot: '#4A90D9',
     url: (token: string): string | undefined => {
       const articlePath: string | undefined = CONCEPT_MAP[token]?.britannica;
       return (articlePath !== undefined) ? `https://www.britannica.com/${articlePath}` : undefined;
@@ -98,6 +106,7 @@ export const ENCYCLOPEDIAS: Encyclopedia[] = [
     short: 'Stanford Encyclopedia',
     home: 'https://plato.stanford.edu',
     mapped: true,
+    dot: '#DA3434',
     url: (token: string): string | undefined => {
       const entryId: string | undefined = CONCEPT_MAP[token]?.sep;
       return (entryId !== undefined) ? `https://plato.stanford.edu/entries/${entryId}/` : undefined;
