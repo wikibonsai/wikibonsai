@@ -64,3 +64,52 @@ export const CREATE_NAME: string = 'syntopicon';
 export function createTarget(choice: DoctypeChoice, name: string): string {
   return `${choice.path.replace(/\/+$/, '')}/${choice.prefix}${name}.md`;
 }
+
+// toml highlight classes (cm-theme.ts tags for the toml stream parser's token names); the
+// .t-* colors live in styles/tendr-app.css
+export const TOML_CLASS: Record<TomlToken, string> = {
+  plain: '',
+  comment: 't-comment',
+  heading: 't-heading',
+  key: 't-key',
+  string: 't-string',
+  operator: '',
+  punct: 't-punct',
+  bool: 't-string',
+  number: 't-string',
+};
+
+// the many views doctype pane: the type file lines behind active-reading, an entry. the
+// [doc] attrs list templates every note's attrs; the compute rows fill some of them.
+// focus lines pulse with the note. line numbers are the starter files' own.
+export interface TypeFileLine extends TomlLine {
+  focus: boolean;
+}
+
+export interface TypeFile {
+  name: string;
+  lines: TypeFileLine[];
+}
+
+// the starter's t.attr.toml rows for the attrs every note starts with: the compute rows
+// fill themselves; title is declared with nothing to compute
+export const ATTR_TOML: TypeFileLine[] = [
+  { n: 6, focus: true, tokens: [['ctime', 'key'], [' ', 'plain'], ['=', 'operator'], [' ', 'plain'], ['{ compute = "created" }', 'string']] },
+  { n: 10, focus: true, tokens: [['id', 'key'], ['    ', 'plain'], ['=', 'operator'], [' ', 'plain'], ['{ compute = "id" }', 'string']] },
+  { n: 15, focus: true, tokens: [['mtime', 'key'], [' ', 'plain'], ['=', 'operator'], [' ', 'plain'], ['{ compute = "modified" }', 'string']] },
+  { n: 28, focus: false, tokens: [['title', 'key'], [' ', 'plain'], ['=', 'operator'], [' ', 'plain'], ['{}', 'string']] },
+  { n: 31, focus: true, tokens: [['vtime', 'key'], [' ', 'plain'], ['=', 'operator'], [' ', 'plain'], ['{ compute = "viewed" }', 'string']] },
+];
+
+export const ENTRY_TYPE_FILES: TypeFile[] = [
+  {
+    name: 't.doc.toml',
+    lines: [
+      { n: 3, focus: false, tokens: [['[doc]', 'heading']] },
+      { n: 6, focus: true, tokens: [['attrs', 'key'], ['  ', 'plain'], ['=', 'operator'], [' ', 'plain'], ["['title', 'id', 'ctime', 'mtime', 'vtime']", 'string']] },
+      { n: 15, focus: false, tokens: [['[entry]', 'heading']] },
+      { n: 19, focus: false, tokens: [['path', 'key'], ['   ', 'plain'], ['=', 'operator'], [' ', 'plain'], ['"/tree/entries/"', 'string']] },
+    ],
+  },
+  { name: 't.attr.toml', lines: ATTR_TOML },
+];

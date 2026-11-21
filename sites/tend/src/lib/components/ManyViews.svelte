@@ -11,8 +11,9 @@
   import GraphView from './app/GraphView.svelte';
   import NoteEditor from './app/NoteEditor.svelte';
   import SemTree from './app/SemTree.svelte';
+  import TypesView from './app/TypesView.svelte';
 
-  type ViewId = 'files' | 'semtree' | 'graph' | 'back' | 'editor' | 'zen';
+  type ViewId = 'files' | 'semtree' | 'graph' | 'back' | 'zen' | 'types';
 
   interface View {
     id: ViewId;
@@ -20,13 +21,14 @@
     label: string;
   }
 
-  // row 1: File Tree, Editor, Graph; row 2: Semantic Tree, Zen (in preview mode), Context Back
+  // row 1: File Tree, Zen (in preview mode), Graph; row 2: Semantic Tree, the note's doctype
+  // (its type files, not an app view), Context Back
   const VIEWS: View[] = [
     { id: 'files', icon: 'fileTree', label: 'File Tree' },
-    { id: 'editor', icon: 'edit', label: 'Editor' },
+    { id: 'zen', icon: 'zen', label: 'Zen' },
     { id: 'graph', icon: 'graph', label: 'Graph' },
     { id: 'semtree', icon: 'semtree', label: 'Semantic Tree' },
-    { id: 'zen', icon: 'zen', label: 'Zen' },
+    { id: 'types', icon: 'file', label: 'Doctype' },
     { id: 'back', icon: 'linkBack', label: 'Context Back' },
   ];
 
@@ -66,12 +68,12 @@
 <div class="views" class:views-pulse={pulsing} bind:this={grid}>
   {#each VIEWS as view (view.id)}
     <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-    <figure class="view tendr-app" tabindex="0" aria-label="{view.label} showing {NOTE_NAME}"
+    <figure class="view tendr-app" class:view-zen={view.id === 'zen'} tabindex="0" aria-label="{view.label} showing {NOTE_NAME}"
             on:mouseenter={pulse} on:focus={pulse}>
       <figcaption class="strip">
         <span class="strip-icon">{@html APP_ICONS[view.icon]}</span>
         <span>{view.label}</span>
-        {#if view.id === 'back' || view.id === 'zen'}<span class="subject note-focus">{titleOf(NOTE_NAME)}</span>{/if}
+        {#if view.id === 'back' || view.id === 'zen' || view.id === 'types'}<span class="subject note-focus">{titleOf(NOTE_NAME)}</span>{/if}
       </figcaption>
       <div class="body">
         {#if view.id === 'files'}
@@ -82,8 +84,8 @@
           <GraphView zoom={1} interactive={false}></GraphView>
         {:else if view.id === 'back'}
           <ContextRefs lens="back"></ContextRefs>
-        {:else if view.id === 'editor'}
-          <NoteEditor mode="edit" interactive={false}></NoteEditor>
+        {:else if view.id === 'types'}
+          <TypesView></TypesView>
         {:else}
           <NoteEditor mode="preview" zen={true} interactive={false} attrsCollapsed={true}></NoteEditor>
         {/if}
@@ -118,6 +120,19 @@
     border-color: var(--wb-accent);
     outline: none;
     transform: translateY(-2px);
+  }
+
+  /* the zen pane is the note itself: its whole border pulses with the note */
+  :global(.views-pulse) .view-zen {
+    animation: zen-pulse 1.6s ease-in-out;
+  }
+
+  @keyframes zen-pulse {
+    0%, 100% { border-color: var(--wb-accent-color-light); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25); }
+    35% {
+      border-color: var(--wb-accent);
+      box-shadow: 0 0 0 2px var(--wb-accent), 0 0 22px 4px color-mix(in srgb, var(--wb-accent) 55%, transparent), 0 14px 36px rgba(0, 0, 0, 0.25);
+    }
   }
 
   .strip {
@@ -180,6 +195,11 @@
   @media (prefers-reduced-motion: reduce) {
     .view {
       transition: none;
+    }
+
+    :global(.views-pulse) .view-zen {
+      animation: none;
+      border-color: var(--wb-accent);
     }
   }
 </style>

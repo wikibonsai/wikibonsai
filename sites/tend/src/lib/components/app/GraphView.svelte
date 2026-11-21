@@ -135,6 +135,10 @@
       {@const p = at(pos, n.id)}
       {#if n.id === NOTE_NAME}
         <circle cx={p.x} cy={p.y} r={RADIUS * 2.5} fill="url(#glow)" opacity="0.4"></circle>
+        <!-- a radar blip: rings spread from the note on each pulse of the "many views" grid -->
+        {#each [0, 1, 2] as ring (ring)}
+          <circle class="blip-ring" cx={p.x} cy={p.y} r={RADIUS} style="--ring: {ring}"></circle>
+        {/each}
       {/if}
       <!-- svelte-ignore a11y-no-static-element-interactions -->
       <g class="node" class:note-focus-node={n.id === NOTE_NAME} opacity={nodeAlpha(n.id, hovered, lit)}
@@ -404,8 +408,32 @@
     35% { stroke: var(--wb-accent); stroke-width: 6px; }
   }
 
+  .blip-ring {
+    fill: none;
+    stroke: var(--wb-accent);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :global(.views-pulse) .blip-ring {
+    animation: blip-ring 1.8s ease-out calc(var(--ring) * 0.35s) both;
+  }
+
+  @keyframes blip-ring {
+    0% { opacity: 0.95; transform: scale(1); }
+    100% { opacity: 0; transform: scale(14); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .th-pane-panel {
+      animation: none;
+    }
+
+    :global(.views-pulse) .blip-ring {
       animation: none;
     }
   }

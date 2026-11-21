@@ -73,3 +73,10 @@ export const DAILY_NOTE_SOURCE: SourceLine[] = [
   { text: ': vtime :: 2026-08-11 12:25:19 -04:00', kind: 'caml', depth: 0, tokens: [[0, 2, 'mark'], [2, 7, 'key'], [7, 11, 'mark'], [11, 37, 'val']] },
   { text: '', kind: 'blank', depth: 0, tokens: [] },
 ];
+
+// a daily note tagged with a branch of the tree (the tag tree demo; hand written, not in the starter)
+export const TAGGED_NOTE_SOURCE: SourceLine[] = [
+  { text: ': tag :: [[active-reading]]', kind: 'caml', depth: 0, tokens: [[0, 2, 'mark'], [2, 5, 'key'], [5, 11, 'mark'], [11, 25, 'ref'], [25, 27, 'mark']] },
+  { text: '', kind: 'blank', depth: 0, tokens: [] },
+  { text: '- read chapter 2 of [[how-to-read-a-book]] with the 4 questions in hand.', kind: 'list', depth: 0, tokens: [[0, 1, 'listmark'], [1, 2, 'plain'], [2, 20, 'list'], [20, 22, 'mark'], [22, 40, 'ref'], [40, 42, 'mark'], [42, 72, 'list']] },
+];

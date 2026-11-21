@@ -49,6 +49,14 @@
 
   const features: Feature[] = [
     {
+      title: 'Bottomless Tag Trees',
+      body: 'Index notes are plain bullet lists. tendr grows them into one semantic tree you can browse and rearrange. It does what hierarchical tags try to do, with no limit on depth or levels: a bottomless tag tree that just works. Tag any note with a branch to file it there, at any depth.',
+      demo: 'semtree',
+      size: '--ph: 386.64px; --ph-700: 658.64px',
+      label: 'the semantic tree, the i.read index note that builds it, and a daily note tagged with one of its branches',
+      note: 'bullets become branches',
+    },
+    {
       title: 'See Where Every Note Sits',
       body: 'Context views list what links to a note and what it links to. A garden health list finds the notes that still need connecting: zombies, isolates, orphans, and spurs.',
       demo: 'context',
@@ -57,19 +65,11 @@
       note: 'links in, links out',
     },
     {
-      title: 'One Tree Over All Your Notes',
-      body: 'Index notes are plain bullet lists. tendr grows them into one semantic tree you can browse and rearrange.',
-      demo: 'semtree',
-      size: '--ph: 386.64px; --ph-700: 514.64px',
-      label: 'the semantic tree next to the i.read index note that builds it',
-      note: 'bullets become branches',
-    },
-    {
-      title: 'Give Every Note a Type',
-      body: 'Declare your note types in one plain file: where they live, their prefix, color, icon, and default attributes. tendr colors them everywhere, files new notes in the right folder, and starts them from their template.',
+      title: 'Note and Attribute Types',
+      body: 'Declare your note types in one plain file: where they live, their prefix, color, icon, and default attributes. tendr colors them everywhere, files new notes in the right folder, and starts them from their template. A second file, t.attr.toml, declares attributes, and some fill themselves: ids and created, modified, and viewed times.',
       demo: 'doctypes',
-      size: '--ph: 418.64px; --ph-700: 514.64px',
-      label: 't.doc.toml beside the wizard offering to create a note as each doctype, with where it would land',
+      size: '--ph: 418.64px; --ph-700: 605.58px',
+      label: 't.doc.toml beside the wizard offering to create a note as each doctype, with where it would land, and the t.attr.toml rows that fill themselves',
       note: 'books are red, indexes gold',
     },
     {
@@ -115,8 +115,8 @@
   ];
 
   // features tabs: one demo at a time, each mounted the first time its tab opens
-  const DEFAULT_FEATURE: number = features.findIndex((feature: Feature) => feature.demo === 'zen');
-  if (DEFAULT_FEATURE === -1) throw new Error('features: no zen feature to open by default');
+  const DEFAULT_FEATURE: number = features.findIndex((feature: Feature) => feature.demo === 'semtree');
+  if (DEFAULT_FEATURE === -1) throw new Error('features: no semtree feature to open by default');
   let active: number = DEFAULT_FEATURE;
   let opened: Set<number> = new Set([DEFAULT_FEATURE]);
   const tabs: HTMLButtonElement[] = [];

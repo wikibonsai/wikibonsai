@@ -7,9 +7,10 @@
   // same pane pieces as AppWindow (./app/) over the same vault and note.
   import type { RefLine } from '$lib/data/app-sample';
   import { NOTE_NAME, REFS_TO_NOTE, SEM_TREE, WIZARD_HITS, WIZARD_QUERY } from '$lib/data/app-sample';
-  import type { DoctypeChoice, TomlLine, TomlToken } from '$lib/data/app-doctypes';
-  import { CREATE_NAME, DOCTYPE_CHOICES, DOCTYPE_TOML, createTarget } from '$lib/data/app-doctypes';
-  import { INDEX_NOTE_SOURCE } from '$lib/data/app-tokens';
+  import type { DoctypeChoice, TomlLine } from '$lib/data/app-doctypes';
+  import { ATTR_TOML, CREATE_NAME, DOCTYPE_CHOICES, DOCTYPE_TOML, TOML_CLASS, createTarget } from '$lib/data/app-doctypes';
+  import { INDEX_NOTE_SOURCE, TAGGED_NOTE_SOURCE } from '$lib/data/app-tokens';
+  import type { SourceLine } from '$lib/data/app-tokens';
   import AppFrame from './app/AppFrame.svelte';
   import Chevron from './app/Chevron.svelte';
   import ContextPhase from './app/ContextPhase.svelte';
@@ -25,18 +26,9 @@
   export let kind: DemoKind;
   export let label: string;
 
-  // toml highlight classes (cm-theme.ts tags for the toml stream parser's token names)
-  const TOML_CLASS: Record<TomlToken, string> = {
-    plain: '',
-    comment: 't-comment',
-    heading: 't-heading',
-    key: 't-key',
-    string: 't-string',
-    operator: '',
-    punct: 't-punct',
-    bool: 't-string',
-    number: 't-string',
-  };
+  // the tag tree demo fits three panes side by side: its notes drop their timestamps
+  const RGX_TIME_ATTR: RegExp = /^: [cmv]time /;
+  const untimed = (lines: SourceLine[]): SourceLine[] => lines.filter((line: SourceLine): boolean => !RGX_TIME_ATTR.test(line.text));
 
   // the zen demo: zen editor first, the default layout one click away
   let zenOn: boolean = true;
@@ -62,10 +54,14 @@
   </AppFrame>
 {:else if kind === 'semtree'}
   <AppFrame {label} height="22rem" stack={true}>
-    <div class="cols tree-split">
+    <!-- the tree, the index whose bullets grow it, and a note tagged with one of its branches -->
+    <div class="cols tag-split">
       <div class="col side"><SemTree rows={SEM_TREE.slice(2, 9)}></SemTree></div>
       <div class="col main">
-        <NoteEditor mode="edit" lines={INDEX_NOTE_SOURCE} title="reading index" ancestors={['i.root']} foldable={[9, 10]} cursorLine={13} interactive={false}></NoteEditor>
+        <NoteEditor mode="edit" lines={untimed(INDEX_NOTE_SOURCE)} title="reading index" ancestors={['i.root']} foldable={[6, 7]} cursorLine={10} interactive={false}></NoteEditor>
+      </div>
+      <div class="col main">
+        <NoteEditor mode="edit" lines={TAGGED_NOTE_SOURCE} title="2026-08-11" ancestors={[]} foldable={[]} cursorLine={1} interactive={false}></NoteEditor>
       </div>
     </div>
   </AppFrame>
@@ -92,7 +88,12 @@
             </div>
           {/each}
         </div>
-        <SemTree rows={SEM_TREE.slice(0, 5)}></SemTree>
+        <div class="file-tab"><span class="tab-name">t.attr.toml</span></div>
+        <div class="toml attr-toml">
+          {#each ATTR_TOML as line (line.n)}
+            <div class="toml-row"><span class="toml-ln">{line.n}</span><span class="toml-line">{#each line.tokens as [text, type]}<span class={TOML_CLASS[type]}>{text}</span>{/each}&#8203;</span></div>
+          {/each}
+        </div>
       </div>
     </div>
   </AppFrame>
@@ -184,6 +185,11 @@
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
+  .cols.tag-split {
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 2.9fr) minmax(0, 2.8fr);
+    font-size: 0.9em;
+  }
+
   .col {
     display: flex;
     flex-direction: column;
@@ -231,6 +237,11 @@
     mask-image: var(--clip-fade);
   }
 
+  /* a few short rows: nothing to clip, so no fade */
+  .toml.attr-toml {
+    mask-image: none;
+  }
+
   .toml-row {
     display: flex;
   }
@@ -247,24 +258,6 @@
   .toml-line {
     white-space: pre-wrap;
     color: var(--wb-text-color);
-  }
-
-  .t-comment,
-  .t-punct {
-    color: var(--wb-accent-text-color);
-  }
-
-  .t-heading {
-    color: var(--wb-syntax-heading);
-    font-weight: bold;
-  }
-
-  .t-key {
-    color: var(--wb-syntax-caml-key);
-  }
-
-  .t-string {
-    color: var(--wb-syntax-caml-val);
   }
 
   .create-picker {
@@ -503,8 +496,19 @@
     .cols.two,
     .cols.three,
     .cols.tree-split,
+    .cols.tag-split,
     .cols.split-even {
       grid-template-columns: 1fr;
+    }
+
+    /* the tagged note is short: it takes only the room its lines need */
+    .cols.tag-split .col:last-child {
+      height: 9rem;
+    }
+
+    /* the create picker and the t.attr.toml rows take the room they need */
+    .cols.split-even .col.side {
+      height: auto;
     }
 
     .col {

@@ -93,6 +93,25 @@
   --dt-book: #d53625;
 }
 
+/* toml highlight (TOML_CLASS in data/app-doctypes.ts) */
+.tendr-app .t-comment,
+.tendr-app .t-punct {
+  color: var(--wb-accent-text-color);
+}
+
+.tendr-app .t-heading {
+  color: var(--wb-syntax-heading);
+  font-weight: bold;
+}
+
+.tendr-app .t-key {
+  color: var(--wb-syntax-caml-key);
+}
+
+.tendr-app .t-string {
+  color: var(--wb-syntax-caml-val);
+}
+
 /* the "many views" section pulses the open note wherever a pane shows it */
 .tendr-app .note-focus {
   border-radius: 3px;
