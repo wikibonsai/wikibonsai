@@ -257,6 +257,10 @@ export interface MapLabelPaint extends MapLabelPlaced { alpha: number; ink: numb
 export const MAP_LABEL_DIM: number = 0.45;
 /** (tree site only, not memory-den's) how far a label off the focus is faded: its whole chip, not just its ink */
 export const MAP_LABEL_OUT_ALPHA: number = 0.35;
+/** (tree site only) the 3d tree's label layers: at rest, by depth along the look, the nearest near, the
+    middle mid, the farthest back (over `reach`, a share of the tree's reach either side of the pivot);
+    hovered or focused, the hovered and focused paths and the focus's children near, the rest hushed */
+export const MAP_LABEL_LAYER = { near: 1, mid: 0.4, back: 0.06, hush: 0, reach: 0.6 } as const;
 
 const overlaps = (a: { x0: number; y0: number; x1: number; y1: number }, b: { x0: number; y0: number; x1: number; y1: number }, gap: number): boolean =>
   a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;

@@ -64,9 +64,9 @@ import {
   type Mindmap3dLayout, type MapPage, type PageSector,
 } from './semtree-mindmap-3d';
 import {
-  mapLabelWants, mapLabelPlace, mapLabelPx, mapLabelSide, mapLabelGoals, mapLabelShown, mapLabelKeyOf, mapLabelText, mapPickedLeaf, mapSelectedFocus, mapHoverPathWarm, MapLabelFader, MAP_LABEL_FADE, MAP_FOCUS_PATH_WARM,
+  mapLabelWants, mapLabelPlace, mapLabelPx, mapLabelSide, mapLabelGoals, mapLabelShown, mapLabelKeyOf, mapLabelText, mapPickedLeaf, mapSelectedFocus, mapFocused, mapHoverPathWarm, MapLabelFader, MAP_LABEL_FADE, MAP_FOCUS_PATH_WARM,
   type MapLabelMode, type MapRect, type MapLabelWant, type MapLabelBox, type MapLabelPlaced, type MapLabelPaint, type MapLabelGarden,
-  MAP_LABEL_OUT_ALPHA,
+  MAP_LABEL_OUT_ALPHA, MAP_LABEL_LAYER,
 } from './semtree-mindmap-labels';
 import { labelTextWidth } from './semtree-mindmap-labels-draw';
 import { flatSets, tintBranch, tintBud, tintLeaf, labelColors, mixHex, type FlatColors, type FlatLook } from './semtree-flatmap';
@@ -478,6 +478,8 @@ export function buildMindmap(garden: GardenNode, opts: MindmapOpts): MindmapView
   const radOf = (l: MindmapLayout): RadialLayout => l as unknown as RadialLayout;
   /** THE RADIAL SHAPE's fading: each file's recession toward the air, its labels' opacity, how far it faces you */
   const radFade: Map<string, number> = new Map(), radAlpha: Map<string, number> = new Map(), radFace: Map<string, number> = new Map(), radLS: Map<string, number> = new Map();
+  // (tree site only) each file's depth along the look, past the pivot, in the tree's reach (-1 nearest, 1 farthest)
+  const radAhead: Map<string, number> = new Map();
   /** LABELS ON HOVER (the radial shape): each file's label's showing now and
       its goal (0 hidden, 1 shown), the files the camera is near, and the fade's clock */
   const hoverLabels: boolean = isRad && (opts.labels ?? 'hover') === 'hover';
@@ -711,9 +713,25 @@ export function buildMindmap(garden: GardenNode, opts: MindmapOpts): MindmapView
       return files.filter((f: string) => mapLabelShown(f, lk, (n: string) => noteTag.get(n)))
         .map((f: string): MapLabelWant => ({ key: mapLabelKeyOf('file', f), kind: 'file', ref: f, text: mapLabelText('file', f), prio: 0, forced: true, rank: 0 }));
     }
+    const near: Set<string> = nearNow();
     return mapLabelWants(files, (r: string) => (noteAt.get(r)?.s ?? 0) >= 0.2, lk, labelMode, labelGarden,
-      // (front files first: a file faded behind the pivot yields to one before it)
-      (r: string) => (idx.get(r)?.depth ?? 0) + (radFade.get(r) ?? 0) * 20);
+      // (front files first: a file faded behind the pivot yields to one before it; (tree site only) the near layer, then the nearest, before the rest)
+      (r: string) => (near.has(r) ? 0 : 50) + (isRad ? backOf(r) * 40 : (idx.get(r)?.depth ?? 0) + (radFade.get(r) ?? 0) * 20));
+  };
+  /** (tree site only) the 3d tree's near layer: focused, the focus path and the focus's children (a hover adds only its own
+      label, forced); else the hovered path */
+  const nearNow = (): Set<string> => {
+    if (mapFocused(lk)) {
+      const out: Set<string> = pathOf(lk.focus ?? (lk.note === null ? null : noteTag.get(lk.note) ?? null));
+      if (lk.focus !== null) { for (const k of idx.get(lk.focus)?.kids ?? []) { out.add(k); } }
+      return out;
+    }
+    return new Set([...pathOf(lk.hoverTag), ...pathOf(lk.hoverNote === null ? null : noteTag.get(lk.hoverNote) ?? null)]);
+  };
+  /** (tree site only) how far back a file stands as the camera looks now: 0 the nearest, 1 the farthest */
+  const backOf = (f: string): number => {
+    const k: number = Math.min(1, Math.max(0, ((radAhead.get(f) ?? 0) + MAP_LABEL_LAYER.reach) / (2 * MAP_LABEL_LAYER.reach)));
+    return k * k * (3 - 2 * k);
   };
   /** the goals again (the look moved): each label asked for as last placed
       (a forced one shown until placed), the rest out; at once under
@@ -1269,6 +1287,7 @@ export function buildMindmap(garden: GardenNode, opts: MindmapOpts): MindmapView
       radFade.set(t.ref, k * MAP_LOOK.recede);
       radAlpha.set(t.ref, 1 - k * (1 - MAP_LOOK.faded));
       radFace.set(t.ref, 1 - 2 * k);
+      radAhead.set(t.ref, ((p.x - tgt.x) * fwd.x + (p.z - tgt.z) * fwd.z) / span);
       radLS.set(t.ref, Math.min(MAP_LOOK.labelGrow, Math.max(1, p.distanceTo(at) / MAP_LOOK.labelNear)));
     }
     writeLabels();
@@ -1391,6 +1410,18 @@ export function buildMindmap(garden: GardenNode, opts: MindmapOpts): MindmapView
     const inFocus: Set<string> | null = lk.focus !== null && idx.has(lk.focus) ? subtree(lk.focus) : null;
     const focusPath: Set<string> = pathOf(lk.focus);
     const outOf = (f: string): boolean => inFocus !== null && !inFocus.has(f) && !focusPath.has(f);
+    // (tree site only) the radial tree's layers: at rest the nearest whole, the middle mid, the farthest back;
+    // hovered or focused, the near layer whole and the rest hushed
+    const near: Set<string> = nearNow();
+    const lit: boolean = lk.focus !== null || lk.note !== null || lk.hoverTag !== null || lk.hoverNote !== null;
+    const L = MAP_LABEL_LAYER;
+    const layerOf = (f: string): number => {
+      if (!isRad) { return alphaOf(f) * (outOf(f) ? MAP_LABEL_OUT_ALPHA : 1); }
+      if (near.has(f)) { return L.near; }
+      if (lit) { return L.hush; }
+      const k: number = backOf(f);
+      return k < 0.5 ? L.near + (L.mid - L.near) * k * 2 : L.mid + (L.back - L.mid) * (k - 0.5) * 2;
+    };
     for (const [k, a] of fader.vis) {
       if (a < 0.01) { continue; }
       const p: MapLabelPlaced | undefined = at.get(k) ?? fader.last.get(k);
@@ -1400,7 +1431,7 @@ export function buildMindmap(garden: GardenNode, opts: MindmapOpts): MindmapView
       const ink: number = nc !== null ? nc.ink : p.kind === 'file' ? (inkC.get(file)?.getHex() ?? LABEL_INK) : LABEL_INK;
       const line: number = nc !== null ? nc.line : lineC.get(file)?.getHex() ?? LABEL_BASE;
       const lead: number | undefined = nc !== null ? nc.lead : leadC.get(file);
-      out.push({ ...p, alpha: a * (p.forced ? 1 : alphaOf(file)) * (outOf(file) ? MAP_LABEL_OUT_ALPHA : 1), ink, line, ...(lead === undefined ? {} : { lead }) });
+      out.push({ ...p, alpha: a * (p.forced ? 1 : layerOf(file)), ink, line, ...(lead === undefined ? {} : { lead }) });
     }
     return out.sort((x: MapLabelPaint, y: MapLabelPaint) => y.prio - x.prio || y.rank - x.rank);
   };
@@ -1574,7 +1605,7 @@ export function buildMindmap(garden: GardenNode, opts: MindmapOpts): MindmapView
     },
     unfade: (): void => {
       if (!isRad) { return; }
-      radFade.clear(); radAlpha.clear(); radFace.clear();
+      radFade.clear(); radAlpha.clear(); radFace.clear(); radAhead.clear();
       radCam.set(Infinity, 0, 0);
       recolor();
     },
