@@ -67,12 +67,6 @@
   </section>
   <WikiBonsaiGraph height="min(120vh, 100vw)" rootHref={URL_TREE_SPROUT} />
 
-  <!-- sample notes: the index file, and a note beside its render -->
-  <section class="samples" aria-label="sample notes">
-    <SyntaxNote filename={SAMPLE_INDEX.filename} caption={SAMPLE_INDEX.caption} lines={SAMPLE_INDEX.lines} />
-    <SplitNote sample={SAMPLE_NOTE} />
-  </section>
-
   <!-- the problem -->
   <LandingSection
     id="problem"
@@ -84,6 +78,12 @@
       + 'And AI agents now need memory too: memory that both they and you can read, edit, and check.'
     }>
   </LandingSection>
+
+  <!-- sample notes: the index file, and a note beside its render -->
+  <section class="samples" aria-label="sample notes">
+    <SyntaxNote filename={SAMPLE_INDEX.filename} caption={SAMPLE_INDEX.caption} lines={SAMPLE_INDEX.lines} />
+    <SplitNote sample={SAMPLE_NOTE} />
+  </section>
 
   <!-- the standard -->
   <LandingSection
