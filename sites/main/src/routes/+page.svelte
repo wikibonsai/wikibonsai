@@ -71,7 +71,7 @@
   <LandingSection
     id="problem"
     kicker="The gap"
-    title="Markdown holds the notes. Not the graph."
+    title="Markdown holds text. Not the graph."
     lede={
         'Markdown is a common default for notes and AI agent memory: plain, readable, and easy to version, '
       + 'but it lacks a standardized syntax to structure the files into an intelligible graph.'
