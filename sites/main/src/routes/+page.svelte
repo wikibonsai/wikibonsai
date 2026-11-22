@@ -91,7 +91,7 @@
     kicker="The standard"
     title="Three primitives. Plain markdown."
     lede={
-        'WikiBonsai adds three conventions to markdown. '
+        'WikiBonsai formalizes three conventions to markdown. '
       + 'Each is legible without any tool, each is small enough to specify, and each has a library that parses and edits it.'
     }
     linkHref={URL_SYNTAX}
