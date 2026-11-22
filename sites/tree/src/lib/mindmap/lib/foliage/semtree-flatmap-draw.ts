@@ -251,8 +251,8 @@ export function mountFlatMap(host: HTMLElement, opts: FlatMapOpts): FlatMap {
     const vis = flatVisible(scene, cam, W, H, 24);
     branchOf.clear();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = css(colors.bg);
-    ctx.fillRect(0, 0, W, H);
+    // (tree site only) the page's own background shows through: the paper is its colour, never painted
+    ctx.clearRect(0, 0, W, H);
     // the soil at the trunk's foot
     {
       const [sx, sy] = toScreen(cam, 0, -FLAT.trunk.h);

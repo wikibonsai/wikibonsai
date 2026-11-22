@@ -61,10 +61,10 @@ export type FlatPaperId = 'dark' | 'light';
 export interface FlatPaper { bg: number; glowBg: number; ink: number; soil: number; warm: number; light: [number, number]; chip: { bg: string; ink: string; leaderHalo: string }; marker: number; root: number }
 /** THE PAPERS: every colour the drawing puts round the theme's own, in one place */
 export const FLAT_PAPER = {
-  /** the demo's own dark (tree-demo.ts's scene background, a glowing palette's too) */
-  dark: { bg: 0x0b1c1e, glowBg: 0x0a1a24, ink: 0xeae6da, soil: 0x1c3030, warm: 0xffc861, light: [0.6, 0.72], chip: { bg: 'rgba(16, 16, 16, 0.72)', ink: '#d6ece6', leaderHalo: 'rgba(0, 0, 0, 0.45)' }, marker: 0.14, root: 0x7fd65a } as FlatPaper,
-  /** markmap's own white, made cosy (unused by the demo for now) */
-  light: { bg: 0xfbf6ec, glowBg: 0xf4efe4, ink: 0x2f2a24, soil: 0xe4d6bc, warm: 0xd9861c, light: [0.34, 0.48], chip: { bg: 'rgba(47, 42, 36, 0.9)', ink: '#fbf6ec', leaderHalo: 'rgba(251, 246, 236, 0.7)' }, marker: 0.2, root: 0x4f9a2e } as FlatPaper,
+  /** the demo's own dark (tree-demo.ts's scene background, a glowing palette's too); (tree site only) both papers the site's own background (hue-styles brand.css), which shows through both maps */
+  dark: { bg: 0x061412, glowBg: 0x061412, ink: 0xeae6da, soil: 0x1c3030, warm: 0xffc861, light: [0.6, 0.72], chip: { bg: 'rgba(16, 16, 16, 0.72)', ink: '#d6ece6', leaderHalo: 'rgba(0, 0, 0, 0.45)' }, marker: 0.14, root: 0x7fd65a } as FlatPaper,
+  /** markmap's own white, made cosy (unused by the demo for now); (tree site only) its chip the paper's own, see through, its ink dark, as the dark paper's chip reads on the dark */
+  light: { bg: 0xf3fcf8, glowBg: 0xf3fcf8, ink: 0x2f2a24, soil: 0xe4d6bc, warm: 0xd9861c, light: [0.34, 0.48], chip: { bg: 'rgba(243, 252, 248, 0.72)', ink: '#2f2a24', leaderHalo: 'rgba(243, 252, 248, 0.7)' }, marker: 0.2, root: 0x4f9a2e } as FlatPaper,
   /** the paper a theme draws on unless told */
   use: 'dark' as FlatPaperId,
   pick: 0xf2b84b,
