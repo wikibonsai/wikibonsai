@@ -97,7 +97,8 @@ function discover(cfg: CollectionConfig): string[] {
           walk(full); // publication / account container
         }
       } else if (e.name.endsWith('.md') && isItem(e.name)) {
-        if (e.name.slice(0, -3) === dirname) continue; // container landing (same name as its dir)
+        // a publication's landing (same name as its dir); in docs it is the group's own page
+        if (cfg.kind !== 'doc' && e.name.slice(0, -3) === dirname) continue;
         items.push(full); // flat item
       }
     }
