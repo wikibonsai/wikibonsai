@@ -22,7 +22,6 @@
     URL_GERMINATOR,
     URL_SOCIAL_GITHUB,
     URL_TENDR_CLI,
-    URL_TREE_TRAINER,
     URL_VSCODE_PLUGIN,
   } from '$lib/util/const';
   import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
@@ -113,7 +112,7 @@
     title={'✂️ Tools for Training'}
     sectionLinkHref={URL_DOCS_PHIL_LRN_LOOP}
     sectionLinkLabel={'Learning Loops'}
-    description={'Grow and train your knowledge with the help of AI generation.'}>
+    description={'Transplant and train your knowledge with the help of AI generation.'}>
       <AIShowCase />
   </DescriptionSection>
   <!-- ssg section -->
