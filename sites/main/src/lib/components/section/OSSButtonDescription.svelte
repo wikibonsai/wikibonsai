@@ -13,7 +13,7 @@
   </RepoBadge>
 </div>
 <div class="oss-description">
-  This project follows the Unix Philosophy: Modular by design, built to work across browser, desktop, mobile, and headset. The goal is to further the state of PKM as a whole by building on <a href={URL_DOCS_STD_BED}>"standardization bedrock."</a>
+  This project follows the Unix Philosophy: Modular by design, built to work across browser, desktop, mobile, and headset. The goal is knowledge layers that travel freely between open source tools, people, and agents, built on <a href={URL_DOCS_STD_BED}>"standardization bedrock."</a>
 </div>
 
 <style>

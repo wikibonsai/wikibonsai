@@ -57,9 +57,11 @@
       <a href={URL_DOCS_PHIL_GYM}>A structured knowledge layer in plain text</a>
     </p>
     <p class="hero-description">
-      Organize what you know in a format that's legible, editable, and truly yours.
+      Organize what you know in a format that you can read, edit, version, and verify.
       <br />
       Tend it yourself or let it be your AI agent's memory.
+      <br />
+      Cultivate knowledge that is truly yours.
     </p>
   </section>
   <WikiBonsaiGraph height="min(120vh, 100vw)" rootHref={URL_TREE_SPROUT} />
@@ -68,33 +70,40 @@
     title={'✨ Guiding Lights'}
     sectionLinkHref={URL_DOCS_PHIL}
     sectionLinkLabel={'Philosophy'}
-    description={'WikiBonsai extends markdown with conventions drawn from personal knowledge management (PKM). These conventions turn a collection of plain text files into a jungle gym for thought: Note-taking becomes a practice of building understanding, and your notes stay useful and accessible -- to you, your tools, and your AI agents -- in the long run.'}>
+    description={
+        'A knowledge layer grew out of WikiBonsai by extending markdown with conventions drawn from personal knowledge management (PKM). '
+      + 'These conventions transform note-taking from a process of rote recording into a practice of cultivating understanding. '
+      + 'And plain text files are kept in the long-term: '
+      + 'Your notes remain useful and accessible to you. '
+      + 'Your AI agent\'s memory remains legible and verifiable to you. '
+      + 'It\'s a garden, not a vector blob.'
+    }>
   </DescriptionSection>
   <!-- workflows section -->
   <DescriptionSection
     title={'🪨 Bedrock Workflow'}
     sectionLinkHref={URL_DOCS_STD_BED}
     sectionLinkLabel={'Standardization'}
-    description={'The bedrock of the WikiBonsai project relies on four workflow components -- all in plain text, readable by people, AI agents, and any tool:'}>
+    description={'The bedrock of the WikiBonsai project relies on four components:'}>
       <WorkflowsShowCase workflows={[
         {
           title: 'Wiki Syntax',
-          description: 'Extend markdown with `[[wikirefs]]` syntax for quick associative linking to build vibrant concept webs',
+          description: 'Link as fast as you think with `[[wikirefs]]` syntax, weaving vibrant semantic webs',
           url: URL_REPO_WIKIREFS,
         },
         {
           title: 'Link Type Support',
-          description: 'Add CAML-style metadata like `:semantic::attributes` for clean, lean, YAML-like structured data -- without frontmatter separators (`---`)',
+          description: 'Sprinkle attributes alongside your prose to create structured data, making your knowledge both readable and queryable',
           url: URL_REPO_CAML,
         },
         {
           title: 'Knowledge Tree',
-          description: 'Organize concept indexes across multiple notes, which are automatically merged into a unified knowledge tree',
+          description: 'Leverage semantic hierarchy, with arbitrarily deep nesting, so your knowledge tree can keep growing with you',
           url: URL_REPO_SEMTREE,
         },
         {
           title: 'Graph View',
-          description: 'See your notes as an interactive graph -- a visual map that emerges from the relationships between concepts',
+          description: 'Witness a visual map emerge from your notes and their connections. Then explore the meaning you didn\'t even know was there',
           url: URL_REPO_TREEHOUZE,
         },
       ]} />
@@ -117,10 +126,10 @@
   </DescriptionSection>
   <!-- ssg section -->
   <DescriptionSection
-    title={'💐 Tools for Showcasing'}
+    title={'💐 Tools for Touting'}
     sectionLinkHref={URL_DOCS_DESIGN_PRSRV}
     sectionLinkLabel={'Preserving Relational Integrity'}
-    description={'Publish your notes as a blog or wiki with your favorite static site generator.'}>
+    description={'Share what you\'ve grown with your favorite static site generator.'}>
       <SSGButtons ssgs={[
         {
           url: URL_SSG_ASTRO,
@@ -163,8 +172,8 @@
     sectionLinkLabel={'GitHub'}>
     <TendNTinkerCards content={
       {
-        'GitHub'           : [URL_SOCIAL_GITHUB    , 'Tinker with projects and code.'],
-        'Substack'         : [URL_SOCIAL_SUBSTACK  , 'Read about cognition, mental models, and knowledge systems.'],
+        'Source'           : [URL_SOCIAL_GITHUB    , 'Tinker with projects and code.'],
+        'Newsletter'       : [URL_SOCIAL_SUBSTACK  , 'Follow along with essays on knowledge and cognition, organic or artificial.'],
         'Consult'          : [ROUTE_CONSULT        , 'Get help with workflows or tech setup.'],
       }
     } />
@@ -278,6 +287,7 @@
 
     .hero-description {
       font-size: 1.125rem;
+      max-width: 46rem;
     }
   }
 </style>

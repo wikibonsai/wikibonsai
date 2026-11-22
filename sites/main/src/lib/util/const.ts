@@ -1,5 +1,7 @@
 // urls
 
+import { ROUTE_LORE } from '$ui/data/sites';
+
 ////
 // local routes
 export const ROUTE_ROOT          : string = '/';
@@ -14,16 +16,16 @@ export const URL_GERMINATOR      : string = 'https://germ-inator.netlify.app/';
 export const URL_TREE_TRAINER    : string = 'https://tree-trainer.netlify.app/';
 export const URL_TENDR_CLI       : string = 'https://www.npmjs.com/package/tendr-cli/';
 export const URL_VSCODE_PLUGIN   : string = 'https://marketplace.visualstudio.com/items?itemName=manunamz.vscode-tendr';
-// docs
-export const URL_DOCS            : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs';
-export const URL_DOCS_CITE       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md';
-export const URL_DOCS_DESIGN     : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md';
-export const URL_DOCS_DESIGN_PRSRV : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/DESIGN.md#preserving-relational-integrity';
-export const URL_DOCS_PHIL       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md';
-export const URL_DOCS_PHIL_GYM   : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/PHILOSOPHY.md#a-jungle-gym-for-thought';
-export const URL_DOCS_PHIL_LRN_LOOP : string = 'https://github.com/wikibonsai/wikibonsai/blob/main/docs/PHILOSOPHY.md#learning-loops';
-export const URL_DOCS_USE        : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md';
-export const URL_DOCS_STD_BED    : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#drilling-down-to-standardization-bedrock';
+// lore docs
+export const URL_DOCS            : string = ROUTE_LORE;
+export const URL_DOCS_CITE       : string = `${ROUTE_LORE}/cite`;
+export const URL_DOCS_DESIGN     : string = `${ROUTE_LORE}/design`;
+export const URL_DOCS_DESIGN_PRSRV : string = `${ROUTE_LORE}/design#preserving-relational-integrity`;
+export const URL_DOCS_PHIL       : string = `${ROUTE_LORE}/philosophy`;
+export const URL_DOCS_PHIL_GYM   : string = `${ROUTE_LORE}/philosophy#a-jungle-gym-for-thought`;
+export const URL_DOCS_PHIL_LRN_LOOP : string = `${ROUTE_LORE}/philosophy#learning-loops`;
+export const URL_DOCS_USE        : string = `${ROUTE_LORE}/use`;
+export const URL_DOCS_STD_BED    : string = `${ROUTE_LORE}/design#drilling-down-to-standardization-bedrock`;
 ////
 // repos
 // app
@@ -140,10 +142,11 @@ export const DEMO_MKDN           : string = `
 - WikiBonsai
   - markdown
     - \`[[wikirefs]]\`
-    - \`- semantic trees\`
-    - \`:semantic::attributes\`
+    - \`- knowledge trees\`
+    - \`:typed::attributes\`
   - xr
     - graphs
+      - hybrid
       - tree
       - web
   - ai
