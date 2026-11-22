@@ -197,8 +197,8 @@
   /* light: a light terminal; ansi colors nudged 15% toward black for contrast, the
      same rule the app uses for doctype colors on light */
   :global(:root[data-theme='light']) .terminal {
-    --term-bg: #f7f9f8;
-    --term-bar: #e8efec;
+    --term-bg: #e4ece9;
+    --term-bar: #d6e1dd;
     --term-line: rgba(20, 90, 80, 0.16);
     --term-text: #1f2a27;
     --term-output: #33413d;

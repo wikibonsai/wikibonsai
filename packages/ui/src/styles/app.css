@@ -23,8 +23,10 @@
   /* OpenClaw-like tokens (shared) */
   --border-subtle: var(--wb-brand-line);
   --border-accent: var(--wb-brand-line-accent);
-  --surface-card: var(--wb-brand-panel);
-  --surface-card-strong: var(--wb-brand-panel-strong);
+  /* panels (header, footer, sidebars, cards) take a mint tint over the page, as the
+     dark theme's panels do, rather than the brand's near white */
+  --surface-card: rgba(220, 242, 235, 0.78);
+  --surface-card-strong: rgba(228, 245, 239, 0.9);
   --surface-inset-highlight: rgba(255, 255, 255, 0.45);
   --shadow-accent-soft: rgba(20, 184, 166, 0.18);
   --shadow-accent-mid: rgba(20, 184, 166, 0.28);
@@ -59,8 +61,10 @@
 html[data-theme='light'] {
   --border-subtle: var(--wb-brand-line);
   --border-accent: var(--wb-brand-line-accent);
-  --surface-card: var(--wb-brand-panel);
-  --surface-card-strong: var(--wb-brand-panel-strong);
+  /* panels (header, footer, sidebars, cards) take a mint tint over the page, as the
+     dark theme's panels do, rather than the brand's near white */
+  --surface-card: rgba(220, 242, 235, 0.78);
+  --surface-card-strong: rgba(228, 245, 239, 0.9);
   --surface-inset-highlight: rgba(255, 255, 255, 0.45);
   --shadow-accent-soft: rgba(20, 184, 166, 0.18);
   --shadow-accent-mid: rgba(20, 184, 166, 0.28);
