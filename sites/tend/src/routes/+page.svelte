@@ -154,6 +154,7 @@
   <!-- one file, many views -->
   <section id="app" class="band tint">
     <div class="wrap">
+      <p class="kicker center">tendr-app</p>
       <h2 class="center views-title">One File, Many Views</h2>
       <p class="lede">
         Machine learning and data science work in high dimensional spaces that are hard for 3D creatures like us to picture.
