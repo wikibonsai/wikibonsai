@@ -78,7 +78,7 @@
 
 {#if isVisible}
   <!-- stopPropagation keeps in-card link clicks (chips) out of the window handler -->
-  <div class="concept-card"
+  <div class="concept-card popover-panel"
        role="dialog"
        aria-label="concept card"
        tabindex="-1"
@@ -130,21 +130,10 @@
 {/if}
 
 <style>
+  /* small (the panel itself: popover-panel) */
   .concept-card {
-    position: fixed;
-    z-index: var(--popover-z);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background-color: var(--box-background);
-    border-radius: 10px;
-    padding: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
-    /* small */
-    bottom: 10px;
-    left: 10px;
-    width: 95%;
     max-height: 70vh;
   }
 

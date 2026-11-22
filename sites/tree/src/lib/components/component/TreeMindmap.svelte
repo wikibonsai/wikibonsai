@@ -178,6 +178,8 @@
 
 <style>
   .mindmap {
+    /* the overlays' frosted ground: the control panel's and the hint's */
+    --mindmap-overlay-bg: color-mix(in srgb, var(--background-color, transparent) 85%, transparent);
     height: 100%;
     overflow: hidden;
     position: relative;
@@ -222,7 +224,7 @@
 
   .mindmap-corner {
     align-items: center;
-    background-color: color-mix(in srgb, var(--background-color, transparent) 85%, transparent);
+    background-color: var(--mindmap-overlay-bg);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
     display: flex;
@@ -301,7 +303,7 @@
   }
 
   .mindmap-hint {
-    background-color: color-mix(in srgb, var(--background-color, #000) 88%, transparent);
+    background-color: var(--mindmap-overlay-bg);
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
     color: var(--accent-text-color);

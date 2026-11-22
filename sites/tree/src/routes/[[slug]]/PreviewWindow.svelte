@@ -49,7 +49,7 @@
 <svelte:window on:click={handleLinkClick} />
 
 {#if isVisible}
-  <div class="popover" on:click|stopPropagation>
+  <div class="popover popover-panel" on:click|stopPropagation>
     <div class="window-header invext">
       <!-- close / title -->
       <button class="modal-close" on:click={closePopover}>
@@ -78,19 +78,8 @@
     height: 100%;
   }
 
+  /* small (the panel itself: popover-panel) */
   .popover {
-    position: fixed;
-    z-index: var(--popover-z);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background-color: var(--box-background);
-    border-radius: 10px;
-    padding: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    /* small */
-    bottom: 10px;
-    left: 10px;
-    width: 95%;
     height: 85%;
   }
 

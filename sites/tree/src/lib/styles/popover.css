@@ -1,0 +1,14 @@
+/* the floating panel the concept card and the link preview share: pinned to the bottom left, frosted, over the map */
+.popover-panel {
+  position: fixed;
+  z-index: var(--popover-z);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--box-background);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  bottom: 10px;
+  left: 10px;
+  width: 95%;
+}
