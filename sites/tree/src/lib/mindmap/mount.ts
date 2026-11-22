@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { GardenNode } from './adapter';
 import { tagIndex, FRONT_THETA, type DemoTheme, type TagInfo } from './lib/foliage/semtree-demo';
 import { buildMindmap, MAP_BUDGET, type MindmapView } from './lib/foliage/semtree-mindmap-view';
-import { mapDefaultFolds, mapKeepInView, mapPointerPick, MAP_SCALE } from './lib/foliage/semtree-mindmap-nav';
+import { mapDefaultFolds, mapKeepInView, mapPointerPick, MAP_MAGNET_PX, MAP_SCALE } from './lib/foliage/semtree-mindmap-nav';
 import { mapPivot, orbitLerp, orbitOf, orbitPose, type MapOrbit, type V3 } from './lib/foliage/semtree-mindmap-orbit';
 import { foldBase, handFoldsOf, mapFoldAction, withHandFolds, withPath, type MapAll, type MapFoldAction } from './lib/foliage/semtree-mindmap-folds';
 import { gardenTreeTone } from './lib/foliage/semtree-world';
@@ -21,8 +21,9 @@ export interface MindmapMountOpts {
   // the 2D drawing's paper, the page's theme
   paper: FlatPaperId;
   onHover: (hover: MindmapHover | null) => void;
+  // a leaf or a branch clicked (the page opens its card)
   onPick: (ref: string) => void;
-  // a map click off any leaf: the pick dropped (the page closes its card)
+  // a map click off any leaf or branch: the pick dropped (the page closes its card)
   onUnpick: () => void;
   // the first frame is drawn (the page fades the map in)
   onReady: () => void;
@@ -41,6 +42,8 @@ export interface MindmapMount {
 // the turntable round the pivot: down to a look from straight above, where the tree echoes the 2D map
 const MAP_CAMR = { polar: [0.06, Math.PI / 2 + 0.2] as [number, number], ms: 900, fov: 55 };
 const CLICK_SLOP_PX: number = 5;
+// a second click this soon after the first is a double click's
+const DOUBLE_MS: number = 450;
 
 // memory-den's radial map (shape 'radial') in `host`: renderer, turntable, folds, pivot, picks (client only)
 export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: MindmapMountOpts): MindmapMount {
@@ -57,7 +60,7 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
   renderer.setClearColor(0x000000, 0);
   const canvas: HTMLCanvasElement = renderer.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'the semantic tree in 3D: drag to turn it, click a branch name to focus it and its knot to fold it, click a leaf to open it, double click to orbit; ] expands all, [ collapses all, r resets, f fits');
+  canvas.setAttribute('aria-label', 'the semantic tree in 3D: drag to turn it, click a branch or a leaf to open it, double click a branch to fold or unfold it and a leaf to orbit it; ] expands all, [ collapses all, r resets, f fits');
   host.appendChild(canvas);
   // the labels: painted on a canvas over the WebGL one, always whole and on top
   const labels: MapLabelOverlay = new MapLabelOverlay(canvas);
@@ -220,29 +223,38 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const pickAt = (x: number, y: number): { note: string | null; tag: string | null; name?: true } =>
-    (mind === null) ? { note: null, tag: null } : mapPointerPick(mind, camera, controls.target, host.clientWidth, host.clientHeight, x, y);
+    (mind === null) ? { note: null, tag: null } : mapPointerPick(mind, camera, controls.target, host.clientWidth, host.clientHeight, x, y, MAP_MAGNET_PX, false);
   let down: { x: number; y: number } | null = null;
   const onDown = (e: PointerEvent): void => {
     down = local(e);
     glide = null;
   };
+  let lastClick: { at: { note: string | null; tag: string | null }; t: number } = { at: { note: null, tag: null }, t: -Infinity };
   const onUp = (e: PointerEvent): void => {
     const p: { x: number; y: number } = local(e);
     if (down === null || Math.hypot(p.x - down.x, p.y - down.y) > CLICK_SLOP_PX) { down = null; return; }
     down = null;
+    // a double click's second click picks nothing: the double click acts on what the first one picked
+    const now: number = performance.now();
+    if (now - lastClick.t < DOUBLE_MS) { return; }
     // memory-den's click grammar: a click picks in place, a double click orbits
     const at: { note: string | null; tag: string | null; name?: true } = pickAt(p.x, p.y);
+    lastClick = { at, t: now };
     if (at.note !== null) { selectNote(at.note, false); opts.onPick(at.note); return; }
-    // off the leaf: the pick drops and the card closes (bare space clears the focus too)
     picked = null;
-    if (at.tag === null) { focus = null; wear(); } else if (at.name === true) { focusOn(at.tag, false); } else { wear(); toggle(at.tag); }
+    // a branch's click focuses it and opens its card, as a leaf's does
+    if (at.tag !== null) { focusOn(at.tag, false); opts.onPick(at.tag); return; }
+    // bare space drops the pick and the focus, and the card closes
+    focus = null;
+    wear();
     opts.onUnpick();
   };
-  const onDouble = (e: MouseEvent): void => {
-    const p: { x: number; y: number } = local(e);
-    const at: { note: string | null; tag: string | null } = pickAt(p.x, p.y);
+  const onDouble = (): void => {
+    const at: { note: string | null; tag: string | null } = lastClick.at;
+    lastClick = { at: { note: null, tag: null }, t: -Infinity };
     if (at.note !== null) { selectNote(at.note, true); return; }
-    if (at.tag !== null) { focusOn(at.tag, true); }
+    // a branch's double click folds or unfolds it
+    if (at.tag !== null) { toggle(at.tag); }
   };
   const onMove = (e: PointerEvent): void => {
     if (e.buttons !== 0 || mind === null) { return; }

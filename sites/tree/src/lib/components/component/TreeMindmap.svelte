@@ -1,6 +1,6 @@
 <script lang='ts'>
   import { createEventDispatcher, onDestroy, onMount, tick } from 'svelte';
-  import type { MindmapMount, MindmapMountOpts } from '$lib/mindmap/mount';
+  import type { MindmapHover, MindmapMount, MindmapMountOpts } from '$lib/mindmap/mount';
   import type { TreeGarden, TreeItem } from '$lib/mindmap/garden';
   import type { ConceptLink } from '$lib/util/encyclopedia';
   import { treeGarden } from '$lib/mindmap/garden';
@@ -33,6 +33,8 @@
   let failure: string = '';
   let picked: TreeItem | null = null;
   let stage: MindmapMount | null = null;
+  // the branch under the pointer: the hint beside it says a double click folds it
+  let branchHover: MindmapHover | null = null;
 
   let tree: TreeGarden;
   $: tree = treeGarden(markdown);
@@ -66,6 +68,7 @@
   function start(garden: TreeGarden, face: Dim, _theme: string): void {
     stage?.dispose();
     stage = null;
+    branchHover = null;
     ready = false;
     failure = '';
     const load: Promise<void> = (face === '2d')
@@ -88,8 +91,8 @@
       theme: 'bonsai',
       reducedMotion,
       paper: ($theme === 'light') ? 'light' : 'dark',
-      // the map names what the pointer is over itself
-      onHover: (): void => {},
+      // the map names what the pointer is over itself; over a branch, the hint
+      onHover: (h: MindmapHover | null): void => { branchHover = (h !== null && h.kind === 'tag') ? h : null; },
       onPick: (ref: string): void => { open(ref).catch(fail); },
       onUnpick: (): void => { picked = null; dispatch('unpick', null); },
       onReady: (): void => { ready = true; },
@@ -155,6 +158,10 @@
     <span class="mindmap-sep" aria-hidden="true"></span>
     <slot name="corner" />
   </div>
+
+  {#if branchHover !== null}
+    <p class="mindmap-hint" style:left="{branchHover.x + 14}px" style:top="{branchHover.y + 28}px">double click to fold or unfold</p>
+  {/if}
 
   {#if picked !== null && picked.url !== null}
     <a class="mindmap-picked"
@@ -290,6 +297,20 @@
 
   .mindmap-btn:hover {
     background-color: var(--surface-card);
+  }
+
+  .mindmap-hint {
+    background-color: color-mix(in srgb, var(--background-color, #000) 88%, transparent);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    color: var(--accent-text-color);
+    font-size: 0.72rem;
+    margin: 0;
+    padding: 2px 6px;
+    pointer-events: none;
+    position: absolute;
+    white-space: nowrap;
+    z-index: 2;
   }
 
   .mindmap-picked {

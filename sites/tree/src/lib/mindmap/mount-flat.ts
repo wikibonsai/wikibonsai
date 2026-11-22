@@ -14,6 +14,8 @@ import type { MindmapHover, MindmapMount, MindmapMountOpts } from './mount';
 
 // one `=` or `-` press
 const KEY_ZOOM: number = 1.25;
+// a second click this soon after the first is a double click's
+const DOUBLE_MS: number = 450;
 
 // memory-den's 2D map: the flat drawing on a 2D canvas (no WebGL), markmap's look and feel
 export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: MindmapMountOpts): MindmapMount {
@@ -54,6 +56,7 @@ export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: Mi
       flat.fit(idx.get(file)?.parent ?? file, reducedMotion);
     }
   };
+  let lastClick: { at: FlatHit; t: number } = { at: { note: null, tag: null }, t: -Infinity };
   const flat: FlatMap = mountFlatMap(host, {
     garden,
     open: base(),
@@ -73,21 +76,23 @@ export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: Mi
       opts.onHover(next);
     },
     onClick: (at: FlatHit): void => {
+      // a double click's second click picks nothing: the double click acts on what the first one picked
+      const now: number = performance.now();
+      if (now - lastClick.t < DOUBLE_MS) { return; }
+      lastClick = { at, t: now };
       if (at.note !== null) { selectNote(at.note); opts.onPick(at.note); return; }
-      // off the leaf: the pick drops and the card closes (bare space clears the focus too)
       picked = null;
-      opts.onUnpick();
-      if (at.tag === null) { focus = null; wear(); return; }
-      // a branch's name focuses it (its path labelled); its knot folds or unfolds it, as markmap's circle does
-      if (at.name === true) { focus = at.tag; wear(); return; }
+      // a branch's click focuses it (its path labelled) and opens its card, as a leaf's does
+      if (at.tag !== null) { focus = at.tag; wear(); opts.onPick(at.tag); return; }
+      // bare space drops the pick and the focus, and the card closes
+      focus = null;
       wear();
-      flat.toggle(at.tag);
-      hand = handFoldsOf(base(), flat.openSet(), idx);
+      opts.onUnpick();
     },
   });
   const canvas: HTMLCanvasElement = flat.canvas;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'the semantic tree, flat: drag to pan, the wheel zooms, click a branch name to focus it and its knot to fold it, click a leaf to open it, double click to frame; ] expands all, [ collapses all, r resets, f fits');
+  canvas.setAttribute('aria-label', 'the semantic tree, flat: drag to pan, the wheel zooms, click a branch or a leaf to open it, double click a branch to fold or unfold it and a leaf to frame it; ] expands all, [ collapses all, r resets, f fits');
 
   // the whole tree again: the focus and the pick drop, and the card closes (as the 3D map's)
   const fit = (): void => { focus = null; picked = null; wear(); flat.fit(null, reducedMotion); opts.onUnpick(); };
@@ -112,12 +117,12 @@ export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: Mi
     }
     opts.onHover(null);
   };
-  // a double click frames a leaf's file or a branch's subtree
-  const onDouble = (e: MouseEvent): void => {
-    const r: DOMRect = flat.el.getBoundingClientRect();
-    const at: FlatHit = flat.pickAt(e.clientX - r.left, e.clientY - r.top);
+  // a double click frames a leaf's file, and folds or unfolds a branch
+  const onDouble = (): void => {
+    const at: FlatHit = lastClick.at;
+    lastClick = { at: { note: null, tag: null }, t: -Infinity };
     if (at.note !== null) { selectNote(at.note); flat.fit(parentOf.get(at.note) ?? null, reducedMotion); return; }
-    if (at.tag !== null) { flat.fit(at.tag, reducedMotion); }
+    if (at.tag !== null) { flat.toggle(at.tag); hand = handFoldsOf(base(), flat.openSet(), idx); }
   };
   canvas.addEventListener('keydown', onKey);
   flat.el.addEventListener('dblclick', onDouble);

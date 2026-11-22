@@ -743,5 +743,6 @@ export function flatScreenLabels(sc: FlatScene, c: FlatCam, W: number, H: number
 /** WHAT A POINTER PICKS with the labels shown: a label it is on first (what
     the label names; drawn over everything), else the drawing's pick */
 export function flatPickAt(sc: FlatScene, c: FlatCam, x: number, y: number, placed: ReadonlyArray<MapLabelPlaced>, alpha: (key: string) => number, shown: (ref: string) => boolean = () => false): FlatHit {
-  return mapLabelHit(placed, alpha, x, y) ?? flatPick(sc, c, x, y, FLAT.pick, shown);
+  // (tree site only) a label takes no pointer: the knot or the leaf under it answers
+  return flatPick(sc, c, x, y, FLAT.pick, shown);
 }
