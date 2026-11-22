@@ -182,6 +182,8 @@
   .mindmap {
     /* the overlays' frosted ground: the control panel's and the hint's */
     --mindmap-overlay-bg: color-mix(in srgb, var(--background-color, transparent) 85%, transparent);
+    /* a button under the pointer: a tint of the ink, as tendr-app's toolbars */
+    --mindmap-btn-hover: color-mix(in srgb, var(--text-color) 10%, transparent);
     height: 100%;
     overflow: hidden;
     position: relative;
@@ -248,27 +250,34 @@
   .mindmap-dims {
     display: inline-flex;
     gap: 2px;
-    padding: 2px;
   }
 
+  /* every button one square, its glyph or its label centred */
   .mindmap-dim,
   .mindmap-btn {
+    align-items: center;
     background: none;
     border: none;
     color: var(--accent-text-color);
     cursor: pointer;
     display: inline-flex;
     font-size: 1.05rem;
-    padding: 0.35rem 0.45rem;
+    height: 2rem;
+    justify-content: center;
+    padding: 0;
+    width: 2rem;
   }
 
+  /* (the label's ink sits high in its line box: a touch of top padding centres it) */
   .mindmap-dim {
     border-radius: 4px;
+    padding-top: 2px;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .mindmap-dim:not(.on):hover {
-    background-color: var(--surface-card);
+  .mindmap-dim:not(.on):hover,
+  .mindmap-btn:hover {
+    background-color: var(--mindmap-btn-hover);
     color: var(--text-color);
   }
 
@@ -286,7 +295,8 @@
     outline-offset: 1px;
   }
 
-  .still .mindmap-dim {
+  .still .mindmap-dim,
+  .still .mindmap-btn {
     transition: none;
   }
 
@@ -298,10 +308,7 @@
   .mindmap-btn {
     border-radius: 6px;
     color: var(--text-color);
-  }
-
-  .mindmap-btn:hover {
-    background-color: var(--surface-card);
+    transition: background-color 0.15s ease;
   }
 
   .mindmap-hint {
