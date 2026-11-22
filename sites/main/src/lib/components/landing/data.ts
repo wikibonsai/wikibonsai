@@ -199,7 +199,7 @@ const TOOLS: ToolEntry[] = [
     summary: 'Tend a knowledge layer from a desktop app, the command line, VS Code, or an AI agent. Browse, link, rename, and move notes with every reference kept intact.',
     href: URL_TEND,
     links: [
-      { label: 'tendr-app', href: repo('tendr-app'), site: tendSection('app', 'tendr-app on tend') },
+      { label: 'tendr-app', href: repo('tendr-app'), site: { href: URL_TEND, imgSrc: TENDR_LOGO, label: 'tend.wikibonsai.io' } },
       { label: 'tendr-cli', href: repo('tendr-cli'), site: tendSection('cli', 'tendr-cli on tend') },
       { label: 'tendr-skill', href: repo('tendr-skill'), site: tendSection('agents', 'tendr-skill on tend') },
       { label: 'vscode-tendr', href: repo('vscode-tendr'), site: tendSection('devs', 'vscode-tendr on tend') },
