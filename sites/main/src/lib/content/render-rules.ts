@@ -127,7 +127,7 @@ export function splitTweets(body: string): string[] {
 /** first H1/H2 heading text, if any */
 export function firstHeading(md: string): string | null {
   const m = /^#{1,2}\s+(.+)$/m.exec(md);
-  return m ? m[1].trim() : null;
+  return m ? m[1].replace(/\[\^[^\]\n]+\]/g, '').trim() : null; // drop footnote refs from the title
 }
 
 /** all wikiref targets referenced in a body (via wikirefs.scan) */

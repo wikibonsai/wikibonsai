@@ -48,6 +48,7 @@ export interface ThreadMeta {
 export interface DocMeta {
   collection: string;
   kind: CollectionKind;
+  group: string;         // sidebar grouping: '' (root docs) or a subdir name like 'app'
   fname: string;         // source basename without extension
   slug: string;          // url slug
   title: string;
@@ -59,6 +60,28 @@ export interface DocMeta {
   thread: ThreadMeta | null;     // twitter/X info (threads only)
 }
 
+/** a node in a docs sidebar nav tree (nested when the group's index provides a semtree) */
+export interface NavNode {
+  slug: string;
+  title: string;
+  route: string;
+  children: NavNode[];
+}
+
+/** a docs sidebar nav group: its header (the group's index doc, if any) + entries */
+export interface NavGroup {
+  key: string;            // group key: '' (root docs) or a subdir name like 'app'
+  label: string;          // header fallback when there is no index doc
+  index: DocMeta | null;  // the group's index doc (fname 'i.*'); heads the group
+  nodes: NavNode[];
+}
+
+/** a page that links to a doc ("links to this page") */
+export interface Backref {
+  title: string;
+  route: string;
+}
+
 /** a fully rendered doc */
 export interface Doc extends DocMeta {
   markdown: string;                    // body (frontmatter stripped)
@@ -66,4 +89,6 @@ export interface Doc extends DocMeta {
   html: string;                        // rendered prose (post/doc); thread = joined fallback
   tweets: string[];                    // rendered html chunks (threads only; else [])
   toc: TocItem[];                      // heading outline (docs; else [])
+  backrefs: Backref[];                 // pages whose body wikirefs point here
+  hasH1: boolean;                      // body renders its own h1 (else the page supplies the title)
 }

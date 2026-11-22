@@ -1,19 +1,30 @@
 // ============================================================================
-// marked setup — builds the Marked instance and installs our plugins:
-//   • marked-wikirefs  — [[wikilinks]] / ![[embeds]] / :wikiattrs::
-//   • marked-caml      — `: key :: value` metadata (render off; used for parsing)
-//   • @mention         — link to x.com/<user>
-//   • mermaid fences   — ```mermaid -> <pre class="mermaid"> (rendered client-side)
+// marked setup: builds the Marked instance and installs our plugins:
+//   • marked-wikirefs:  [[wikilinks]] / ![[embeds]] / :wikiattrs::
+//   • marked-caml:      `: key :: value` metadata (render off; used for parsing)
+//   • @mention:         link to x.com/<user>
+//   • mermaid fences:   ```mermaid -> <pre class="mermaid"> (rendered client-side)
+//   • code fences:      shiki highlighting (github light/dark; custom caml grammar)
+//   • footnotes:        [^ref] / [^ref]: def -> superscript links + notes section
 //
 // The content transformation rules (parsing, slugs, tweet/thread cleanup, etc.)
 // live in render-rules.ts; the wikiref href/title resolver maps are in index.ts.
 // ============================================================================
 
 import { Marked } from 'marked';
-import wikirefsExtension from 'marked-wikirefs';
-import camlExtension from 'marked-caml';
+import markedFootnote from 'marked-footnote';
+import wikirefsExtension from '@wikibonsai/marked-wikirefs';
+import camlExtension from '@wikibonsai/marked-caml';
+import { createHighlighter, type Highlighter } from 'shiki';
+import { camlGrammar } from './caml-grammar';
 import { slugify, humanize } from './render-rules';
 import type { TocItem } from './types';
+
+// build-time highlighter (this module is server-only, imported by content/index.ts)
+const highlighter: Highlighter = await createHighlighter({
+  themes: ['github-light', 'github-dark'],
+  langs: ['markdown', 'toml', 'yaml', 'json', 'shellscript', 'typescript', 'javascript', camlGrammar],
+});
 
 export type HrefResolver = (fname: string) => string | null;
 
@@ -47,13 +58,23 @@ const mentionExtension = {
 const escapeHtml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// ```mermaid fences -> <pre class="mermaid"> (rendered client-side; see the
-// `mermaid` action). Other code fences fall through to marked's default.
-const mermaidRenderer = {
+// code fences: ```mermaid -> <pre class="mermaid"> (rendered client-side; see the
+// `mermaid` action); known languages -> shiki dual-theme html (dark colors apply
+// via the html[data-theme='dark'] css override in the doc prose styles); unknown
+// or untagged fences fall through to marked's default escaped <pre>.
+const FENCE_ALIAS: Record<string, string> = { bash: 'shellscript', sh: 'shellscript', shell: 'shellscript', zsh: 'shellscript', js: 'javascript', ts: 'typescript', yml: 'yaml', md: 'markdown' };
+const codeRenderer = {
   renderer: {
     code(token: { lang?: string; text: string }): string | false {
       if (token.lang === 'mermaid') return `<pre class="mermaid">${escapeHtml(token.text)}</pre>\n`;
-      return false;
+      const tag: string = (token.lang ?? '').trim().toLowerCase();
+      const lang: string = FENCE_ALIAS[tag] ?? tag;
+      if (!lang || !highlighter.getLoadedLanguages().includes(lang)) return false;
+      return highlighter.codeToHtml(token.text, {
+        lang,
+        themes: { light: 'github-light', dark: 'github-dark' },
+        defaultColor: 'light',
+      }) + '\n';
     },
   },
 };
@@ -79,15 +100,21 @@ const headingRenderer = {
 
 /** build a marked instance with the wikibonsai extensions, an href resolver, and
  *  an optional text resolver (so wikirefs display the target's title, not filename) */
-export function createRenderer(resolveHref: HrefResolver, resolveText?: (fname: string) => string): Marked {
-  const marked = new Marked({ gfm: true, breaks: true });
+export function createRenderer(resolveHref: HrefResolver, resolveText?: (fname: string) => string, opts?: { footnotes?: boolean }): Marked {
+  const marked: Marked = new Marked({ gfm: true, breaks: true });
   marked.use(camlExtension({ attrs: { render: false } }));
   marked.use(wikirefsExtension({
-    resolveHtmlHref: (fname: string): string | null => resolveHref(fname),
+    resolveHtmlHref: (fname: string): string | undefined => resolveHref(fname) ?? undefined,
     resolveHtmlText: (fname: string): string => (resolveText ? resolveText(fname) : humanize(slugify(fname))),
   }));
   marked.use(mentionExtension);
-  marked.use(mermaidRenderer);
+  marked.use(codeRenderer);
   marked.use(headingRenderer);
+  // footnotes need the ref and its definition in one parse; skip for threads,
+  // which split a doc into per-tweet chunks (a lone [^ref] chunk would throw).
+  if (opts?.footnotes !== false) marked.use(markedFootnote());
+  // trusted content (own repo): pass raw html through so README/doc layout blocks
+  // (centered logo, etc.) render. overrides marked-wikirefs' spec-escaping of html.
+  marked.use({ renderer: { html(token: string | { text: string }): string { return typeof token === 'string' ? token : token.text; } } });
   return marked;
 }

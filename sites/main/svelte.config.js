@@ -31,6 +31,11 @@ const config = {
     alias: {
       $ui: '../../packages/ui/src',
     },
+    // missing in-page anchors (links to unwritten sections, like placeholder
+    // citations) warn; broken pages and assets still fail the build.
+    prerender: {
+      handleMissingId: 'warn'
+    },
   }
 };
 

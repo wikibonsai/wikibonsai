@@ -62,8 +62,9 @@ export const collections: CollectionConfig[] = [
   {
     name: 'docs', kind: 'doc', route: '/doc', label: 'Docs',
     dir: process.env.WB_DOCS_DIR ?? path.join(base, 'docs'),
+    recursive: true, // picks up the app/ feature-doc subtree
     match: /\.md$/,
-    external: host(process.env.WB_DOCS_EXT_URL, 'https://github.com/wikibonsai/wikibonsai/blob/main/docs', process.env.WB_DOCS_EXT_LABEL ?? 'GitHub', { path: 'fname', ext: '.md' }),
+    // no external host: doc pages are the canonical copy (no view-on-github link)
   },
 ];
 
