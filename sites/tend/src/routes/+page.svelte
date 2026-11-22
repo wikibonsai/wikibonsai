@@ -321,12 +321,20 @@
   </section>
 
   <!-- open source -->
-  <section class="band slim statement">
+  <section class="band slim statement open">
     <div class="wrap narrow">
       <h2 class="center">Open All the Way Down</h2>
-      <p class="lede">Many WikiBonsai projects are open source, from apps to parsers to syntax specs.</p>
+      <p class="lede">
+        Many WikiBonsai projects are open source, from apps to parsers to syntax specs.
+        The tools are open, so you can see exactly what goes into the ground.
+      </p>
       {#if LICENSE_NAME}<p class="footnote">Licensed under {LICENSE_NAME}.</p>{/if}
       <p class="open-links"><a class="github" href={URL_GITHUB_ORG}>GitHub →</a></p>
+    </div>
+    <!-- a stem grows from the open ground down into the close's garden -->
+    <div class="sprout" aria-hidden="true">
+      <span class="stem"></span>
+      <p class="scribble">now grow your own</p>
     </div>
   </section>
 
@@ -336,6 +344,7 @@
     <div class="wrap close-inner">
       <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
       <h2>Start a Garden</h2>
+      <p class="lede close-lede">Make a folder. Write a note. Link it to the next one.</p>
       <DownloadButton></DownloadButton>
     </div>
   </section>
@@ -869,10 +878,47 @@
     color: var(--btn-color);
   }
 
+  /* open source flows into the close: no gap between the bands, a stem bridges them */
+
+  .band.open {
+    padding-bottom: 0;
+  }
+
+  .sprout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2.5rem;
+  }
+
+  .stem {
+    width: 2px;
+    height: 4.5rem;
+    border-radius: 2px;
+    background: linear-gradient(transparent, var(--btn-color));
+  }
+
+  .sprout .scribble {
+    margin: 0.4rem 0 0;
+    font-size: 1.7rem;
+    transform: rotate(-2deg);
+  }
+
   /* close */
 
-  .close {
+  .band.close {
+    padding-top: 1.5rem;
     padding-bottom: 4rem;
+  }
+
+  /* the glow fades in from the top, so no seam shows where the stem enters */
+  .close .glow {
+    -webkit-mask-image: linear-gradient(transparent, #000 8rem);
+    mask-image: linear-gradient(transparent, #000 8rem);
+  }
+
+  .close-lede {
+    margin-bottom: 1.75rem;
   }
 
   .close-inner {
