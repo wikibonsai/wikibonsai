@@ -44,6 +44,7 @@
     "@wikibonsai/marked-wikirefs": "file:../../../parser/marked-wikirefs",
     "@wikibonsai/twine-utils": "^0.0.0",
     "@wikibonsai/wikirefs": "^0.0.14",
+    "d3-force": "^3.0.0",
     "marked": "^15.0.4",
     "marked-footnote": "^1.4.0",
     "shiki": "^4.5.0"

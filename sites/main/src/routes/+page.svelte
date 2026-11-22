@@ -1,43 +1,33 @@
 <script lang='ts'>
-  import type { PageData } from './$types';
-  import {
-    ROUTE_CONSULT,
-    URL_TREE,
-    URL_DOCS,
-    URL_DOCS_DESIGN_PRSRV,
-    URL_DOCS_PHIL,
-    URL_DOCS_PHIL_GYM,
-    URL_DOCS_PHIL_LRN_LOOP,
-    URL_DOCS_STD_BED,
-    URL_DOCS_USE,
-    URL_SOCIAL_SUBSTACK,
-    URL_REPO_CAML,
-    URL_REPO_SEMTREE,
-    URL_REPO_TREEHOUZE,
-    URL_REPO_WIKIREFS,
-    URL_SSG_ASTRO,
-    URL_SSG_ELEVENTY,
-    URL_SSG_JEKYLL,
-    URL_SSG_JEKYLL_PLUS,
-    URL_GERMINATOR,
-    URL_SOCIAL_GITHUB,
-    URL_TENDR_CLI,
-    URL_VSCODE_PLUGIN,
-  } from '$lib/util/const';
+  // the landing: the hero and the ambient graph, sample notes, then the
+  // standard and the tooling that supports it, explained by the hybrid graph.
+  import { URL_DOCS_PHIL_GYM, URL_TREE } from '$lib/util/const';
   import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
-  import DropDown from '$lib/components/element/DropDown.svelte';
   import Footer from '$lib/components/section/Footer.svelte';
   import Header from '$lib/components/section/Header.svelte';
-  // sections
-  import AIShowCase from '$lib/components/section/AIShowCase.svelte';
-  import DescriptionSection from '$lib/components/section/DescriptionSection.svelte';
-  import OSSButtonDescription from '$lib/components/section/OSSButtonDescription.svelte';
-  import SSGButtons from '$lib/components/section/SSGButtons.svelte';
-  import TendNTinkerCards from '$lib/components/section/TendNTinkerCards.svelte';
-  import TendLink from '$lib/components/section/TendLink.svelte';
-  import WorkflowsShowCase from '$lib/components/section/WorkflowsShowCase.svelte';
-
-  export let data: PageData;
+  import CtaRow from '$lib/components/landing/CtaRow.svelte';
+  import type { CtaButton } from '$lib/components/landing/CtaRow.svelte';
+  import LinkCard from '$lib/components/landing/LinkCard.svelte';
+  import LandingSection from '$lib/components/landing/LandingSection.svelte';
+  import FunnelGraph from '$lib/components/landing/FunnelGraph.svelte';
+  import SplitNote from '$lib/components/landing/SplitNote.svelte';
+  import SyntaxNote from '$lib/components/landing/SyntaxNote.svelte';
+  import type { Cta } from '$lib/components/landing/data';
+  import {
+    CTAS,
+    HOSTS,
+    PRIMITIVES,
+    SAMPLE_INDEX,
+    SAMPLE_NOTE,
+    USE_IT,
+    URL_BEDROCK,
+    URL_MODULAR,
+    URL_PHILOSOPHY,
+    URL_SYNTAX,
+    URL_TREE_SITE,
+    repo,
+    spec,
+  } from '$lib/components/landing/data';
 
   // the tree page opens folded to the root and unfolds when it arrives with ?sprout
   const URL_TREE_SPROUT: string = ((): string => {
@@ -45,151 +35,163 @@
     u.search = u.search ? `${u.search}&sprout` : '?sprout';
     return u.toString();
   })();
+
+  const FINAL_CTAS: CtaButton[] = CTAS.map((cta: Cta): CtaButton => ({ label: cta.label, href: cta.href, summary: cta.summary }));
 </script>
+
+<svelte:head>
+  <title>WikiBonsai: a structured knowledge layer in plain text</title>
+  <meta name="description" content="A markdown syntax standard for links, attributes, and knowledge trees, with open source tooling across the markdown ecosystem." />
+</svelte:head>
 
 <Header />
 <main class="main-content">
-  <section class="intro hero" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="title">
-      <span class="title-main">WikiBonsai</span>
-    </h1>
-    <p class="tagline">
-      <a href={URL_DOCS_PHIL_GYM}>A structured knowledge layer in plain text</a>
-    </p>
-    <p class="hero-description">
-      Organize what you know in a format that you can read, edit, version, and verify.
-      <br />
-      Tend it yourself or let it be your AI agent's memory.
-      <br />
-      Cultivate knowledge that is truly yours.
-    </p>
+
+  <!-- hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="title">
+        <span class="title-main">WikiBonsai</span>
+      </h1>
+      <p class="tagline">
+        <a href={URL_DOCS_PHIL_GYM}>A structured knowledge layer in plain text</a>
+      </p>
+      <p class="hero-description">
+        Organize what you know in a format that you can read, edit, version, and verify.
+        <br />
+        Tend it yourself or let it be your AI agent's memory.
+        <br />
+        Cultivate knowledge that is truly yours.
+      </p>
+    </div>
   </section>
   <WikiBonsaiGraph height="min(120vh, 100vw)" rootHref={URL_TREE_SPROUT} />
-  <!-- philosophy section -->
-  <DescriptionSection
-    title={'✨ Guiding Lights'}
-    sectionLinkHref={URL_DOCS_PHIL}
-    sectionLinkLabel={'Philosophy'}
-    description={
-        'A knowledge layer grew out of WikiBonsai by extending markdown with conventions drawn from personal knowledge management (PKM). '
-      + 'These conventions transform note-taking from a process of rote recording into a practice of cultivating understanding. '
-      + 'And plain text files are kept in the long-term: '
-      + 'Your notes remain useful and accessible to you. '
-      + 'Your AI agent\'s memory remains legible and verifiable to you. '
-      + 'It\'s a garden, not a vector blob.'
+
+  <!-- sample notes: the index file, and a note beside its render -->
+  <section class="samples" aria-label="sample notes">
+    <SyntaxNote filename={SAMPLE_INDEX.filename} caption={SAMPLE_INDEX.caption} lines={SAMPLE_INDEX.lines} />
+    <SplitNote sample={SAMPLE_NOTE} />
+  </section>
+
+  <!-- the problem -->
+  <LandingSection
+    id="problem"
+    kicker="The problem"
+    title="Notes are portable in theory only."
+    lede={
+        'Every markdown tool speaks its own dialect, so links and metadata only work in the app that wrote them. '
+      + 'Move a vault and it loses its shape. '
+      + 'And AI agents now need memory too: memory that both they and you can read, edit, and check.'
     }>
-  </DescriptionSection>
-  <!-- workflows section -->
-  <DescriptionSection
-    title={'🪨 Bedrock Workflow'}
-    sectionLinkHref={URL_DOCS_STD_BED}
-    sectionLinkLabel={'Standardization'}
-    description={'The bedrock of the WikiBonsai project relies on four components:'}>
-      <WorkflowsShowCase workflows={[
-        {
-          title: 'Wiki Syntax',
-          description: 'Link as fast as you think with `[[wikirefs]]` syntax, weaving vibrant semantic webs',
-          url: URL_REPO_WIKIREFS,
-        },
-        {
-          title: 'Link Type Support',
-          description: 'Sprinkle attributes alongside your prose to create structured data, making your knowledge both readable and queryable',
-          url: URL_REPO_CAML,
-        },
-        {
-          title: 'Knowledge Tree',
-          description: 'Leverage semantic hierarchy, with arbitrarily deep nesting, so your knowledge tree can keep growing with you',
-          url: URL_REPO_SEMTREE,
-        },
-        {
-          title: 'Graph View',
-          description: 'Witness a visual map emerge from your notes and their connections. Then explore the meaning you didn\'t even know was there',
-          url: URL_REPO_TREEHOUZE,
-        },
-      ]} />
-  </DescriptionSection>
-  <!-- tending section: one garden, tended by you and/or your AI agent -->
-  <DescriptionSection
-    title={'🪴 Tools for Tending'}
-    sectionLinkHref={URL_DOCS_USE}
-    sectionLinkLabel={'Usage'}
-    description={'Tend your notes with tools built to grow your understanding, not to harvest your data or let your skills wither.'}>
-      <TendLink />
-  </DescriptionSection>
-  <!-- ai assist section -->
-  <DescriptionSection
-    title={'✂️ Tools for Training'}
-    sectionLinkHref={URL_DOCS_PHIL_LRN_LOOP}
-    sectionLinkLabel={'Learning Loops'}
-    description={'Transplant and train your knowledge with the help of AI generation.'}>
-      <AIShowCase />
-  </DescriptionSection>
-  <!-- ssg section -->
-  <DescriptionSection
-    title={'💐 Tools for Touting'}
-    sectionLinkHref={URL_DOCS_DESIGN_PRSRV}
-    sectionLinkLabel={'Preserving Relational Integrity'}
-    description={'Share what you\'ve grown with your favorite static site generator.'}>
-      <SSGButtons ssgs={[
-        {
-          url: URL_SSG_ASTRO,
-          repo: 'https://github.com/wikibonsai/astro-bloomz',
-          imgSrc: '/img/logo/Astro.svg',
-          alt: 'astro-bloomz'
-        },
-        {
-          url: URL_SSG_ELEVENTY,
-          repo: 'https://github.com/wikibonsai/eleventy-bloomz',
-          imgSrc: '/img/logo/eleventy-logo.svg',
-          alt: 'eleventy-bloomz'
-        },
-        {
-          url: URL_SSG_JEKYLL,
-          repo: 'https://github.com/wikibonsai/jekyll-bloomz',
-          imgSrc: '/img/logo/jekyll.png',
-          alt: 'jekyll-bloomz'
-        },
-        {
-          url: URL_SSG_JEKYLL_PLUS,
-          repo: 'https://github.com/wikibonsai/jekyll-garden',
-          imgSrc: '/img/logo/jekyll-plus.svg',
-          alt: 'jekyll-garden'
-        }
-      ]} />
-  </DescriptionSection>
-  <!-- open source section -->
-  <DescriptionSection
-    title={'🪏 Tools for Tinkering'}
-    sectionLinkHref={URL_DOCS}
-    sectionLinkLabel={'Documentation'}
-    orientation={'row'}>
-      <OSSButtonDescription />
-  </DescriptionSection>
-  <!-- call to action -->
-  <DescriptionSection
-    title={'So Go Tend\'n\'Tinker...'}
-    sectionLinkHref={URL_SOCIAL_GITHUB}
-    sectionLinkLabel={'GitHub'}>
-    <TendNTinkerCards content={
-      {
-        'Source'           : [URL_SOCIAL_GITHUB    , 'Tinker with projects and code.'],
-        'Newsletter'       : [URL_SOCIAL_SUBSTACK  , 'Follow along with essays on knowledge and cognition, organic or artificial.'],
-        'Consult'          : [ROUTE_CONSULT        , 'Get help with workflows or tech setup.'],
-      }
-    } />
-  </DescriptionSection>
+  </LandingSection>
+
+  <!-- the standard -->
+  <LandingSection
+    id="standard"
+    kicker="The standard"
+    title="Three primitives. Plain markdown."
+    lede={
+        'WikiBonsai adds three conventions to markdown. '
+      + 'Each is legible without any tool, each is small enough to specify, and each has a library that parses and edits it.'
+    }
+    linkHref={URL_SYNTAX}
+    linkLabel="Terms">
+    <div class="grid grid-3">
+      {#each PRIMITIVES as primitive}
+        <LinkCard
+          title={primitive.name}
+          href={repo(primitive.repoName)}
+          summary={primitive.summary}
+          links={[{ label: primitive.repoName, href: repo(primitive.repoName) }, { label: 'spec', href: spec(primitive.repoName) }]}
+          mono={true}>
+          <SyntaxNote lines={primitive.sample} size="inline" />
+        </LinkCard>
+      {/each}
+    </div>
+    <p class="aside">
+      A graph view is not a primitive. Tools draw one from the links, attributes, and tree above.
+      <a href={URL_TREE_SITE}>Explore the tree<span aria-hidden="true"> →</span></a>
+    </p>
+    <FunnelGraph />
+  </LandingSection>
+
+  <!-- use it -->
+  <LandingSection
+    id="use-it"
+    kicker="For note-takers"
+    title="Use it."
+    lede={
+        'Tend a garden in the editor you already like. '
+      + 'The text stays yours while the tools come and go.'
+    }>
+    <div class="grid grid-3">
+      {#each USE_IT as tool}
+        <LinkCard title={tool.title} href={tool.href} summary={tool.summary} links={tool.links} />
+      {/each}
+    </div>
+  </LandingSection>
+
+  <!-- support it -->
+  <LandingSection
+    id="support-it"
+    kicker="For tool builders"
+    title="Support it."
+    lede={
+        'Add the syntax to the markdown stack you already ship. '
+      + 'Each library is a small TypeScript module; take one primitive or all three.'
+    }
+    linkHref={URL_MODULAR}
+    linkLabel="Why so modular">
+    <div class="grid grid-3">
+      {#each HOSTS as host}
+        <LinkCard title={host.host} href={host.repos[0].href} summary={host.summary} links={host.repos} />
+      {/each}
+    </div>
+  </LandingSection>
+
+  <!-- open source close -->
+  <LandingSection
+    id="bedrock"
+    kicker="Open source"
+    title="Built on standardization bedrock."
+    lede={
+        'The goal is knowledge layers that travel freely between open source tools, people, and agents, built on standardization bedrock. '
+    }
+    linkHref={URL_BEDROCK}
+    linkLabel="Design">
+    <p class="prose">
+      Plain text in markdown is the layer most tools already agree on, so that is where the standard sits.
+      WikiBonsai as a whole is opinionated, but each piece is only as opinionated as it needs to be:
+      small modules in the Unix spirit, each doing one job, each usable alone.
+      Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
+      <a href={URL_PHILOSOPHY}>Philosophy<span aria-hidden="true"> →</span></a>
+    </p>
+  </LandingSection>
+
+  <!-- final call to action -->
+  <section id="go" class="final" aria-labelledby="final-title">
+    <h2 id="final-title" class="final-title">So go tend and tinker.</h2>
+    <CtaRow buttons={FINAL_CTAS} primary={0} />
+  </section>
 </main>
 <Footer />
 
 <style>
-  /* todo: logo img + text styles are duplicated in header/footer */
-  @import url('https://fonts.cdnfonts.com/css/terminator-2');
-
-  .intro {
+  .main-content {
+    background: transparent;
     padding: 1rem;
   }
 
+  /* hero */
+
   .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero-copy {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -241,7 +243,6 @@
 
   .tagline a {
     color: var(--link-color);
-    text-decoration: none;
     transition: color 0.2s ease;
   }
 
@@ -250,34 +251,113 @@
   }
 
   .hero-description {
-    margin: 0;
+    margin: 0 0 1.5rem;
     max-width: 32rem;
     font-size: 1rem;
     line-height: 1.55;
     color: var(--accent-text-color);
   }
 
-  .main-content {
-    background: transparent;
-    padding: 1rem;
+  .samples {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+    padding: 1rem 0 2rem;
   }
 
-  /* small screens: lower the graph a little and center the hero content */
-  @media (max-width: 767px) {
-    .hero {
-      min-height: 60vh;
-      justify-content: center;
+  /* section bodies */
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .aside,
+  .prose,
+  .subhead-lede {
+    margin: 1.5rem 0 0;
+    max-width: 46rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--accent-text-color);
+  }
+
+  .prose {
+    margin-top: 0;
+    font-size: 1.05rem;
+  }
+
+  .prose code {
+    font-size: 0.9em;
+  }
+
+  .aside a,
+  .prose a {
+    color: var(--link-color);
+    white-space: nowrap;
+  }
+
+  .aside a:hover,
+  .prose a:hover {
+    color: var(--hover-color);
+  }
+
+  .subhead {
+    margin: 2.5rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-color);
+  }
+
+  .subhead-lede {
+    margin-top: 0.5rem;
+  }
+
+  /* final call to action */
+
+  .final {
+    padding: 3rem 0 2rem;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+
+  .final-title {
+    margin: 0 0 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+  }
+
+
+
+
+
+  @media (min-width: 640px) {
+    .samples {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     }
+
+    .grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
   }
 
   @media (min-width: 768px) {
-    .intro {
-      padding-top: 4rem;
-    }
-
     .main-content {
       margin: auto;
       max-width: 1200px;
+      padding: 1rem 2rem;
+    }
+
+    .hero {
+      padding: 4rem 0 3rem;
+      gap: 2.5rem;
     }
 
     .tagline {
@@ -288,6 +368,16 @@
     .hero-description {
       font-size: 1.125rem;
       max-width: 46rem;
+    }
+
+    .final-title {
+      font-size: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
