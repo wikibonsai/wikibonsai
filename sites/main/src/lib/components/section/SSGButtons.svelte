@@ -1,6 +1,9 @@
 <script lang='ts'>
+  import RepoBadge from '$lib/components/element/RepoBadge.svelte';
+
   interface SSGButton {
     url: string;
+    repo: string;
     imgSrc: string;
     alt: string;
   }
@@ -10,9 +13,13 @@
 
 <div class="ssg">
   {#each ssgs as button}
-    <a href={button.url}>
-      <img class="ssg-logo img-btn" src={button.imgSrc} alt={button.alt}/>
-    </a>
+    <span class="ssg-item">
+      <RepoBadge repo={button.repo}>
+        <a href={button.url}>
+          <img class="ssg-logo img-btn" src={button.imgSrc} alt={button.alt}/>
+        </a>
+      </RepoBadge>
+    </span>
   {/each}
 </div>
 
@@ -26,12 +33,16 @@
     padding: 2rem 0;
   }
 
+  .ssg-item {
+    /* small */
+    margin: 0.5rem;
+  }
+
   .ssg-logo {
-    width: 80%;
+    display: block;
     /* small */
     height: 90px;
     width: 90px;
-    margin: 0.5rem;
   }
 
   @media (min-width: 768px) {
@@ -39,10 +50,13 @@
       padding: 2rem;
     }
 
+    .ssg-item {
+      margin: 2rem;
+    }
+
     .ssg-logo {
       height: 150px;
       width: 150px;
-      margin: 2rem;
     }
   }
 </style>

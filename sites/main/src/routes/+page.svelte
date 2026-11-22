@@ -125,21 +125,25 @@
       <SSGButtons ssgs={[
         {
           url: URL_SSG_ASTRO,
+          repo: 'https://github.com/wikibonsai/astro-bloomz',
           imgSrc: '/img/logo/Astro.svg',
           alt: 'astro-bloomz'
         },
         {
           url: URL_SSG_ELEVENTY,
+          repo: 'https://github.com/wikibonsai/eleventy-bloomz',
           imgSrc: '/img/logo/eleventy-logo.svg',
           alt: 'eleventy-bloomz'
         },
         {
           url: URL_SSG_JEKYLL,
+          repo: 'https://github.com/wikibonsai/jekyll-bloomz',
           imgSrc: '/img/logo/jekyll.png',
           alt: 'jekyll-bloomz'
         },
         {
           url: URL_SSG_JEKYLL_PLUS,
+          repo: 'https://github.com/wikibonsai/jekyll-garden',
           imgSrc: '/img/logo/jekyll-plus.svg',
           alt: 'jekyll-garden'
         }
