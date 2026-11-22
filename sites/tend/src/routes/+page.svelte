@@ -11,7 +11,7 @@
   import { BRAND, NAV_CTA, NAV_LINKS } from '$lib/data/site-nav';
   import Terminal from '$lib/components/Terminal.svelte';
   import { STATUS_OUTPUT, TREE_OUTPUT } from '$lib/data/cli-samples';
-  import { LICENSE_NAME, ROUTE_DOWNLOAD, URL_DOCS_APP, URL_GITHUB_ORG, URL_NPM_CLI, URL_REPO_SKILL, URL_ROOT, URL_VSCODE_PLUGIN } from '$lib/util/const';
+  import { LICENSE_NAME, URL_GITHUB_ORG, URL_NPM_CLI, URL_REPO_SKILL, URL_ROOT, URL_VSCODE_PLUGIN } from '$lib/util/const';
 
   const EYEBROW: string = 'Notes for you and your agents';
 
@@ -263,7 +263,7 @@
       <h2 class="center">No AI Inside…</h2>
       <p class="lede">
         tendr is traditional, deterministic software. The same command on the same notes gives the same result, every time.
-        Your agent brings the intelligence. tendr keeps the garden consistent.
+        Your agent brings the intelligence. tendr keeps the knowledge consistent.
       </p>
     </div>
     <div class="wrap determinism">
@@ -309,10 +309,11 @@
       </div>
       <div>
         <p class="kicker">For developers</p>
-        <h2>Also a VS Code Extension</h2>
+        <h2>An IDE Extension</h2>
         <p>
-          vscode-tendr brings wikirefs, the semantic tree, and the graph into VS Code.
-          It is an earlier release and lags behind the app and the cli.
+          Unlock WikiBonsai from your IDE.
+          Follow wikirefs, walk the semantic tree, and see the graph right beside your code,
+          so your notes and your projects grow in the same place.
         </p>
         <p><a href={URL_VSCODE_PLUGIN}>vscode-tendr on the Marketplace →</a></p>
       </div>
@@ -336,12 +337,6 @@
       <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
       <h2>Start a Garden</h2>
       <DownloadButton></DownloadButton>
-      <p class="more">
-        <a href={URL_DOCS_APP}>Read the docs</a> ·
-        <a href={URL_ROOT}>Why a tree?</a> ·
-        <a href={ROUTE_DOWNLOAD}>All downloads</a>
-      </p>
-      <p class="later">A mobile app for quick capture is coming later.</p>
     </div>
   </section>
 </main>
@@ -495,8 +490,7 @@
     text-align: center;
   }
 
-  .more,
-  .later {
+  .more {
     margin: 2rem 0 0;
     text-align: center;
     color: var(--accent-text-color);
