@@ -71,7 +71,7 @@
   <LandingSection
     id="problem"
     kicker="The gap"
-    title="Markdown holds text. Not the graph."
+    title="Markdown Holds Text, Not the Graph"
     lede={
         'Markdown is a common default for notes and AI agent memory: plain, readable, and easy to version, '
       + 'but it lacks a standardized syntax to structure the files into an intelligible graph.'
@@ -88,7 +88,7 @@
   <LandingSection
     id="standard"
     kicker="The standard"
-    title="Three primitives. Plain markdown."
+    title="Three Primitives, Plain Markdown"
     lede={
         'WikiBonsai answers one question: what has to be built for markdown to work as a graph, everywhere? '
       + 'It formalizes three conventions in markdown. '
@@ -119,7 +119,7 @@
   <LandingSection
     id="use-it"
     kicker="For note-takers"
-    title="Use it."
+    title="Use It"
     lede={
         'Tend a garden in the editor you already like. '
       + 'The text stays yours while the tools come and go.'
@@ -135,7 +135,7 @@
   <LandingSection
     id="support-it"
     kicker="For tool builders"
-    title="Build with it."
+    title="Build With It"
     lede={
         'Add the syntax to the markdown stack you already ship. '
       + 'Each library is a small TypeScript module; take one primitive or all three.'
@@ -153,7 +153,7 @@
   <LandingSection
     id="bedrock"
     kicker="Open source"
-    title="Built on standardization bedrock."
+    title="Build on Bedrock"
     lede={
         'The goal is knowledge layers that travel freely between open source tools, people, and agents, built on standardization bedrock. '
     }
@@ -170,7 +170,7 @@
 
   <!-- final call to action -->
   <section id="go" class="final" aria-labelledby="final-title">
-    <h2 id="final-title" class="final-title">So go tend and tinker.</h2>
+    <h2 id="final-title" class="final-title">So Go Tend and Tinker</h2>
     <CtaRow buttons={FINAL_CTAS} primary={0} />
   </section>
 </main>
