@@ -10,6 +10,7 @@ import { gardenTreeTone } from './lib/foliage/semtree-world';
 import { treeViewKey, type TreeViewKey } from './lib/room/tree-view';
 import { flatTheme, type FlatPaperId, type FlatTheme } from './lib/foliage/semtree-flatmap-look';
 import { MapLabelOverlay, mapLabelTokens, setMapLabelDots } from './lib/foliage/semtree-mindmap-labels-draw';
+import type { MapLabelPaint } from './lib/foliage/semtree-mindmap-labels';
 
 
 export interface MindmapHover { ref: string; kind: 'tag' | 'note'; x: number; y: number }
@@ -29,6 +30,10 @@ export interface MindmapMountOpts {
   onReady: () => void;
   // the coverage dots a node's label carries (its encyclopedias' colours)
   labelDots: (ref: string) => readonly string[];
+  // the 3D tree grows from its root on arrival, a depth at a time (the 2D map ignores it)
+  sprout: boolean;
+  // the sprout's first frame is drawn and its pull back begins: the glow the page holds over the root may fade
+  onGrow: () => void;
 }
 
 export interface MindmapMount {
@@ -44,6 +49,33 @@ const MAP_CAMR = { polar: [0.06, Math.PI / 2 + 0.2] as [number, number], ms: 900
 const CLICK_SLOP_PX: number = 5;
 // a second click this soon after the first is a double click's
 const DOUBLE_MS: number = 450;
+
+type Ease = (k: number) => number;
+// the sprout's growth at a moment: each file's or leaf's share grown, or null once all have
+type Growth = (now: number) => ((ref: string) => number) | null;
+const smoothstep: Ease = (k: number): number => k * k * (3 - 2 * k);
+// slow out of rest, quick through the middle, a long settle
+const easeInOutCubic: Ease = (k: number): number => (k < 0.5) ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
+
+// THE SPROUT (`?sprout`, the landing page's dive landing here): the camera opens close on the root's knot, under
+// the glow the page holds (TreeMindmap's bloom), as the landing page's dive left it: the root at the screen's
+// centre. From the first frame it cranes back, down and round to the whole tree on one ease from rest, so the
+// dive's stop and the pull back's start are one turn. The tree waterfalls out of the root as it goes (the view's
+// morph, `grow`: each depth out of its parent in its own window, the next depth's window starting part way
+// through the one above, down to the leaves), one layout the whole way, so no frame relays it out; the labels
+// come in over the last part. Any fold stops it.
+const SPROUT = {
+  // the opening pose: this share of the whole tree's distance, at this elevation, this far round from the front
+  close: 0.16, el: 0.75, turn: 0.15,
+  // the pull back and its ease
+  pullMs: 2200, ease: easeInOutCubic,
+  // the cascade: the first depth starts at growFrom of the pull back (the camera a little back by then), each depth
+  // starts when the one above is `stagger` through its window, and the last lands at growShare (so a window's
+  // length follows from how many depths there are)
+  growFrom: 0.2, stagger: 0.5, growShare: 0.92,
+  // the labels fade in over the pull back from this share of it
+  labelsFrom: 0.55,
+};
 
 // memory-den's radial map (shape 'radial') in `host`: renderer, turntable, folds, pivot, picks (client only)
 export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: MindmapMountOpts): MindmapMount {
@@ -90,9 +122,12 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
   let touched: string[] = [];
   let hover: string | null = null;
   let raf: number = 0;
-  let glide: { from: MapOrbit; to: MapOrbit; t0: number } | null = null;
+  let glide: { from: MapOrbit; to: MapOrbit; t0: number; ms: number; ease: Ease } | null = null;
   let standing: boolean = true;
   let ready: boolean = false;
+  // the sprout: set up before the first frame, begun on it, done when its pull back lands
+  let sproutStart: ((now: number) => void) | null = null;
+  let sprouting: { t0: number; growth: Growth } | null = null;
 
   const base = (): Set<string> => foldBase(all, idx, (): Set<string> => mapDefaultFolds('radial', idx, garden, null, MAP_BUDGET));
 
@@ -103,14 +138,31 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     raf = 0;
     if (mind === null) { return; }
     const now: number = performance.now();
+    if (sprouting !== null) {
+      const per: ((ref: string) => number) | null = sprouting.growth(now);
+      if (per === null) { sprouting = null; mind.grow(null); } else { mind.grow(1, per); }
+    }
     let more: boolean = mind.tick(now);
     if (glide !== null) { more = stepGlide(now) || more; }
     if (controls.update()) { more = true; }
     mind.orient(camera, controls.target);
     renderer.render(scene, camera);
-    labels.paint(mind.screenLabels(camera, canvas.clientWidth, canvas.clientHeight), canvas.clientWidth, canvas.clientHeight);
-    if (!ready) { ready = true; opts.onReady(); }
+    // (the sprout's labels are neither placed nor painted until they come in)
+    const gain: number = labelGain(now);
+    const ps: MapLabelPaint[] = gain > 0 ? mind.screenLabels(camera, canvas.clientWidth, canvas.clientHeight) : [];
+    labels.paint(gain < 1 ? ps.map((p: MapLabelPaint): MapLabelPaint => ({ ...p, alpha: p.alpha * gain })) : ps, canvas.clientWidth, canvas.clientHeight);
+    if (!ready) {
+      ready = true;
+      opts.onReady();
+      if (sproutStart !== null) { const start: (now: number) => void = sproutStart; sproutStart = null; start(now); }
+    }
     if (more || mind.animating()) { schedule(); }
+  };
+  // the sprout's labels: none until its pull back is part way, whole as it lands
+  const labelGain = (now: number): number => {
+    if (sprouting === null) { return sproutStart === null ? 1 : 0; }
+    const from: number = sprouting.t0 + SPROUT.pullMs * SPROUT.labelsFrom;
+    return smoothstep(Math.min(1, Math.max(0, (now - from) / (SPROUT.pullMs * (1 - SPROUT.labelsFrom)))));
   };
 
   // the pivot: ease the turntable to a picked file or leaf, or back to the trunk
@@ -123,17 +175,21 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
   };
   const stepGlide = (now: number): boolean => {
     if (glide === null) { return false; }
-    const k: number = Math.min(1, (now - glide.t0) / MAP_CAMR.ms);
-    pose(orbitLerp(glide.from, glide.to, k * k * (3 - 2 * k)));
+    // (a glide may start ahead: it holds its first pose until then)
+    const k: number = Math.min(1, Math.max(0, (now - glide.t0) / glide.ms));
+    pose(orbitLerp(glide.from, glide.to, glide.ease(k)));
     if (k >= 1) { glide = null; return false; }
     return true;
+  };
+  const glideTo = (to: MapOrbit, t0: number, ms: number = MAP_CAMR.ms, ease: Ease = smoothstep): void => {
+    glide = { from: orbitNow(), to, t0, ms, ease };
   };
   // `home`: from the front, level, as the map opened
   const goTo = (pick: { tag: string } | { note: string } | null, instant: boolean = false, home: boolean = false): void => {
     if (mind === null) { return; }
     const cur: MapOrbit = home ? { ...orbitNow(), b: FRONT_THETA, el: 0 } : orbitNow();
     const to: MapOrbit = mapPivot(mind, pick, cur, { fov: camera.fov, aspect: Math.max(0.6, camera.aspect) }, home ? { bearing: FRONT_THETA } : {});
-    if (instant || reducedMotion) { glide = null; pose(to); } else { glide = { from: orbitNow(), to, t0: performance.now() }; }
+    if (instant || reducedMotion) { glide = null; pose(to); } else { glideTo(to, performance.now()); }
     schedule();
   };
   // the whole tree again: the focus and the pick drop, and the card closes
@@ -169,8 +225,43 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     camera.position.set(Math.cos(FRONT_THETA), 0, Math.sin(FRONT_THETA));
     controls.target.set(0, 0, 0);
   };
+  // the sprout (SPROUT above): posed and ungrown before the first frame, begun on it
+  const sproutFrom = (): void => {
+    if (mind === null) { return; }
+    // a file's depth, a leaf's its file's and one
+    const depthOf = (ref: string): number => idx.get(ref)?.depth ?? (idx.get(parentOf.get(ref) ?? '')?.depth ?? 0) + 1;
+    const deepest: number = Math.max(1, ...[...mind.openSet()].map((t: string): number => depthOf(t) + 1));
+    // (the whole tree's frame, as fit stands)
+    const whole: MapOrbit = orbitNow();
+    const root: TagInfo | undefined = [...idx.values()].find((t: TagInfo): boolean => t.parent === null);
+    const knot: THREE.Vector3 | null = (root === undefined) ? null : mind.landedPos(root.ref, new THREE.Vector3());
+    if (knot === null) { return; }
+    pose({ ...whole, tx: knot.x, ty: knot.y, tz: knot.z, b: whole.b - SPROUT.turn, el: SPROUT.el, d: whole.d * SPROUT.close });
+    mind.grow(0);
+    // a depth's window and when depth d (1..deepest) starts to grow
+    const from: number = SPROUT.pullMs * SPROUT.growFrom;
+    const growMs: number = (SPROUT.pullMs * SPROUT.growShare - from) / (1 + (deepest - 1) * SPROUT.stagger);
+    const startOf = (d: number): number => from + (d - 1) * growMs * SPROUT.stagger;
+    // each ref's growth at `now` (null once every depth has landed)
+    const growth = (t0: number): Growth => (now: number): ((ref: string) => number) | null => {
+      if (now - t0 >= startOf(deepest) + growMs) { return null; }
+      return (ref: string): number => smoothstep(Math.min(1, Math.max(0, (now - t0 - startOf(depthOf(ref))) / growMs)));
+    };
+    sproutStart = (now: number): void => {
+      sprouting = { t0: now, growth: growth(now) };
+      glideTo(whole, now, SPROUT.pullMs, SPROUT.ease);
+      opts.onGrow();
+    };
+  };
+  const sproutOn = (): boolean => sproutStart !== null || sprouting !== null;
+  // a fold or a dispose: the sprout stops, the tree landed where it was going (the page's glow let go, had it not been)
+  const stopSprout = (): void => {
+    if (sproutStart !== null) { sproutStart = null; opts.onGrow(); }
+    if (sprouting !== null) { sprouting = null; mind?.grow(null); }
+  };
   const toggle = (tag: string): void => {
     if (mind === null) { return; }
+    stopSprout();
     mind.toggle(tag, reducedMotion ? -Infinity : performance.now());
     hand = handFoldsOf(base(), mind.openSet(), idx);
     if (reducedMotion) { mind.tick(Infinity); }
@@ -191,6 +282,7 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
   };
   const fold = (action: MapFoldAction): void => {
     if (mind === null) { return; }
+    stopSprout();
     ({ all, folds: hand } = mapFoldAction({ all, folds: hand }, action));
     mind.setOpen(withHandFolds(base(), hand, idx), reducedMotion ? -Infinity : performance.now());
     if (reducedMotion) { mind.tick(Infinity); }
@@ -282,7 +374,7 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     if (k === 'expand' || k === 'collapse' || k === 'reset') { fold(k); return; }
     if (k === 'trunk') { fit(); return; }
     const o: MapOrbit = orbitNow();
-    glide = { from: o, to: { ...o, d: o.d * (k === 'in' ? 0.8 : 1.25) }, t0: reducedMotion ? -Infinity : performance.now() };
+    glideTo({ ...o, d: o.d * (k === 'in' ? 0.8 : 1.25) }, reducedMotion ? -Infinity : performance.now());
     schedule();
   };
   const onStart = (): void => { glide = null; standing = false; };
@@ -305,13 +397,15 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
   };
   const sizer: ResizeObserver = new ResizeObserver((): void => {
     resize();
-    if (standing && mind !== null) { goTo(null, true); }
+    // (a sprout keeps the frame of the tree it grows into)
+    if (standing && mind !== null && !sproutOn()) { goTo(null, true); }
     schedule();
   });
 
   resize();
   build();
   fit(true);
+  if (opts.sprout && !reducedMotion) { sproutFrom(); }
   sizer.observe(host);
 
   return {
@@ -319,6 +413,7 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     fold,
     unpick: (): void => { focus = null; picked = null; wear(); },
     dispose: (): void => {
+      stopSprout();
       if (raf !== 0) { cancelAnimationFrame(raf); raf = 0; }
       sizer.disconnect();
       canvas.removeEventListener('pointerdown', onDown);

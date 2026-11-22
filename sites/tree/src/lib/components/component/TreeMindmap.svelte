@@ -1,5 +1,6 @@
 <script lang='ts'>
   import { createEventDispatcher, onDestroy, onMount, tick } from 'svelte';
+  import { replaceState } from '$app/navigation';
   import type { MindmapHover, MindmapMount, MindmapMountOpts } from '$lib/mindmap/mount';
   import type { TreeGarden, TreeItem } from '$lib/mindmap/garden';
   import type { ConceptLink } from '$lib/util/encyclopedia';
@@ -30,6 +31,12 @@
   // 3D first, as the landing page's graph the visitor arrives from
   let dim: Dim = '3d';
   let reducedMotion: boolean = false;
+  // arrived by the landing page's dive (`?sprout`): the first 3D map grows from its root. `html.sprouting` (set by
+  // app.html's inline script before the first paint) holds the root's glow (.mindmap-bloom, the dive's own bloom
+  // over the same ground) in place of the loader and the face's fade in, until the sprout's first frame lets it go
+  let sprout: boolean = false;
+  const SPROUTING: string = 'sprouting';
+  function letBloomGo(): void { document.documentElement.classList.remove(SPROUTING); }
   let mounted: boolean = false;
   let destroyed: boolean = false;
   let ready: boolean = false;
@@ -54,6 +61,7 @@
 
   function fail(err: Error): void {
     failure = err.message;
+    letBloomGo();
     console.error(err);
   }
 
@@ -84,6 +92,7 @@
         await tick();
         if (destroyed || garden !== tree || face !== dim) { return; }
         stage = m.mountMindmap(host, garden.garden, stageOpts());
+        sprout = false;
       });
     load.catch((err: Error): void => fail(new Error(`the ${face.toUpperCase()} map could not start: ${err.message}`)));
   }
@@ -99,6 +108,9 @@
       onPick: (ref: string): void => { open(ref).catch(fail); },
       onUnpick: (): void => { picked = null; dispatch('unpick', null); },
       onReady: (): void => { ready = true; },
+      // (after the flush that marks the face ready, so the face is whole before the bloom goes)
+      onGrow: (): void => { tick().then(letBloomGo).catch(fail); },
+      sprout,
       labelDots: (ref: string): string[] => dotsOf(tree.items.get(ref) ?? null).map((l: ConceptLink): string => l.encyclopedia.dot ?? '').filter((c: string): boolean => c !== ''),
     };
   }
@@ -111,6 +123,14 @@
 
   onMount((): void => {
     reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const url: URL = new URL(window.location.href);
+    if (url.searchParams.has('sprout')) {
+      sprout = !reducedMotion;
+      url.searchParams.delete('sprout');
+      // (after the mount: the router's root takes no state change while it is still mounting)
+      tick().then((): void => { replaceState(url, {}); }).catch(fail);
+    }
+    if (!sprout) { letBloomGo(); }
     mounted = true;
   });
 
@@ -118,6 +138,8 @@
     destroyed = true;
     stage?.dispose();
     stage = null;
+    // (onDestroy runs on the server too: no document there)
+    if (mounted) { letBloomGo(); }
   });
 </script>
 
@@ -129,8 +151,10 @@
     {/key}
   </div>
 
+  <!-- the root's glow a sprout arrives under: the landing page's dive ends on this same bloom -->
+  <div class="mindmap-bloom" aria-hidden="true"></div>
   {#if !ready && failure === ''}
-    <div role="status" aria-label="growing the tree"><Loader /></div>
+    <div class="mindmap-loader" role="status" aria-label="growing the tree"><Loader /></div>
   {/if}
   {#if failure !== ''}
     <p class="mindmap-status" role="alert">{failure}</p>
@@ -206,6 +230,34 @@
     transition: none;
   }
 
+  /* the sprout's bloom: the same gradient as the landing page's dive overlay (.wbg-dive in sites/main
+     WikiBonsaiGraph.svelte), so the two pages' swap frame is one picture. It stands whole under html.sprouting
+     and fades once the sprout's first frame is drawn, the knot coming through as the camera draws back */
+  .mindmap-bloom {
+    /* (the landing graph's root colour: --graph-root where the theme sets it, else the external link colour) */
+    --bloom: var(--graph-root, var(--external-link-color));
+    background: radial-gradient(circle closest-side at 50% 50%, var(--bloom) 0%, color-mix(in srgb, var(--bloom) 75%, transparent) 12%, color-mix(in srgb, var(--bloom) 40%, transparent) 28%, color-mix(in srgb, var(--bloom) 10%, transparent) 55%, transparent 100%);
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 0.9s ease-out;
+    z-index: 1;
+  }
+
+  :global(html.sprouting) .mindmap-bloom {
+    opacity: 1;
+    transition: none;
+  }
+
+  :global(html.sprouting) .mindmap-loader {
+    display: none;
+  }
+
+  :global(html.sprouting) .mindmap-face {
+    transition: none;
+  }
+
   .mindmap-stage {
     height: 100%;
     width: 100%;
@@ -225,6 +277,7 @@
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
+    z-index: 2;
   }
 
   .mindmap-corner {
