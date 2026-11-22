@@ -31,11 +31,11 @@
   import Header from '$lib/components/section/Header.svelte';
   // sections
   import AIShowCase from '$lib/components/section/AIShowCase.svelte';
-  import AppTabSelect from '$lib/components/section/AppTabSelect.svelte';
   import DescriptionSection from '$lib/components/section/DescriptionSection.svelte';
   import OSSButtonDescription from '$lib/components/section/OSSButtonDescription.svelte';
   import SSGButtons from '$lib/components/section/SSGButtons.svelte';
   import TendNTinkerCards from '$lib/components/section/TendNTinkerCards.svelte';
+  import TendLink from '$lib/components/section/TendLink.svelte';
   import WorkflowsShowCase from '$lib/components/section/WorkflowsShowCase.svelte';
 
   export let data: PageData;
@@ -100,21 +100,21 @@
         },
       ]} />
   </DescriptionSection>
-  <!-- ai section -->
+  <!-- tending section: one garden, tended by you and/or your AI agent -->
   <DescriptionSection
-    title={'🌱 Tools for Growing'}
+    title={'🪴 Tools for Tending'}
+    sectionLinkHref={URL_DOCS_USE}
+    sectionLinkLabel={'Usage'}
+    description={'Tend your notes with tools built to grow your understanding, not to harvest your data or let your skills wither.'}>
+      <TendLink />
+  </DescriptionSection>
+  <!-- ai assist section -->
+  <DescriptionSection
+    title={'✂️ Tools for Training'}
     sectionLinkHref={URL_DOCS_PHIL_LRN_LOOP}
     sectionLinkLabel={'Learning Loops'}
     description={'Grow and train your knowledge with the help of AI generation.'}>
       <AIShowCase />
-  </DescriptionSection>
-  <!-- app section -->
-  <DescriptionSection
-    title={'✂️ Tools for Tending'}
-    sectionLinkHref={URL_DOCS_USE}
-    sectionLinkLabel={'Usage'}
-    description={'Tend your markdown notes with WikiBonsai workflows from...'}>
-      <AppTabSelect />
   </DescriptionSection>
   <!-- ssg section -->
   <DescriptionSection
