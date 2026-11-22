@@ -26,7 +26,6 @@
     URL_VSCODE_PLUGIN,
   } from '$lib/util/const';
   import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
-  import { goTo } from '$ui/util/url';
   import DropDown from '$lib/components/element/DropDown.svelte';
   import Footer from '$lib/components/section/Footer.svelte';
   import Header from '$lib/components/section/Header.svelte';
@@ -40,6 +39,13 @@
   import WorkflowsShowCase from '$lib/components/section/WorkflowsShowCase.svelte';
 
   export let data: PageData;
+
+  // the tree page opens folded to the root and unfolds when it arrives with ?sprout
+  const URL_TREE_SPROUT: string = ((): string => {
+    const u: URL = new URL(URL_TREE);
+    u.search = u.search ? `${u.search}&sprout` : '?sprout';
+    return u.toString();
+  })();
 </script>
 
 <Header />
@@ -56,12 +62,8 @@
       <br />
       Tend it yourself or let it be your AI agent's memory.
     </p>
-    <div class="btn-container">
-      <button class="btn btn-primary" on:click={goTo(URL_DOCS_USE)}>Get Started</button>
-      <button class="btn" on:click={goTo(URL_TREE)}>View Wikipedia's Missing Feature</button>
-    </div>
   </section>
-  <WikiBonsaiGraph height="min(120vh, 100vw)" />
+  <WikiBonsaiGraph height="min(120vh, 100vw)" rootHref={URL_TREE_SPROUT} />
   <!-- philosophy section -->
   <DescriptionSection
     title={'✨ Guiding Lights'}
@@ -171,14 +173,6 @@
   /* todo: logo img + text styles are duplicated in header/footer */
   @import url('https://fonts.cdnfonts.com/css/terminator-2');
 
-  .btn-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-top: 4rem;
-  }
-
   .intro {
     padding: 1rem;
   }
@@ -256,8 +250,7 @@
     padding: 1rem;
   }
 
-  /* small screens: lower the graph a little and center the hero content so the
-     space above and below the buttons is balanced */
+  /* small screens: lower the graph a little and center the hero content */
   @media (max-width: 767px) {
     .hero {
       min-height: 60vh;
