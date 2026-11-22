@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { NavGroup, TocItem } from '../../content/types';
+  import type { NavGroup, NavNode, TocItem } from '../../content/types';
+  import { ROUTE_HELP, ROUTE_LORE, URL_MAIN, URL_TEND } from '../../data/sites';
+  import { URL_SOCIAL_GITHUB } from '../../data/social';
   import { mermaid } from './mermaid';
   import NavTree from './NavTree.svelte';
 
@@ -15,6 +17,28 @@
 
   let mainEl: HTMLElement;
   let activeId: string = '';
+
+  interface PageLink {
+    title: string;
+    route: string;
+  }
+
+  // the sidebar's reading order, flattened: the Overview, then each group's
+  // index and its entries depth first; prev and next step through it
+  function flatten(nodes: NavNode[]): PageLink[] {
+    return nodes.flatMap((n: NavNode): PageLink[] => [{ title: n.title, route: n.route }, ...flatten(n.children)]);
+  }
+  $: order = [
+    { title: 'Overview', route: base },
+    ...nav.flatMap((g: NavGroup): PageLink[] => [
+      ...(g.index ? [{ title: g.index.title, route: g.index.route }] : []),
+      ...flatten(g.nodes),
+    ]),
+  ] as PageLink[];
+  $: currentRoute = current === '' ? base : (order.find((p: PageLink): boolean => p.route.endsWith(`/${current}`))?.route ?? '');
+  $: at = order.findIndex((p: PageLink): boolean => p.route === currentRoute);
+  $: prev = at > 0 ? order[at - 1] : null;
+  $: next = at >= 0 && at < order.length - 1 ? order[at + 1] : null;
 
   onMount(() => {
     if (toc.length === 0 || !mainEl) return;
@@ -83,6 +107,22 @@
         <NavTree nodes={g.nodes} {current} />
       {/each}
     </details>
+    <!-- the doc pages' footer: prev and next in reading order, then a slim link row -->
+    <footer class="doc-footer">
+      {#if prev || next}
+        <nav class="pager" aria-label="previous and next pages">
+          {#if prev}<a class="pager-link pager-prev" href={prev.route}><span>Previous</span>{prev.title}</a>{/if}
+          {#if next}<a class="pager-link pager-next" href={next.route}><span>Next</span>{next.title}</a>{/if}
+        </nav>
+      {/if}
+      <div class="doc-footer-row">
+        <span>© 2026 WikiBonsai</span>
+        <a href={URL_MAIN}>WikiBonsai</a>
+        <a href={`${URL_MAIN}${ROUTE_LORE}`}>Lore</a>
+        <a href={`${URL_TEND}${ROUTE_HELP}`}>Help</a>
+        <a href={URL_SOCIAL_GITHUB}>Source</a>
+      </div>
+    </footer>
   </main>
 
   <aside class="outline-rail" class:empty={toc.length === 0}>
@@ -98,12 +138,12 @@
 </div>
 
 <style>
-  .docs-shell { display: flex; align-items: flex-start; }
+  .docs-shell { display: flex; align-items: flex-start; min-height: calc(100dvh - 10vh); }
 
   /* left: doc nav rail (desktop); sticks below the 10vh site header */
   .sidebar {
     flex: 0 0 15rem;
-    position: sticky; top: 10vh; align-self: flex-start; height: calc(100vh - 10vh); overflow-y: auto;
+    position: sticky; top: 10vh; align-self: flex-start; height: calc(100dvh - 10vh); overflow-y: auto; overscroll-behavior: contain;
     padding: 2rem 1rem; border-right: 1px solid var(--border-subtle); background: var(--surface-card);
   }
   .brand { display: block; font-weight: 800; font-size: 1.1rem; color: var(--text-color); text-decoration: none; margin-bottom: 1.25rem; padding: 0 0.75rem; }
@@ -123,12 +163,30 @@
   .sidebar :global(a.nav-link.active), .nav-accordion :global(a.nav-link.active) { color: var(--link-color); border-left-color: var(--border-accent); font-weight: 600; }
 
   /* center: content */
-  .doc-main { flex: 1 1 auto; min-width: 0; max-width: 46rem; margin: 0 auto; padding: 3rem 2.5rem 6rem; }
+  .doc-main { flex: 1 1 auto; min-width: 0; max-width: 46rem; margin: 0 auto; padding: 3rem 2.5rem 2rem; }
+
+  /* the doc footer closes the article; the site footer stays off doc pages */
+  .doc-footer { margin-top: 4rem; }
+  .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .pager-link {
+    display: flex; flex-direction: column; gap: 0.2rem; padding: 0.8rem 1rem;
+    border: 1px solid var(--border-subtle); border-radius: 0.6rem;
+    color: var(--text-color); text-decoration: none; font-weight: 600;
+  }
+  .pager-link:hover { border-color: var(--border-accent); text-decoration: none; }
+  .pager-link span { font-size: 0.75rem; font-weight: 400; color: var(--accent-text-color); }
+  .pager-next { grid-column: 2; text-align: right; }
+  .doc-footer-row {
+    display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 2.5rem; padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--accent-text-color);
+  }
+  .doc-footer-row a { color: var(--accent-text-color); text-decoration: none; }
+  .doc-footer-row a:hover { color: var(--text-color); }
 
   /* right: on-this-page outline rail (desktop) */
   .outline-rail {
     flex: 0 0 15rem;
-    position: sticky; top: 10vh; align-self: flex-start; height: calc(100vh - 10vh); overflow-y: auto;
+    position: sticky; top: 10vh; align-self: flex-start; height: calc(100dvh - 10vh); overflow-y: auto; overscroll-behavior: contain;
     padding: 3rem 2.5rem 3rem 1.25rem;
   }
   .outline-rail.empty { visibility: hidden; }
