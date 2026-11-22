@@ -13,8 +13,6 @@
   import { STATUS_OUTPUT, TREE_OUTPUT } from '$lib/data/cli-samples';
   import { LICENSE_NAME, URL_GITHUB_ORG, URL_NPM_CLI, URL_REPO_SKILL, URL_ROOT, URL_VSCODE_PLUGIN } from '$lib/util/const';
 
-  const EYEBROW: string = 'Notes for you and your agents';
-
 
   function select(i: number): void {
     active = i;
@@ -139,13 +137,8 @@
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-text">
-      <p class="eyebrow">{EYEBROW}</p>
-      <h1><span class="line">Tend your notes.</span> <span class="line">Keep your files.</span> <span class="line grad">Keep the fruit.</span></h1>
-      <p class="lede">
-        tendr is a desktop app and a command line tool for a folder of markdown notes.
-        Link ideas with <code>[[wikirefs]]</code>, formalize them with <code>:attributes::</code>, and structure them into a <code>- tree</code>.
-        What grows is yours: plain text on your disk, for you and your agents, not anyone else's algorithm or model.
-      </p>
+      <h1><span class="line">Tend notes.</span> <span class="line grad">Reap the fruit of understanding.</span></h1>
+      <p class="lede">tendr turns markdown notes into a <a href={URL_ROOT}>knowledge layer</a>.</p>
       <div class="hero-actions">
         <DownloadButton></DownloadButton>
         <a class="ghost" href="#cli">Or install the cli</a>
@@ -429,10 +422,10 @@
     line-height: 1.02;
   }
 
-  /* the hero's three sentences, one per line, never split */
+  /* the hero's two sentences, one per line; a line wraps only where the screen is too narrow */
   h1 .line {
     display: block;
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   .grad {
@@ -440,6 +433,10 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    /* the clip ends at the box's edge, which the tight h1 line height puts above
+       the descenders (g, p); the padding reaches them and the margin keeps the layout */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
   }
 
   h2 {
@@ -469,8 +466,7 @@
     text-align: center;
   }
 
-  .kicker,
-  .eyebrow {
+  .kicker {
     margin: 0 0 0.75rem;
     color: var(--btn-color);
     font-size: 0.8rem;
