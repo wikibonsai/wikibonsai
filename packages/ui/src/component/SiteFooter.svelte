@@ -1,13 +1,11 @@
 <script context="module" lang="ts">
   import type { NavLink } from './SiteHeader.svelte';
+  import { ROUTE_HELP, ROUTE_LORE, URL_MAIN, URL_TEND } from '../data/sites';
 
   interface FooterColumn {
     title: string;
     links: NavLink[];
   }
-
-  // (`yarn dev` at the repo root points this at the local tend dev server)
-  const URL_TEND: string = import.meta.env.VITE_URL_TEND ?? 'https://tend.wikibonsai.io';
 
   // the WikiBonsai columns, the same on every site
   const WIKIBONSAI_COLUMNS: FooterColumn[] = [
@@ -17,16 +15,15 @@
         { label: 'App', href: `${URL_TEND}/#app` },
         { label: 'CLI', href: `${URL_TEND}/#cli` },
         { label: 'Download', href: `${URL_TEND}/download` },
+        { label: 'Help', href: `${URL_TEND}${ROUTE_HELP}` },
         { label: 'GitHub', href: 'https://github.com/wikibonsai/tendr-app' },
       ],
     },
-    { title: 'How To', links: [{ label: 'Get Started', href: 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md' }] },
+    { title: 'How To', links: [{ label: 'Get Started', href: `${URL_MAIN}${ROUTE_LORE}/use` }] },
     {
       title: 'About',
       links: [
-        { label: 'Philosophy', href: 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md' },
-        { label: 'Design', href: 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md' },
-        { label: 'Influences', href: 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md' },
+        { label: 'Lore', href: `${URL_MAIN}${ROUTE_LORE}` },
       ],
     },
   ];
