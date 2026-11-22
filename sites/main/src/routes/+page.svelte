@@ -70,12 +70,11 @@
   <!-- the problem -->
   <LandingSection
     id="problem"
-    kicker="The problem"
-    title="Notes are portable in theory only."
+    kicker="The gap"
+    title="Markdown holds the notes. Not the graph."
     lede={
-        'Every markdown tool speaks its own dialect, so links and metadata only work in the app that wrote them. '
-      + 'Move a vault and it loses its shape. '
-      + 'And AI agents now need memory too: memory that both they and you can read, edit, and check.'
+        'Markdown is a common default for notes and AI agent memory: plain, readable, and easy to version, '
+      + 'but it lacks a standardized syntax to structure the files into an intelligible graph.'
     }>
   </LandingSection>
 
@@ -91,7 +90,8 @@
     kicker="The standard"
     title="Three primitives. Plain markdown."
     lede={
-        'WikiBonsai formalizes three conventions in markdown. '
+        'WikiBonsai answers one question: what has to be built for markdown to work as a graph, everywhere? '
+      + 'It formalizes three conventions in markdown. '
       + 'Each is legible without any tool, each is small enough to specify, and each has a library that parses and edits it.'
     }
     linkHref={URL_SYNTAX}
