@@ -9,6 +9,7 @@
   import CollapseAllIcon from '$lib/components/icons/CollapseAllIcon.svelte';
   import ExpandAllIcon from '$lib/components/icons/ExpandAllIcon.svelte';
   import FitIcon from '$lib/components/icons/FitIcon.svelte';
+  import Loader from '$lib/components/element/Loader.svelte';
 
   export let markdown: string;
 
@@ -127,7 +128,7 @@
   </div>
 
   {#if !ready && failure === ''}
-    <p class="mindmap-status" aria-live="polite">growing the tree…</p>
+    <div role="status" aria-label="growing the tree"><Loader /></div>
   {/if}
   {#if failure !== ''}
     <p class="mindmap-status" role="alert">{failure}</p>
