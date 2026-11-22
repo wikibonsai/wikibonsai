@@ -8,6 +8,7 @@
   import { theme } from '$ui/util/store';
   import CollapseAllIcon from '$lib/components/icons/CollapseAllIcon.svelte';
   import ExpandAllIcon from '$lib/components/icons/ExpandAllIcon.svelte';
+  import ResetIcon from '$lib/components/icons/ResetIcon.svelte';
   import FitIcon from '$lib/components/icons/FitIcon.svelte';
   import Loader from '$lib/components/element/Loader.svelte';
 
@@ -141,6 +142,7 @@
       <div class="mindmap-folds" role="group" aria-label="the map's folds">
         <button class="mindmap-btn" title="the whole tree (f)" aria-label="fit the whole tree" on:click={() => stage?.fit()}><FitIcon /></button>
         <button class="mindmap-btn" title="expand all (])" aria-label="expand all" on:click={() => stage?.fold('expand')}><ExpandAllIcon /></button>
+        <button class="mindmap-btn" title="the tree as it opened (r)" aria-label="reset the tree" on:click={() => stage?.fold('reset')}><ResetIcon /></button>
         <button class="mindmap-btn" title="collapse all ([)" aria-label="collapse all" on:click={() => stage?.fold('collapse')}><CollapseAllIcon /></button>
       </div>
       <span class="mindmap-sep" aria-hidden="true"></span>

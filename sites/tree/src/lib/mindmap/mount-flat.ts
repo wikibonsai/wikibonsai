@@ -98,6 +98,8 @@ export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: Mi
   const fit = (): void => { focus = null; picked = null; wear(); flat.fit(null, reducedMotion); opts.onUnpick(); };
   const fold = (action: MapFoldAction): void => {
     ({ all, folds: hand } = mapFoldAction({ all, folds: hand }, action));
+    // a reset is the map as it opened: its default folds, no picks touched
+    if (action === 'reset') { touched = []; }
     flat.setOpen(withHandFolds(base(), hand, idx), reducedMotion);
     fit();
   };

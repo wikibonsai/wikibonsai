@@ -128,19 +128,21 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     if (k >= 1) { glide = null; return false; }
     return true;
   };
-  const goTo = (pick: { tag: string } | { note: string } | null, instant: boolean = false): void => {
+  // `home`: from the front, level, as the map opened
+  const goTo = (pick: { tag: string } | { note: string } | null, instant: boolean = false, home: boolean = false): void => {
     if (mind === null) { return; }
-    const to: MapOrbit = mapPivot(mind, pick, orbitNow(), { fov: camera.fov, aspect: Math.max(0.6, camera.aspect) });
+    const cur: MapOrbit = home ? { ...orbitNow(), b: FRONT_THETA, el: 0 } : orbitNow();
+    const to: MapOrbit = mapPivot(mind, pick, cur, { fov: camera.fov, aspect: Math.max(0.6, camera.aspect) }, home ? { bearing: FRONT_THETA } : {});
     if (instant || reducedMotion) { glide = null; pose(to); } else { glide = { from: orbitNow(), to, t0: performance.now() }; }
     schedule();
   };
   // the whole tree again: the focus and the pick drop, and the card closes
-  const fit = (instant: boolean = false): void => {
+  const fit = (instant: boolean = false, home: boolean = false): void => {
     focus = null;
     picked = null;
     standing = true;
     wear();
-    goTo(null, instant);
+    goTo(null, instant, home);
     opts.onUnpick();
   };
 
@@ -192,7 +194,9 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     ({ all, folds: hand } = mapFoldAction({ all, folds: hand }, action));
     mind.setOpen(withHandFolds(base(), hand, idx), reducedMotion ? -Infinity : performance.now());
     if (reducedMotion) { mind.tick(Infinity); }
-    fit();
+    // a reset is the map as it opened: its default folds, no picks touched, seen from the front
+    if (action === 'reset') { touched = []; }
+    fit(false, action === 'reset');
   };
   // a leaf picked where it hangs (its path opened if folded), the camera still but for a nudge; `orbit` flies to it
   const selectNote = (ref: string, orbit: boolean): void => {

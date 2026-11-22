@@ -11,6 +11,7 @@ Both follow memory-den's demo click grammar, without its sidebar:
 - A branch's click focuses it and opens its concept card, as a leaf's does. A double click folds or unfolds it in place; a hint says so while the pointer is over a branch.
 - Labels take no clicks or hovers: the knot or leaf under one answers.
 - A click on bare space drops the pick and the focus and closes the card. So do fit, the fold buttons and Esc. Closing the card (its X, Esc, or a click outside it) drops the pick as well.
+- The reset button (or `r`) returns the map to how it opened: its default folds, no picks touched, the 3D camera at the front.
 - Keys while a map's canvas has focus: `]` expand all, `[` collapse all, `r` reset, `f` fit, Esc clears the pick, closes the card and fits, `=` and `-` zoom.
 
 The 2D map is a 2D canvas, the 3D one a WebGL stage. Both load on the client only (dynamic `import()` from `TreeMindmap.svelte`), so prerender never touches `three` or the DOM. One stage runs at a time; switching frees the other's resources.
