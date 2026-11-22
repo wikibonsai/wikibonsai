@@ -27,7 +27,8 @@
 
   let host: HTMLDivElement;
   let link: HTMLAnchorElement;
-  let dim: Dim = '2d';
+  // 3D first, as the landing page's graph the visitor arrives from
+  let dim: Dim = '3d';
   let reducedMotion: boolean = false;
   let mounted: boolean = false;
   let destroyed: boolean = false;

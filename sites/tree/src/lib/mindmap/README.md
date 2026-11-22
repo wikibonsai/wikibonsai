@@ -3,7 +3,7 @@
 The tree site's two map views, copied from memory-den (`game/memory-den/src/den/`) until they move into a shared package.
 
 - **2D**: memory-den's flat drawing (`semtree-flatmap-draw.ts`, a 2D canvas) mounted by `mount-flat.ts`, in its arch layout: subjects stand upright on an arch round the trunk, the wood thickening toward the root. It opens at memory-den's default folds for the pane's shape, every branch labelled where it fits (`labelMode: 'branches'`), on the paper of the page's theme. Drag pans; the wheel or a pinch zooms at the pointer; a double click frames a leaf's file.
-- **3D**: memory-den's radial mind map (`semtree-mindmap-view.ts`, shape `'radial'`) on a WebGL stage (`mount.ts`), in the 2D map's colours (`flatTheme().colors`). Its labels are painted on a canvas over the WebGL one (`MapLabelOverlay`), always whole and on top. Drag turns it; a double click orbits a leaf.
+- **3D** (the page opens here, as the landing page's graph does): memory-den's radial mind map (`semtree-mindmap-view.ts`, shape `'radial'`) on a WebGL stage (`mount.ts`), in the 2D map's colours (`flatTheme().colors`). Its labels are painted on a canvas over the WebGL one (`MapLabelOverlay`), always whole and on top. Drag turns it; a double click orbits a leaf.
 
 Both follow memory-den's demo click grammar, without its sidebar:
 
