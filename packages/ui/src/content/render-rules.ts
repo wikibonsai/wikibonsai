@@ -17,7 +17,7 @@
 //   • strip self-referential distribution links  (stripSelfRefs)
 //
 // (rendering — wikirefs/caml/mention/mermaid — is in markdown.ts; the wikiref
-//  href/title resolver MAPS are built in index.ts; zombie-link styling lives in
+//  href/title resolver MAPS are built in load.ts; zombie-link styling lives in
 //  the content components' prose CSS.)
 // ============================================================================
 
@@ -137,6 +137,9 @@ export function wikirefTargets(md: string): string[] {
   return [...out];
 }
 
+export const xUserUrl = (user: string): string => `https://x.com/${user}`;
+export const xStatusUrl = (id: string, user: string): string => `https://x.com/${user}/status/${id}`;
+
 /** style resolved wikilinks that point at a thread as quote-tweet embed cards,
  *  mirroring the tweet cell (avatar · name @handle · linked title) */
 export function embedThreadLinks(
@@ -167,6 +170,7 @@ export function excerpt(body: string, max = 200): string {
   }
   const clean = para
     .replace(/<https?:[^>]+>/g, '')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // markdown links and images -> their text
     .replace(/[*_`>#]/g, '')
     .replace(/\s+/g, ' ')
     .trim();

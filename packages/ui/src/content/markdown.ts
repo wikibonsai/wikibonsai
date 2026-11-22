@@ -8,7 +8,7 @@
 //   • footnotes:        [^ref] / [^ref]: def -> superscript links + notes section
 //
 // The content transformation rules (parsing, slugs, tweet/thread cleanup, etc.)
-// live in render-rules.ts; the wikiref href/title resolver maps are in index.ts.
+// live in render-rules.ts; the wikiref href/title resolver maps are in load.ts.
 // ============================================================================
 
 import { Marked } from 'marked';
@@ -20,7 +20,7 @@ import { camlGrammar } from './caml-grammar';
 import { slugify, humanize } from './render-rules';
 import type { TocItem } from './types';
 
-// build-time highlighter (this module is server-only, imported by content/index.ts)
+// build-time highlighter (this module is server-only, imported by load.ts)
 const highlighter: Highlighter = await createHighlighter({
   themes: ['github-light', 'github-dark'],
   langs: ['markdown', 'toml', 'yaml', 'json', 'shellscript', 'typescript', 'javascript', camlGrammar],

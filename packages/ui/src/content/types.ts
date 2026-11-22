@@ -7,11 +7,27 @@ export interface CollectionConfig {
   name: string;          // machine name, e.g. 'posts'
   kind: CollectionKind;  // drives rendering + page style
   dir: string;           // source dir (repo-relative or absolute; env-overridable)
-  route: string;         // route base, e.g. '/posts'
+  route: string;         // route base, e.g. '/post'
   label: string;         // human label for indexes / nav
   recursive?: boolean;   // walk subdirs (e.g. blog/<pub>/pst.*.md)
   match?: RegExp;        // only include files whose basename matches
   external?: ExternalHost; // where this content is cross-posted (substack, x, ...)
+  origin?: string;       // another site's origin: its docs resolve wikirefs to absolute urls and are not rendered here
+  groups?: NavGroupConfig[]; // docs sidebar groups in order (others follow alphabetically)
+}
+
+/** a docs sidebar group's place and its header fallback when it has no index doc */
+export interface NavGroupConfig {
+  key: string;    // '' (root docs) or a subdir name like 'app'
+  label: string;
+}
+
+/** the x account that threads are posted from */
+export interface XAccount {
+  user: string;    // handle, without '@'
+  name: string;    // display name
+  avatar: string;  // profile image url
+  emoji: string;   // fallback emoji when the avatar image is unavailable
 }
 
 /** an external service hosting the same content; cross-linked from each page */

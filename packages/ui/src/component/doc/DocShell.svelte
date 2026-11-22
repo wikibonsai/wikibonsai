@@ -1,9 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { DocMeta, TocItem } from '$lib/content/types';
+  import type { NavGroup, TocItem } from '../../content/types';
   import { mermaid } from './mermaid';
+  import NavTree from './NavTree.svelte';
 
-  export let items: DocMeta[];      // every doc, for the nav
+  // nav groups are built server-side from the content collections: each group is
+  // headed by its index doc ('i.*') and nested by that index's semtree (see
+  // $ui/content/load's nav); groups without a doc-mapping tree list alphabetically.
+  export let nav: NavGroup[];
+  export let base: string;          // the collection's route, e.g. '/lore'; its landing is the Overview
   export let current: string = '';  // active slug
   export let label: string = 'Docs';
   export let toc: TocItem[] = [];   // current doc's heading outline
@@ -32,14 +37,21 @@
 
 <div class="docs-shell">
   <aside class="sidebar">
-    <a class="brand" href="/doc">{label}</a>
+    <a class="brand" href={base}>{label}</a>
     <nav>
       <ul>
-        <li><a class="nav-link" class:active={current === ''} href="/doc">Overview</a></li>
-        {#each items as it (it.slug)}
-          <li><a class="nav-link" class:active={it.slug === current} href={it.route}>{it.title}</a></li>
-        {/each}
+        <li><a class="nav-link" class:active={current === ''} href={base}>Overview</a></li>
       </ul>
+      {#each nav as g (g.key)}
+        <div class="nav-group">
+          {#if g.index}
+            <a class="nav-group-title" class:active={g.index.slug === current} href={g.index.route}>{g.index.title}</a>
+          {:else}
+            <span class="nav-group-label">{g.label}</span>
+          {/if}
+          <NavTree nodes={g.nodes} {current} />
+        </div>
+      {/each}
     </nav>
   </aside>
 
@@ -60,11 +72,16 @@
     <details class="nav-accordion">
       <summary>{label}</summary>
       <ul>
-        <li><a class:active={current === ''} href="/doc">Overview</a></li>
-        {#each items as it (it.slug)}
-          <li><a class:active={it.slug === current} href={it.route}>{it.title}</a></li>
-        {/each}
+        <li><a class:active={current === ''} href={base}>Overview</a></li>
       </ul>
+      {#each nav as g (g.key)}
+        {#if g.index}
+          <a class="nav-group-title" class:active={g.index.slug === current} href={g.index.route}>{g.index.title}</a>
+        {:else}
+          <span class="nav-group-label">{g.label}</span>
+        {/if}
+        <NavTree nodes={g.nodes} {current} />
+      {/each}
     </details>
   </main>
 
@@ -91,12 +108,19 @@
   }
   .brand { display: block; font-weight: 800; font-size: 1.1rem; color: var(--text-color); text-decoration: none; margin-bottom: 1.25rem; padding: 0 0.75rem; }
   .sidebar ul { list-style: none; margin: 0; padding: 0; }
-  .nav-link {
-    display: block; padding: 0.35rem 0.75rem; border-radius: 0.4rem; border-left: 2px solid transparent;
-    color: var(--accent-text-color); text-decoration: none; font-size: 0.95rem; line-height: 1.4;
+  .nav-group { margin-top: 1.1rem; }
+  .nav-group-label { display: block; padding: 0 0.75rem; margin-bottom: 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text-color); }
+  .nav-group-title { display: block; padding: 0.35rem 0.75rem; margin-bottom: 0.15rem; border-left: 2px solid transparent; color: var(--text-color); text-decoration: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav-group-title:hover { color: var(--text-color); background: var(--surface-card-strong); }
+  .nav-group-title.active { color: var(--link-color); border-left-color: var(--border-accent); }
+  /* entry links render inside NavTree (which carries their styles); the Overview
+     link reuses the same class so it matches, so the rule is global here */
+  .sidebar :global(a.nav-link), .nav-accordion :global(a.nav-link) {
+    display: block; padding: 0.3rem 0.75rem; border-radius: 0.4rem; border-left: 2px solid transparent;
+    color: var(--accent-text-color); text-decoration: none; font-size: 0.92rem; line-height: 1.4;
   }
-  .nav-link:hover { color: var(--text-color); background: var(--surface-card-strong); }
-  .nav-link.active { color: var(--link-color); border-left-color: var(--border-accent); font-weight: 600; }
+  .sidebar :global(a.nav-link:hover), .nav-accordion :global(a.nav-link:hover) { color: var(--text-color); background: var(--surface-card-strong); }
+  .sidebar :global(a.nav-link.active), .nav-accordion :global(a.nav-link.active) { color: var(--link-color); border-left-color: var(--border-accent); font-weight: 600; }
 
   /* center: content */
   .doc-main { flex: 1 1 auto; min-width: 0; max-width: 46rem; margin: 0 auto; padding: 3rem 2.5rem 6rem; }
@@ -140,6 +164,16 @@
   .doc-main :global(code) { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.85em; background: var(--surface-card); padding: 0.15em 0.4em; border-radius: 0.3rem; }
   .doc-main :global(pre) { background: var(--surface-card); padding: 1rem 1.25rem; border-radius: 0.5rem; overflow-x: auto; margin: 0 0 1.1rem; }
   .doc-main :global(pre code) { background: none; padding: 0; }
+  /* shiki dual-theme fences: light colors are inline; dark theme flips to the
+     --shiki-dark custom props shiki emits on every token */
+  :global(html[data-theme='dark'] .doc-main pre.shiki),
+  :global(html[data-theme='dark'] .doc-main pre.shiki span) {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
   .doc-main :global(a) { color: var(--link-color); text-decoration: none; }
   .doc-main :global(a:hover) { text-decoration: underline; }
   .doc-main :global(a.wiki.link) { color: var(--link-color); border-bottom: 1px solid var(--border-accent); }

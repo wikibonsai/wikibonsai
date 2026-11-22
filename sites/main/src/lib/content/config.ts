@@ -2,33 +2,33 @@
 //
 // Jekyll-collections inspired: a base content dir, each collection identified by
 // the wikibonsai doctype prefix on its files (pst.* posts, twt.*/ls.* threads),
-// docs in a docs/ subdir. Content lives under _content/ with doctype-prefixed
+// lore docs in a lore/ subdir. Content lives in the repo's _content/ with doctype-prefixed
 // publication dirs (blg.mind-the-gap/, twt.wibomd/) and _drafts/ excluded.
 // The base + each dir are env-overridable so content can live elsewhere.
 //
-//   WB_CONTENT_DIR   base dir for all collections   (default '_content')
+//   WB_CONTENT_DIR   base dir for all collections   (default '../../_content')
 //   WB_POSTS_DIR     posts source dir override       (default <base>, recursive, pst.*.md)
 //   WB_THREADS_DIR   threads source dir override     (default <base>, recursive, twt.*/ls.*.md)
-//   WB_DOCS_DIR      docs source dir override        (default <base>/docs, *.md)
+//   WB_LORE_DIR      lore source dir override        (default <base>/lore, *.md)
+//   WB_HELP_DIR      tend's help dir override        (default <base>/help, *.md)
 //
 // e.g. WB_CONTENT_DIR=~/vault yarn build
 
 import path from 'path';
-import type { CollectionConfig } from './types';
+import type { CollectionConfig, XAccount } from '$ui/content/types';
+import { CONTENT_DIR } from '$ui/content/dir';
+import { xUserUrl } from '$ui/content/render-rules';
+import { ROUTE_HELP, ROUTE_LORE, URL_TEND } from '$ui/data/sites';
 
-const base: string = process.env.WB_CONTENT_DIR ?? '_content';
+const base: string = CONTENT_DIR;
 
 // twitter / X account for threads: handle, profile pic, and emoji fallback.
-export const twitter = {
+export const twitter: XAccount = {
   user: process.env.WB_TWITTER_USER ?? 'wibomd',
   name: process.env.WB_TWITTER_NAME ?? 'WikiBonsai',
   avatar: process.env.WB_TWITTER_AVATAR ?? '/img/x-avatar.jpg',
   emoji: process.env.WB_TWITTER_EMOJI ?? '🎋',
 };
-
-export const xUserUrl = (user: string = twitter.user): string => `https://x.com/${user}`;
-export const xStatusUrl = (id: string, user: string = twitter.user): string =>
-  `https://x.com/${user}/status/${id}`;
 
 // each collection can declare the external service that hosts the same content;
 // every page then links to its canonical copy there. Base urls are env-overridable
@@ -57,16 +57,22 @@ export const collections: CollectionConfig[] = [
     dir: process.env.WB_THREADS_DIR ?? base,
     recursive: true,
     match: /^(twt|ls)\..*\.md$/,
-    external: host(process.env.WB_THREADS_EXT_URL, xUserUrl(), process.env.WB_THREADS_EXT_LABEL ?? 'X'),
+    external: host(process.env.WB_THREADS_EXT_URL, xUserUrl(twitter.user), process.env.WB_THREADS_EXT_LABEL ?? 'X'),
   },
   {
-    name: 'docs', kind: 'doc', route: '/doc', label: 'Docs',
-    dir: process.env.WB_DOCS_DIR ?? path.join(base, 'docs'),
-    recursive: true, // picks up the app/ feature-doc subtree
+    name: 'lore', kind: 'doc', route: ROUTE_LORE, label: 'Lore',
+    dir: process.env.WB_LORE_DIR ?? path.join(base, 'lore'),
+    recursive: true,
     match: /\.md$/,
-    // no external host: doc pages are the canonical copy (no view-on-github link)
+    groups: [{ key: '', label: 'Philosophy' }],
+    // no external host: lore pages are the canonical copy (no view-on-github link)
+  },
+  {
+    // tend's help docs: wikirefs to them link across to tend
+    name: 'help', kind: 'doc', route: ROUTE_HELP, label: 'Help',
+    dir: process.env.WB_HELP_DIR ?? path.join(base, 'help'),
+    recursive: true,
+    match: /\.md$/,
+    origin: URL_TEND,
   },
 ];
-
-export const collectionByName = (name: string): CollectionConfig | undefined =>
-  collections.find((c) => c.name === name);

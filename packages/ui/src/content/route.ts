@@ -2,7 +2,7 @@
 
 import { error } from '@sveltejs/kit';
 import type { Doc, DocMeta } from './types';
-import { toMeta } from './index';
+import { toMeta } from './load';
 
 /** prerender entry generator: one entry per doc slug */
 export function entriesFor(docs: Doc[]): () => { slug: string }[] {
