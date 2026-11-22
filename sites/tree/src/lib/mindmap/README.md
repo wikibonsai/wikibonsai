@@ -28,12 +28,13 @@ The copied files keep memory-den's paths under `src/den/` so their relative impo
 | `lib/foliage/semtree-world.ts` | trimmed to `gardenTheme` and `gardenTreeTone` |
 | `lib/skins/textures.ts` | trimmed to `blockFace` and the helpers it paints with |
 
-Four edits are the site's own, marked `(tree site only)`; carry them over on a re-copy:
+Five edits are the site's own, marked `(tree site only)`; carry them over on a re-copy:
 
 - A label off the focus fades whole (`MAP_LABEL_OUT_ALPHA` in `semtree-mindmap-labels.ts`, applied in `semtree-flatmap-draw.ts` and `semtree-mindmap-view.ts`).
 - A label carries its concept's coverage dots in a row under its chip (`setMapLabelDots` in `semtree-mindmap-labels-draw.ts`; the mounts pass the colours, from `$lib/util/encyclopedia.ts`).
 - The 3D tree's labels sit in layers (`MAP_LABEL_LAYER` in `semtree-mindmap-labels.ts`, applied in `semtree-mindmap-view.ts`). At rest a label's strength follows its depth along the camera's look: the nearest show whole, the middle at mid strength, the farthest almost gone, so turning the tree changes which read. Hovered or focused, only the hovered and focused paths and the focus's children show. The nearer labels place first.
 - Labels take no pointer (`flatPickAt` in `semtree-flatmap.ts`; `mount.ts` passes `labels: false` to `mapPointerPick`).
+- A label's text is measured at the size it is painted (`labelTextWidth` in `semtree-mindmap-labels-draw.ts`), since the system sans changes its spacing with its size.
 
 Site code: `garden.ts` (a tree file's nested list as a `GardenNode`), `mount-flat.ts` (the 2D stage), `mount.ts` (the 3D stage). The index tree arrives with every tree it links to grafted in (`$lib/data/trees.ts`).
 

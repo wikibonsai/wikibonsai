@@ -43,19 +43,21 @@ const css = (h: number): string => `#${(h & 0xffffff).toString(16).padStart(6, '
 
 let measurer: CanvasRenderingContext2D | null = null;
 const widths: Map<string, number> = new Map();
-/** a label's text width at px (measured once at 100 px, scaled) */
+/** a label's text width at px (tree site only: measured at px to the quarter, then scaled, since the
+    system sans changes its spacing with its size and a width scaled from 100 px came up short) */
 export function labelTextWidth(text: string, px: number, bold: boolean = false): number {
-  const k: string = `${bold ? 'b' : 'r'}${text}`;
+  const at: number = Math.max(0.25, Math.round(px * 4) / 4);
+  const k: string = `${bold ? 'b' : 'r'}${at}|${text}`;
   let w: number | undefined = widths.get(k);
   if (w === undefined) {
     if (measurer === null) { measurer = (document.createElement('canvas') as HTMLCanvasElement).getContext('2d'); }
     if (measurer === null) { throw new Error('map labels: no 2d context to measure on'); }
-    measurer.font = mapLabelFont(100, bold);
+    measurer.font = mapLabelFont(at, bold);
     const m: number | undefined = measurer.measureText(text)?.width;
-    w = Number.isFinite(m) ? (m as number) : text.length * 55;
+    w = Number.isFinite(m) ? (m as number) : text.length * at * 0.55;
     widths.set(k, w);
   }
-  return (w * px) / 100;
+  return (w * px) / at;
 }
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
