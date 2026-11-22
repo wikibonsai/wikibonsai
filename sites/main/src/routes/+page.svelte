@@ -135,7 +135,7 @@
   <LandingSection
     id="support-it"
     kicker="For tool builders"
-    title="Support it."
+    title="Build with it."
     lede={
         'Add the syntax to the markdown stack you already ship. '
       + 'Each library is a small TypeScript module; take one primitive or all three.'
