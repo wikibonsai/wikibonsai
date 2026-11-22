@@ -89,14 +89,15 @@ export function mountFlatMindmap(host: HTMLElement, garden: GardenNode, opts: Mi
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', 'the semantic tree, flat: drag to pan, the wheel zooms, click a branch name to focus it and its knot to fold it, click a leaf to open it, double click to frame; ] expands all, [ collapses all, r resets, f fits');
 
-  const fit = (): void => { flat.fit(null, reducedMotion); };
+  // the whole tree again: the focus and the pick drop, and the card closes (as the 3D map's)
+  const fit = (): void => { focus = null; picked = null; wear(); flat.fit(null, reducedMotion); opts.onUnpick(); };
   const fold = (action: MapFoldAction): void => {
     ({ all, folds: hand } = mapFoldAction({ all, folds: hand }, action));
     flat.setOpen(withHandFolds(base(), hand, idx), reducedMotion);
     fit();
   };
   const onKey = (e: KeyboardEvent): void => {
-    if (e.key === 'Escape') { e.preventDefault(); focus = null; picked = null; wear(); fit(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); fit(); return; }
     const k: TreeViewKey | null = treeViewKey(e, 'radial');
     if (k === null) { return; }
     e.preventDefault();

@@ -9,8 +9,8 @@ Both follow memory-den's demo click grammar, without its sidebar:
 
 - A leaf's click picks it where it hangs and opens its concept card. Its file becomes the focus: the path to the root stays lit and labelled, the labels off it fade (`MAP_LABEL_OUT_ALPHA`), and the last eight picks stay touched. The 2D view moves only when the leaf sits at the pane's edge; the 3D camera nudges just enough to keep it in view.
 - A branch's name focuses it; its knot folds or unfolds it in place.
-- A click anywhere else on the map drops the pick and closes the card; on bare space it clears the focus too. Closing the card (its X, Esc, or a click outside it) drops the pick as well.
-- Keys while a map's canvas has focus: `]` expand all, `[` collapse all, `r` reset, `f` fit, Esc clears the pick and fits, `=` and `-` zoom.
+- A click anywhere else on the map drops the pick and closes the card; on bare space it clears the focus too. So do fit, the fold buttons and Esc. Closing the card (its X, Esc, or a click outside it) drops the pick as well.
+- Keys while a map's canvas has focus: `]` expand all, `[` collapse all, `r` reset, `f` fit, Esc clears the pick, closes the card and fits, `=` and `-` zoom.
 
 The 2D map is a 2D canvas, the 3D one a WebGL stage. Both load on the client only (dynamic `import()` from `TreeMindmap.svelte`), so prerender never touches `three` or the DOM. One stage runs at a time; switching frees the other's resources.
 

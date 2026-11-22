@@ -131,12 +131,14 @@ export function mountMindmap(host: HTMLElement, garden: GardenNode, opts: Mindma
     if (instant || reducedMotion) { glide = null; pose(to); } else { glide = { from: orbitNow(), to, t0: performance.now() }; }
     schedule();
   };
+  // the whole tree again: the focus and the pick drop, and the card closes
   const fit = (instant: boolean = false): void => {
     focus = null;
     picked = null;
     standing = true;
     wear();
     goTo(null, instant);
+    opts.onUnpick();
   };
 
   // the map
