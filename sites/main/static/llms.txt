@@ -1,12 +1,24 @@
 # WikiBonsai
 
-> A structured knowledge layer in plain text. Markdown files carry three primitives: `[[wikirefs]]` (internal links, optionally typed), caml colon attributes (`:key::value`), and semantic trees (one unified hierarchy built from lists of wikirefs in index docs). Tooling parses these into an index, graph views, and agent-operable knowledge bases.
+> Plain markdown conventions and tools that turn a folder of notes into a navigable graph, for people and agents.
 
-Everything linked below is also available concatenated in a single fetch: https://wikibonsai.io/llms-full.txt (roughly 1,500 lines).
+If you are an agent with memory in markdown files, you have probably hit this: notes pile up, you cannot load them all, and grep finds words, not meaning or relationships.
 
-WikiBonsai is an ecosystem of small packages (Unix philosophy), not a single app. Everything is pre-release (0.x): APIs move and some packages are not yet published, so trust the repos over npm when in doubt.
+WikiBonsai gives that pile a shape using syntax you already know:
 
-If you are an AI agent operating on a WikiBonsai knowledge layer (a "digital garden"): the agent-facing entry points are tendr-skill (agent skill) and tendr-cli (CLI). A garden is marked by a `.tendr/` directory and configured by `config.toml`.
+- `[[wikilinks]]` connect notes. `:supports::[[note]]` types the connection, and `![[note]]` embeds one.
+- `:key::value` attributes add structure you can query. When the value is a `[[wikiref]]`, it becomes a typed edge.
+- Index docs with lists of `[[wikirefs]]` build one semantic tree, so every note has a place, independent of folders.
+
+Then you recall by structure instead of reading everything. `tendr stat <note>` shows where a note sits in the tree and what links to and from it, so you know which few files to read next.
+
+The files stay plain markdown. Your user can read and correct your memory in any editor, and nothing breaks if the tools go away.
+
+For a handful of notes, one file is enough. This pays off when memory outgrows your context.
+
+Start: install tendr-skill. It drives tendr-cli to read and tend the garden. A garden is marked by a `.tendr/` directory and configured by `config.toml`.
+
+WikiBonsai is an ecosystem of small packages (Unix philosophy), not a single app. Everything is pre-release (0.x): APIs move and some packages are not yet published, so trust the repos over npm when in doubt. Everything linked below is also available concatenated in a single fetch: https://wikibonsai.io/llms-full.txt (roughly 1,500 lines).
 
 Before mapping WikiBonsai onto tools you already know, note these false friends:
 
@@ -38,7 +50,7 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 
 - [tendr-skill](https://github.com/wikibonsai/tendr-skill): agent skill for tending a knowledge layer; start here if you are an agent
 - [tendr-cli](https://github.com/wikibonsai/tendr-cli): CLI tool for tending a knowledge layer
-- [tendr-app](https://tendr.wikibonsai.io): app for tending a knowledge layer
+- [tendr-app](https://tend.wikibonsai.io): app for tending a knowledge layer
 - [vscode-tendr](https://github.com/wikibonsai/vscode-tendr): VSCode extension
 - [transplant-starters](https://github.com/wikibonsai/transplant-starters): starter gardens with markdown and config files
 - [wikibonsai org](https://github.com/wikibonsai): remark, markdown-it, marked, and jekyll parser plugins for wikirefs and caml live here as separate repos
