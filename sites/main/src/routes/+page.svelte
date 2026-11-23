@@ -10,15 +10,12 @@
   import LinkCard from '$lib/components/landing/LinkCard.svelte';
   import LandingSection from '$lib/components/landing/LandingSection.svelte';
   import FunnelGraph from '$lib/components/landing/FunnelGraph.svelte';
-  import SplitNote from '$lib/components/landing/SplitNote.svelte';
   import SyntaxNote from '$lib/components/landing/SyntaxNote.svelte';
   import type { Cta } from '$lib/components/landing/data';
   import {
     CTAS,
     HOSTS,
     PRIMITIVES,
-    SAMPLE_INDEX,
-    SAMPLE_NOTE,
     USE_IT,
     URL_BEDROCK,
     URL_MODULAR,
@@ -67,32 +64,15 @@
   </section>
   <WikiBonsaiGraph height="min(120vh, 100vw)" rootHref={URL_TREE_SPROUT} />
 
-  <!-- the problem -->
-  <LandingSection
-    id="problem"
-    kicker="The gap"
-    title="Markdown Holds Text, Not the Graph"
-    lede={
-        'Markdown is a common default for notes and AI agent memory: plain, readable, and easy to version, '
-      + 'but it lacks a standardized syntax to structure the files into an intelligible graph.'
-    }>
-  </LandingSection>
-
-  <!-- sample notes: the index file, and a note beside its render -->
-  <section class="samples" aria-label="sample notes">
-    <SyntaxNote filename={SAMPLE_INDEX.filename} caption={SAMPLE_INDEX.caption} lines={SAMPLE_INDEX.lines} />
-    <SplitNote sample={SAMPLE_NOTE} />
-  </section>
-
-  <!-- the standard -->
+  <!-- the standard: the problem and the primitives -->
   <LandingSection
     id="standard"
     kicker="The standard"
-    title="Three Primitives, Plain Markdown"
+    title="Problem: Markdown Is Text, Not A Graph"
+    ledeLead="Solution:"
     lede={
-        'WikiBonsai answers one question: what has to be built for markdown to work as a graph, everywhere? '
-      + 'It formalizes three conventions in markdown. '
-      + 'Each is legible without any tool, each is small enough to specify, and each has a library that parses and edits it.'
+        'Formalize syntax conventions in markdown that can build a graph. '
+      + 'Each primitive is legible without any tool, is small enough to specify, and has a library that parses and edits it.'
     }
     linkHref={URL_SYNTAX}
     linkLabel="Terms">
@@ -109,7 +89,7 @@
       {/each}
     </div>
     <p class="aside">
-      A graph view is not a primitive. Tools draw one from the links, attributes, and tree above.
+      A graph is built from data. This one is drawn from the links, attributes, and tree above.
       <a href={URL_TREE_SITE}>Explore the tree<span aria-hidden="true"> →</span></a>
     </p>
     <FunnelGraph />
@@ -258,14 +238,6 @@
     color: var(--accent-text-color);
   }
 
-  .samples {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    align-items: stretch;
-    padding: 1rem 0 2rem;
-  }
-
   /* section bodies */
 
   .grid {
@@ -337,10 +309,6 @@
 
 
   @media (min-width: 640px) {
-    .samples {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    }
-
     .grid-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

@@ -1,10 +1,11 @@
 <script lang='ts'>
-  // a landing section: a small kicker line, the heading, a lede paragraph, and
-  // the section body in the slot. `id` is the in-page anchor target.
+  // a landing section: a small kicker line, the heading, a lede paragraph (with
+  // an optional bold lead-in), and the section body in the slot. `id` is the in-page anchor target.
   export let id: string;
   export let kicker: string = '';
   export let title: string;
   export let lede: string = '';
+  export let ledeLead: string = '';
   export let linkHref: string | undefined = undefined;
   export let linkLabel: string | undefined = undefined;
 </script>
@@ -20,6 +21,7 @@
     </h2>
     {#if lede}
       <p class="lede">
+        {#if ledeLead}<strong>{ledeLead}</strong>{/if}
         {lede}
         {#if linkHref && linkLabel}
           <a class="lede-link" href={linkHref}>{linkLabel}<span aria-hidden="true"> →</span></a>
