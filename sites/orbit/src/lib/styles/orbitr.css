@@ -1,0 +1,46 @@
+/* the orbitr app's star palette (dark blue + yellow) on the shared site tokens.
+   the app is dark only, so app.html pins data-theme="dark". */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --star-bg: #0a1020;
+  --star-surface: #121a33;
+  --star-border: #2b3660;
+  --star-text: #e8ecfa;
+  --star-dim: #93a0c7;
+  --star-yellow: #ffd43b;
+  --star-link: #ffe066;
+  --star-soft: rgba(255, 212, 59, 0.26);
+
+  --bg-deep: var(--star-bg);
+  --text-color: var(--star-text);
+  --accent-text-color: var(--star-dim);
+  --link-color: var(--star-link);
+  --internal-link-color: var(--star-link);
+  --external-link-color: var(--star-link);
+  --hover-color: var(--star-yellow);
+  --btn-color: var(--star-yellow);
+  --btn-color--hover: var(--star-link);
+  --border-subtle: var(--star-border);
+  --border-accent: var(--star-yellow);
+  --surface-card: rgba(18, 26, 51, 0.7);
+  --surface-card-strong: rgba(18, 26, 51, 0.9);
+
+  scroll-padding-top: 5rem;
+  background-color: var(--star-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 75% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 100%, rgba(255, 212, 59, 0.06), transparent 60%);
+}
+
+/* a quiet star field behind the page */
+html[data-theme='dark'] body::before {
+  background:
+    radial-gradient(1px 1px at 40px 60px, rgba(232, 236, 250, 0.7), transparent),
+    radial-gradient(1px 1px at 190px 130px, rgba(147, 160, 199, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 320px 40px, rgba(255, 224, 102, 0.6), transparent),
+    radial-gradient(1px 1px at 270px 250px, rgba(232, 236, 250, 0.5), transparent),
+    radial-gradient(1px 1px at 90px 300px, rgba(147, 160, 199, 0.6), transparent);
+  background-size: 380px 340px;
+  animation: none;
+  opacity: 0.6;
+}
