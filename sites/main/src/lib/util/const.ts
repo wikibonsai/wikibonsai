@@ -43,9 +43,7 @@ export const URL_REPO_SEMTREE    : string = 'https://github.com/wikibonsai/semtr
 export const URL_REPO_TREEHOUZE  : string = 'https://github.com/wikibonsai/treehouze';
 export const URL_REPO_WIKIREFS   : string = 'https://github.com/wikibonsai/wikirefs';
 // social
-export const URL_SOCIAL_GITHUB   : string = 'https://github.com/wikibonsai';
-export const URL_SOCIAL_SUBSTACK : string = 'https://wibomd.substack.com/';
-export const URL_SOCIAL_X        : string = 'https://x.com/wibomd/';
+export { URL_SOCIAL_GITHUB, URL_SOCIAL_SUBSTACK, URL_SOCIAL_X } from '$ui/data/social';
 // ssg
 export const URL_SSG_ASTRO       : string = 'https://astro-bloomz.netlify.app';
 export const URL_SSG_ELEVENTY    : string = 'https://eleventy-bloomz.netlify.app';
