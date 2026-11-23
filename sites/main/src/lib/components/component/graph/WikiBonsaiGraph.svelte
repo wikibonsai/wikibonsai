@@ -16,7 +16,8 @@
   // the pointer (grab-to-orbit); everything else on the page stays fully clickable.
   //
   // With `rootHref` the root node is a link: an <a> hit area follows its screen position
-  // (keyboard reachable, aria-labelled). Hovering or focusing it swells the root halo,
+  // (keyboard reachable, aria-labelled). At rest it sends out a radar pulse every few seconds
+  // as an invitation; the pulse stops while the root is hot. Hovering or focusing it swells the root halo,
   // sends a "sap rising" ripple down the tree by depth, shows a hint chip and prefetches
   // rootHref. A click plays the dive: the camera falls into the root (eased in and out, so
   // it comes to rest as the tree page's camera starts from rest), the rest of the graph
@@ -25,7 +26,7 @@
   // sites/tree TreeMindmap.svelte, over the same html ground) comes in whole before the
   // navigation is asked for. So the last frame here and the first frame there are one
   // picture: the root at the screen's centre under the bloom. Under prefers-reduced-motion
-  // the ripple and dive are skipped and the click navigates at once.
+  // the pulse, ripple and dive are skipped and the click navigates at once.
   //
   // Colours come from CSS custom properties on <html> (the site's own tokens, plus
   // optional --graph-* overrides) and follow data-theme changes live.
@@ -504,6 +505,7 @@
         if (!mat || seen.has(mat)) continue;
         seen.add(mat); linkMats.push({ mat, opacity: mat.opacity });
       }
+      rootLink.classList.remove('pulse');
       diving = true; diveK = 0; diveStart = performance.now();
       const ms = CFG.diveMs;
       if (pageEl) { pageEl.style.transition = `opacity ${(CFG.diveNavAt - CFG.diveFade) * ms}ms ease-in ${CFG.diveFade * ms}ms`; pageEl.classList.add('wbg-diving'); }
@@ -513,6 +515,7 @@
     // the page shown again from the back/forward cache: the dive undone, the root clickable again
     const resetDive = () => {
       window.clearTimeout(navTimer);
+      rootLink.classList.add('pulse');
       diving = false; diveK = 0; navigated = false; graphAlpha = 1;
       for (const lm of linkMats) lm.mat.opacity = lm.opacity;
       if (pageEl) { pageEl.classList.remove('wbg-diving'); pageEl.style.transition = ''; }
@@ -542,6 +545,7 @@
       rootLink.addEventListener('click', onRootClick);
       window.addEventListener('pageshow', onPageShow);
       grabTargets.push(rootLink);
+      rootLink.classList.add('pulse');
     }
     grabTargets.forEach(wireGrab);
     /** project the root to el pixels and park the link + hint there (DOM writes only when the rounded position moves) @param {any} cam */
@@ -752,6 +756,24 @@
     will-change: transform;
   }
   .wbg-root-link:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+  /* the radar pulse: two rings leave the root, then a rest until the next cycle */
+  .wbg-root-link::before,
+  .wbg-root-link::after {
+    content: ''; position: absolute; inset: 0;
+    box-sizing: border-box; border-radius: 50%;
+    border: 1.5px solid var(--graph-root, var(--external-link-color));
+    pointer-events: none;   /* the rings grow past the hit area without widening it */
+    opacity: 0;
+  }
+  .wbg-root-link:global(.pulse)::before { animation: wbg-pulse 6s ease-out 2s infinite; }
+  .wbg-root-link:global(.pulse)::after { animation: wbg-pulse 6s ease-out 2.5s infinite; }
+  .wbg-root-link:hover::before, .wbg-root-link:hover::after,
+  .wbg-root-link:focus-visible::before, .wbg-root-link:focus-visible::after { animation: none; }
+  @keyframes wbg-pulse {
+    0% { transform: scale(0.3); opacity: 0; }
+    4% { opacity: 0.8; }
+    30%, 100% { transform: scale(2); opacity: 0; }
+  }
   .wbg-root-hint {
     position: fixed; left: 0; top: 0; z-index: 1;
     pointer-events: none;
@@ -780,5 +802,6 @@
   :global(.wbg-dive.on) { opacity: 1; }
   @media (prefers-reduced-motion: reduce) {
     .wbg-root-hint { transition: none; }
+    .wbg-root-link:global(.pulse)::before, .wbg-root-link:global(.pulse)::after { animation: none; }
   }
 </style>
