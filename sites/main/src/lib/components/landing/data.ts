@@ -116,11 +116,11 @@ export interface Primitive {
 export const PRIMITIVES: Primitive[] = [
   {
     name: 'connect',
-    summary: '[[wikirefs]]: links between notes, as plain wikilinks, typed wikiattrs, and wikiembeds. One scanner, one way to rename a file and keep every reference intact.',
+    summary: '[[wikirefs]]: links between notes, as typed wikiattrs, plain wikilinks, and wikiembeds. One scanner, one way to rename a file and keep every reference intact.',
     sample: [
+      [sep(':'), reftype('type'), sep('::'), ref('[[wikiattr]]')],
       [ref('[[wikilink]]')],
-      [sep(':'), reftype('reftype'), sep('::'), ref('[[wikiattr]]')],
-      [embed('![[embed.png]]')],
+      [embed('![[wikiembed.png]]')],
     ],
     repoName: 'wikirefs',
   },
