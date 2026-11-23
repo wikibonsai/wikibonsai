@@ -46,13 +46,6 @@ export interface SyntaxToken {
 
 export type SyntaxLine = SyntaxToken[];
 
-export interface SyntaxSample {
-  filename: string;
-  caption: string;
-  lines: SyntaxLine[];
-}
-
-const t = (text: string): SyntaxToken => ({ kind: 'text', text });
 const key = (text: string): SyntaxToken => ({ kind: 'key', text });
 const sep = (text: string): SyntaxToken => ({ kind: 'sep', text });
 const val = (text: string): SyntaxToken => ({ kind: 'value', text });
@@ -60,48 +53,6 @@ const reftype = (text: string): SyntaxToken => ({ kind: 'reftype', text });
 const ref = (text: string): SyntaxToken => ({ kind: 'wikiref', text });
 const embed = (text: string): SyntaxToken => ({ kind: 'embed', text });
 const bullet = (text: string): SyntaxToken => ({ kind: 'bullet', text });
-
-export const SAMPLE_INDEX: SyntaxSample = {
-  filename: 'i.root.md',
-  caption: 'an index file: the knowledge tree',
-  lines: [
-    [bullet('- '), ref('[[learn]]')],
-    [bullet('  - '), ref('[[read]]')],
-    [bullet('    - '), ref('[[active-reading]]')],
-    [bullet('    - '), ref('[[demanding-reader]]')],
-    [bullet('    - '), ref('[[reading-levels]]')],
-    [bullet('  - '), ref('[[discovery]]')],
-    [bullet('    - '), ref('[[aided-discovery]]')],
-  ],
-};
-
-export const SAMPLE_NOTE: SyntaxSample = {
-  filename: 'active-reading.md',
-  caption: 'a note: attributes, a typed link, a plain link, an embed',
-  lines: [
-    [sep(': '), key('title'), sep(' :: '), val('active reading')],
-    [sep(': '), key('tldr '), sep(' :: '), val('ask questions, then hunt answers')],
-    [sep(': '), reftype('attribute-of'), sep(' :: '), ref('[[demanding-reader]]')],
-    [],
-    [t('Reading well takes effort. It is closer to')],
-    [ref('[[aided-discovery]]'), t(' than to skimming a feed.')],
-    [],
-    [embed('![[reading-levels]]')],
-  ],
-};
-
-/** the note's attributes as a renderer shows them */
-export const SAMPLE_NOTE_ATTRS: { key: string; value: string; ref: boolean }[] = [
-  { key: 'title', value: 'active reading', ref: false },
-  { key: 'tldr', value: 'ask questions, then hunt answers', ref: false },
-  { key: 'attribute-of', value: 'demanding-reader', ref: true },
-];
-
-/** the embedded note, as the embed renders it */
-export const SAMPLE_EMBED: { title: string; text: string } = {
-  title: 'reading-levels',
-  text: 'elementary, inspectional, analytical, syntopical',
-};
 
 ////
 // the three primitives
