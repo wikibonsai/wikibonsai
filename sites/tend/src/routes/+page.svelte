@@ -302,7 +302,7 @@
         <Shot alt="vscode-tendr" src="/img/demo-vscode-tendr.png"></Shot>
       </div>
       <div>
-        <p class="kicker">For developers</p>
+        <p class="kicker">vscode-tendr</p>
         <h2>An IDE Extension</h2>
         <p>
           Unlock WikiBonsai from your IDE.
