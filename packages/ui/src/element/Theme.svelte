@@ -17,7 +17,8 @@
   }
   $: if (typeof window !== 'undefined') { // wrapper to ensure this only runs client-side
     const link: HTMLLinkElement = document.querySelector("[rel='icon']") || createFaviconLink();
-    link.href = favicon;
+    // an icon marked data-fixed in a site's app.html is the same in both themes
+    if (link.dataset.fixed === undefined) link.href = favicon;
   }
   $: favicon          = `/favicon-${$theme}.png`;
 
