@@ -67,7 +67,7 @@
   <!-- the standard: the problem and the primitives -->
   <LandingSection
     id="standard"
-    kicker="The standard"
+    kicker="Why WikiBonsai"
     title="Problem: Markdown Is Text, Not A Graph"
     ledeLead="Solution:"
     lede={
