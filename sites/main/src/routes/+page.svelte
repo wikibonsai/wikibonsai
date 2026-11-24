@@ -26,7 +26,7 @@
     spec,
   } from '$lib/components/landing/data';
 
-  // the tree page opens folded to the root and unfolds when it arrives with ?sprout
+  // the tree page plays its arrival when it is opened with ?sprout
   const URL_TREE_SPROUT: string = ((): string => {
     const u: URL = new URL(URL_TREE);
     u.search = u.search ? `${u.search}&sprout` : '?sprout';

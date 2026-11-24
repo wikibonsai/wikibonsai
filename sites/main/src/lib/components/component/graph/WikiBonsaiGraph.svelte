@@ -19,14 +19,10 @@
   // (keyboard reachable, aria-labelled). At rest it sends out a radar pulse every few seconds
   // as an invitation; the pulse stops while the root is hot. Hovering or focusing it swells the root halo,
   // sends a "sap rising" ripple down the tree by depth, shows a hint chip and prefetches
-  // rootHref. A click plays the dive: the camera falls into the root (eased in and out, so
-  // it comes to rest as the tree page's camera starts from rest), the rest of the graph
-  // fades, the root's halo blooms to fill the view, the page's content fades and a bloom
-  // overlay (the same gradient the tree page holds on arrival, `.mindmap-bloom` in
-  // sites/tree TreeMindmap.svelte, over the same html ground) comes in whole before the
-  // navigation is asked for. So the last frame here and the first frame there are one
-  // picture: the root at the screen's centre under the bloom. Under prefers-reduced-motion
-  // the pulse, ripple and dive are skipped and the click navigates at once.
+  // rootHref. A click plays the leave: the page's content fades, the graph turns face on and flattens
+  // from 3D to 2D, then gathers into its root, which drifts to the screen's centre and waits there as a
+  // glowing seed. The tree page opens on the same seed (its arrival). Under prefers-reduced-motion the
+  // pulse, ripple and leave are skipped and the click navigates at once.
   //
   // Colours come from CSS custom properties on <html> (the site's own tokens, plus
   // optional --graph-* overrides) and follow data-theme changes live.
@@ -81,14 +77,13 @@
     rootSwell: 0.6,        // how much the root halo grows while hot (fraction of its size)
     waveMs: 1600,          // sap ripple: one wave from root to leaves per this many ms while hot
     waveWidth: 1.3,        // ripple front width, in tree depths
-    // the click dive (see the header): the camera's fall, eased in and out, over diveMs; the page's content
-    // fades from diveFade and the bloom overlay comes in from diveCover, both whole at diveNavAt, when the
-    // next page is asked for (the frame is the tree page's first by then, whenever the browser swaps)
-    diveMs: 1000,
-    diveFade: 0.25,
-    diveCover: 0.45,
-    diveNavAt: 0.85,
-    diveBloom: 6,          // how far the root's halo grows through the dive (a multiple of its size)
+    // the click's leave (see the header), ms from the click: the content's fade, the flattening, the gathering,
+    // and when the next page is asked for
+    fadeMs: 350,
+    flatMs: 750,
+    gatherAt: 650,
+    gatherMs: 650,
+    leaveMs: 1350,
   };
 
   // ---------- colour helpers ----------
@@ -448,7 +443,7 @@
     /** @param {Element} t */
     const unwireGrab = t => { t.removeEventListener('pointerdown', onDown); t.removeEventListener('pointermove', onDrag); t.removeEventListener('pointerup', release); t.removeEventListener('pointercancel', release); t.removeEventListener('lostpointercapture', release); };
 
-    // ---- root: hot state (hover/focus), sap ripple, click dive ----
+    // ---- root: hot state (hover/focus), sap ripple, click fade ----
     // The root link is an <a> kept over the root's projected position, so cursor, focus and
     // keyboard activation are the browser's own. A drag that starts on it still orbits.
     const root = nodes.find((/** @type {any} */ n) => n.treeDepth === 0);
@@ -456,16 +451,12 @@
     const rootLink = CFG.rootHref && CFG.rootLinkEl && root ? CFG.rootLinkEl : null;
     /** @type {HTMLElement | null} */
     const hint = rootLink ? CFG.hintEl : null;
-    // the dive's bloom overlay lives beside the page's content (a sibling of the SvelteKit wrapper), which fades
-    // under it; the html ground (its gradient and clouds, the tree page's too) stays
+    // the page's content, which fades out on a click; the html ground (the tree page's too) stays
     const pageEl = rootLink ? el.closest('body > *') : null;
-    const diveEl = rootLink ? document.createElement('div') : null;
-    if (diveEl) { diveEl.className = 'wbg-dive'; diveEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(diveEl); }
     let hovered = false, focused = false, hotT = 0, waveT = 0, hintOn = false, linkShown = true;
-    let diving = false, diveK = 0, diveStart = 0, navigated = false, navTimer = 0, prefetched = false;
+    let leaving = false, navigated = false, navTimer = 0, prefetched = false;
     let placedX = NaN, placedY = NaN, hintDx = 0;
     const rootWorld = new THREE.Vector3(), rootNdc = new THREE.Vector3();
-    const diveFrom = new THREE.Vector3(), diveTo = new THREE.Vector3(), lookFrom = new THREE.Vector3();
     const treeLinks = links.filter((/** @type {any} */ l) => l.type === 'tree');
     /** @type {{ mat: any, depth: number }[]} one shared Lambert material per tree depth (three-forcegraph caches materials by colour) */
     const edgeMats = [];
@@ -474,8 +465,6 @@
     let edgesLit = false;
     /** smooth bump of the ripple front `front` at depth `d` @param {number} front @param {number} d */
     const pulse = (front, d) => { const x = Math.abs(front - d) / CFG.waveWidth; return x >= 1 ? 0 : 1 - x * x * (3 - 2 * x); };
-    /** @param {number} k */
-    const smoothstep = k => k * k * (3 - 2 * k);
     function collectEdgeMats() {
       edgeMats.length = 0; edgeRef = treeLinks[0].__lineObj.material;
       const seen = new Set();
@@ -485,45 +474,67 @@
         seen.add(mat); edgeMats.push({ mat, depth: Math.min(nd(l.source).treeDepth, nd(l.target).treeDepth) });
       }
     }
-    const navigate = () => { if (navigated) return; navigated = true; window.location.href = CFG.rootHref; };
-    // the tree page fetched on the first hover or focus, so the dive's swap lands near its scheduled frame
+    // the next page opens in this one's theme: each site keeps its own choice, and the leave is one picture
+    const destination = () => {
+      const u = new URL(CFG.rootHref, window.location.href);
+      if (u.searchParams.has('sprout')) u.searchParams.set('sprout', T.dark ? 'dark' : 'light');
+      return u.toString();
+    };
+    const navigate = () => { if (navigated) return; navigated = true; window.location.href = destination(); };
+    // the tree page fetched on the first hover or focus, so the fade is not left waiting on it
     const prefetch = () => {
       if (prefetched) return;
       prefetched = true;
-      const link = document.createElement('link'); link.rel = 'prefetch'; link.href = CFG.rootHref; document.head.appendChild(link);
+      const link = document.createElement('link'); link.rel = 'prefetch'; link.href = destination(); document.head.appendChild(link);
     };
-    let graphAlpha = 1;       // the graph's own fade during the dive (nodes, links, stars, dots; the root stays)
-    /** @type {{ mat: any, opacity: number }[]} every link material with its resting opacity, for that fade */
-    const linkMats = [];
-    function startDive() {
-      const cam = Graph.camera(), ctl = Graph.controls();
-      diveFrom.copy(cam.position); lookFrom.copy(ctl.target);
-      linkMats.length = 0;
-      const seen = new Set();
-      for (const l of links) {
-        const mat = l.__lineObj && l.__lineObj.material;
-        if (!mat || seen.has(mat)) continue;
-        seen.add(mat); linkMats.push({ mat, opacity: mat.opacity });
-      }
+    // the graph's own layer, lifted out of the page's content while that fades; where it goes back to
+    const home = el.parentNode, after = el.nextSibling;
+    /** @type {HTMLElement | null} the seed the root becomes: the tree page's first frame draws the same one */
+    const seed = rootLink ? document.createElement('div') : null;
+    if (seed) { seed.className = 'wbg-seed'; seed.setAttribute('aria-hidden', 'true'); document.body.appendChild(seed); }
+    let leaveStart = 0, leaveSpin = 0, leaveTilt = 0, leaveRoll = 0, leaveCamY = 0;
+    const inOut = (/** @type {number} */ u) => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const phase = (/** @type {number} */ now, /** @type {number} */ at, /** @type {number} */ ms) => inOut(Math.max(0, Math.min(1, (now - leaveStart - at) / ms)));
+    function startLeave() {
       rootLink.classList.remove('pulse');
-      diving = true; diveK = 0; diveStart = performance.now();
-      const ms = CFG.diveMs;
-      if (pageEl) { pageEl.style.transition = `opacity ${(CFG.diveNavAt - CFG.diveFade) * ms}ms ease-in ${CFG.diveFade * ms}ms`; pageEl.classList.add('wbg-diving'); }
-      if (diveEl) { diveEl.style.transition = `opacity ${(CFG.diveNavAt - CFG.diveCover) * ms}ms ease-in ${CFG.diveCover * ms}ms`; diveEl.classList.add('on'); }
-      navTimer = window.setTimeout(navigate, CFG.diveNavAt * ms);
+      leaving = true; leaveStart = performance.now();
+      // the nearest face on turn
+      leaveSpin = fg ? fg.rotation.y - Math.round(fg.rotation.y / (2 * Math.PI)) * 2 * Math.PI : 0;
+      leaveTilt = fg ? fg.rotation.x : 0; leaveRoll = fg ? fg.rotation.z : 0;
+      leaveCamY = Graph.camera().position.y;
+      document.body.appendChild(el);
+      if (pageEl) { pageEl.style.transition = `opacity ${CFG.fadeMs}ms ease-in`; pageEl.classList.add('wbg-leaving'); }
+      navTimer = window.setTimeout(navigate, CFG.leaveMs);
     }
-    // the page shown again from the back/forward cache: the dive undone, the root clickable again
-    const resetDive = () => {
+    // the leave at `now`: the group turned and flattened, then gathered into its root at the screen's centre
+    function poseLeave(/** @type {number} */ now) {
+      const flat = phase(now, 0, CFG.flatMs), gather = phase(now, CFG.gatherAt, CFG.gatherMs);
+      fg.rotation.set(leaveTilt * (1 - flat), leaveSpin * (1 - flat), leaveRoll * (1 - flat));
+      const size = Math.max(0.001, 1 - gather);
+      fg.scale.set(size, size, Math.max(0.001, (1 - flat) * size));
+      const cam = Graph.camera(), ctl = Graph.controls(), drift = phase(now, CFG.gatherAt * 0.6, CFG.gatherMs + CFG.gatherAt * 0.4);
+      // (the camera stands a little over its target, so the root at the target is at the screen's centre)
+      cam.position.y = leaveCamY + (fg.position.y + camDist * 0.04 - leaveCamY) * drift;
+      if (ctl && ctl.target) ctl.target.y = cam.position.y - camDist * 0.04;
+      // the stars and the dust go before the graph gathers
+      starMat.uniforms.uFade.value = dotMat.uniforms.uFade.value = 1 - phase(now, 0, CFG.gatherAt);
+      seed.style.opacity = String(phase(now, CFG.gatherAt + CFG.gatherMs * 0.25, CFG.gatherMs * 0.6));
+    }
+    // the page shown again from the back/forward cache: the leave undone, the root clickable again
+    const resetLeave = () => {
       window.clearTimeout(navTimer);
       rootLink.classList.add('pulse');
-      diving = false; diveK = 0; navigated = false; graphAlpha = 1;
-      for (const lm of linkMats) lm.mat.opacity = lm.opacity;
-      if (pageEl) { pageEl.classList.remove('wbg-diving'); pageEl.style.transition = ''; }
-      if (diveEl) diveEl.classList.remove('on');
+      leaving = false; navigated = false;
+      spin = leaveSpin;
+      if (fg) fg.scale.set(1, 1, 1);
+      starMat.uniforms.uFade.value = dotMat.uniforms.uFade.value = 1;
+      if (home) home.insertBefore(el, after);
+      if (seed) seed.style.opacity = '0';
+      if (pageEl) { pageEl.classList.remove('wbg-leaving'); pageEl.style.transition = ''; }
       frameCamera();
     };
     /** @param {PageTransitionEvent} e */
-    const onPageShow = e => { if (e.persisted && navigated) resetDive(); };
+    const onPageShow = e => { if (e.persisted && navigated) resetLeave(); };
     const onRootEnter = () => { hovered = true; prefetch(); };
     const onRootLeave = () => { hovered = false; };
     const onRootFocus = () => { focused = rootLink.matches(':focus-visible'); if (focused) prefetch(); };   // keyboard focus only; a mouse press must not pin the hot state
@@ -532,10 +543,9 @@
     const onRootClick = e => {
       e.preventDefault();
       const wasDrag = dragged; dragged = false;
-      if (wasDrag || diving) return;
+      if (wasDrag || leaving) return;
       if (reduceMotion) { navigate(); return; }
-      // the dive asks for the page itself, at diveNavAt; should it fail to start, the click still goes through
-      try { startDive(); } catch (err) { console.error('WikiBonsaiGraph: dive failed; navigating at once', err); navigate(); }
+      startLeave();
     };
     if (rootLink) {
       const d = CFG.rootHitPx * 2 + 'px';
@@ -572,9 +582,10 @@
         if (fg) { fg.position.y = -midY; fg.add(stars); fg.add(dots); }
       }
       if (fg && !dotsPlaced) placeDots();
-      followScroll();
+      if (!leaving) followScroll();
       if (fg) {
-        if (grabbing) { fg.rotation.set(tilt, spin, 0); fg.position.y = -midY; }
+        if (leaving) poseLeave(now);
+        else if (grabbing) { fg.rotation.set(tilt, spin, 0); fg.position.y = -midY; }
         else {
           const decay = Math.pow(CFG.inertia, dt / 16.7);
           if (Math.abs(velY) > 1e-5 || Math.abs(velX) > 1e-5) {
@@ -589,26 +600,16 @@
           fg.position.y = -midY + (reduceMotion ? 0 : Math.sin(now * 0.00035) * CFG.bobAmp);
         }
       }
-      // root affordance: ease the hot state, advance the ripple, run the dive, park the overlays
-      const hot = !!rootLink && (hovered || focused || diving);
+      // root affordance: ease the hot state, advance the ripple, park the overlays
+      const hot = !!rootLink && (hovered || focused || leaving);
       hotT += ((hot ? 1 : 0) - hotT) * (reduceMotion ? 1 : Math.min(1, dt / 180));
       if (!hot && hotT < 0.002) { hotT = 0; waveT = 0; }
       if (hot && !reduceMotion) waveT += dt / CFG.waveMs;
       const wavePos = hotT > 0 ? (waveT % 1) * (meta.maxDepth + 2 * CFG.waveWidth) - CFG.waveWidth : -99;
       if (rootLink && fg) {
         const cam = Graph.camera();
-        if (diving) {
-          // wall-clock, so the dive ends on schedule at any frame rate; eased in and out, so the camera is at rest
-          // under the bloom as the tree page's camera starts from rest
-          diveK = smoothstep(Math.min(1, (now - diveStart) / CFG.diveMs));
-          // push in to just in front of the root while the rest of the graph fades out
-          diveTo.copy(rootWorld); diveTo.z += camDist * 0.08;
-          cam.position.lerpVectors(diveFrom, diveTo, diveK); Graph.controls().target.lerpVectors(lookFrom, rootWorld, diveK);
-          graphAlpha = 1 - diveK;
-          for (const lm of linkMats) lm.mat.opacity = lm.opacity * graphAlpha;
-        }
         placeRootOverlay(cam);
-        const showHint = hot && !diving;
+        const showHint = hot && !leaving;
         if (hint && hintOn !== showHint) { hintOn = showHint; hint.classList.toggle('on', showHint); }
       }
       // node twinkle + sparkles (sparkles borrow a pooled halo sprite parented to the graph group)
@@ -625,7 +626,7 @@
       for (let i = sparks.length - 1; i >= 0; i--) {
         const { node: n, sprite } = sparks[i];
         n.__spark = Math.max(0, n.__spark - dt / 1400);
-        sprite.material.opacity = (T.dark ? 1 : 0.6) * n.__spark * 0.9 * graphAlpha;
+        sprite.material.opacity = (T.dark ? 1 : 0.6) * n.__spark * 0.9;
         sprite.scale.setScalar(n.__r * (6 + 4 * (1 - n.__spark)));
         if (n.__spark <= 0) { sprite.visible = false; pool.push(sprite); sparks.splice(i, 1); }
       }
@@ -634,13 +635,12 @@
         const tw = reduceMotion ? 1 : 1 - CFG.twinkle * 0.5 * (1 - Math.sin(now * n.__speed + n.__phase));
         const isRoot = n.treeDepth === 0, sp = n.__spark || 0;
         const w = (n.isSpur || n.isMol || hotT === 0) ? 0 : pulse(wavePos, n.treeDepth) * hotT;   // ripple reaching this depth
-        n.__mat.opacity = Math.min(1, baseAlpha(n) * tw + sp * 0.5 + w * 0.35) * (isRoot ? 1 : graphAlpha);   // the root stays through the dive
+        n.__mat.opacity = Math.min(1, baseAlpha(n) * tw + sp * 0.5 + w * 0.35);
         n.__mat.emissiveIntensity = emissiveBase() * tw + sp * (T.dark ? 0.9 : 0.5) + (isRoot ? 0.25 + 0.5 * hotT : 0) + w * (T.dark ? 0.7 : 0.4);
         if (n.__threeObj && (w > 0 || n.__threeObj.scale.x !== 1)) n.__threeObj.scale.setScalar(1 + 0.25 * w);
         if (isRoot) {
-          // the halo blooms through the dive, into the overlay's own bloom
-          n.__halo.material.opacity = Math.min(1, (T.dark ? 1 : 0.6) * (0.55 + 0.25 * Math.sin(now * 0.0012)) * (1 + 0.5 * hotT) + diveK);
-          n.__halo.scale.setScalar(n.__r * 7 * (1 + CFG.rootSwell * hotT) * (1 + CFG.diveBloom * diveK));
+          n.__halo.material.opacity = Math.min(1, (T.dark ? 1 : 0.6) * (0.55 + 0.25 * Math.sin(now * 0.0012)) * (1 + 0.5 * hotT));
+          n.__halo.scale.setScalar(n.__r * 7 * (1 + CFG.rootSwell * hotT));
         }
       }
       // tree edges light as the front passes between their two depths (shared material per depth)
@@ -654,7 +654,6 @@
       }
       // star twinkle lives in the shader; sparkles are one uniform pair
       starMat.uniforms.uTime.value = reduceMotion ? 0 : now;
-      starMat.uniforms.uFade.value = dotMat.uniforms.uFade.value = graphAlpha;
       starSparkAcc += dt;
       if (starMat.uniforms.uSparkT.value > 0) starMat.uniforms.uSparkT.value = Math.max(0, starMat.uniforms.uSparkT.value - dt / 1400);
       if (starSparkAcc > 1000 / CFG.starSparklesPerSec) { starSparkAcc = 0; starMat.uniforms.uSparkIdx.value = Math.floor(Math.random() * N); starMat.uniforms.uSparkT.value = 1; }
@@ -711,8 +710,9 @@
           rootLink.removeEventListener('click', onRootClick);
           window.removeEventListener('pageshow', onPageShow);
           window.clearTimeout(navTimer);
-          if (pageEl) { pageEl.classList.remove('wbg-diving'); pageEl.style.transition = ''; }
-          if (diveEl) diveEl.remove();
+          if (pageEl) { pageEl.classList.remove('wbg-leaving'); pageEl.style.transition = ''; }
+          if (seed) seed.remove();
+          if (leaving && home) home.insertBefore(el, after);
         }
         starGeo.dispose(); starMat.dispose(); dotGeo.dispose(); dotMat.dispose(); Object.values(geoCache).forEach(g => g.dispose()); Object.values(haloTextures).forEach(t => t.dispose());
         Graph._destructor(); probe.remove(); el.innerHTML = '';
@@ -725,7 +725,7 @@
 <div bind:this={fitEl} class="wbg-slot" style="height: {height}">
   <div bind:this={grabEl} class="wbg-grab" aria-hidden="true"></div>
   {#if rootHref}
-    <!-- root hit area: hover lights the tree, click or Enter dives through to rootHref -->
+    <!-- root hit area: hover lights the tree, click or Enter fades through to rootHref -->
     <a bind:this={rootLinkEl} class="wbg-root-link" href={rootHref} draggable="false" aria-label="explore the knowledge tree"></a>
     <span bind:this={hintEl} class="wbg-root-hint" aria-hidden="true">explore the tree →</span>
   {/if}
@@ -787,19 +787,20 @@
     will-change: transform;
   }
   .wbg-root-hint:global(.on) { opacity: 1; margin-left: 0; }
-  /* the dive (both live outside this component's markup: the page's content fades, the bloom comes in over it;
-     their transitions are set inline from DEFAULTS). The bloom is the tree page's .mindmap-bloom (sites/tree
-     TreeMindmap.svelte), the same gradient on the same tokens, so the swap frame is one picture */
-  :global(.wbg-diving) { opacity: 0; }
-  :global(.wbg-dive) {
-    position: fixed; inset: 0; z-index: 1000;
+  /* the content's fade (outside this component's markup; its transition is set inline from DEFAULTS) */
+  :global(.wbg-leaving) { opacity: 0; }
+  /* the seed: the root at the end of the leave, the same picture the tree page's arrival opens on */
+  :global(.wbg-seed) {
+    position: fixed; left: 50%; top: 50%; z-index: 5;
+    width: 180px; height: 180px; margin: -90px 0 0 -90px;
     pointer-events: none;
-    /* (the root's colour, as readTheme picks it) */
-    --bloom: var(--graph-root, var(--external-link-color));
-    background: radial-gradient(circle closest-side at 50% 50%, var(--bloom) 0%, color-mix(in srgb, var(--bloom) 75%, transparent) 12%, color-mix(in srgb, var(--bloom) 40%, transparent) 28%, color-mix(in srgb, var(--bloom) 10%, transparent) 55%, transparent 100%);
     opacity: 0;
+    /* (the root's colour, as readTheme picks it) */
+    --seed: var(--graph-root, var(--external-link-color));
+    background:
+      radial-gradient(circle, var(--seed) 0 12.5px, transparent 13.5px),
+      radial-gradient(circle closest-side, color-mix(in srgb, var(--seed) 55%, transparent), color-mix(in srgb, var(--seed) 18%, transparent) 35%, transparent 100%);
   }
-  :global(.wbg-dive.on) { opacity: 1; }
   @media (prefers-reduced-motion: reduce) {
     .wbg-root-hint { transition: none; }
     .wbg-root-link:global(.pulse)::before, .wbg-root-link:global(.pulse)::after { animation: none; }
