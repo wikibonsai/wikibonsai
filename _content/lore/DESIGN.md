@@ -149,11 +149,11 @@ Thus, WikiBonsai is designed to provide mechanics to make transitioning to analo
 [site-zettel]: <https://zettelkasten.de/>
 [utb-lex-karpathy]: <https://youtu.be/cdiD-9MMpb0?t=2909>
 
-[wibomd-doc-cite]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md>
-[wibomd-doc-philosophy--the-tree]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md#the-tree>
-[wibomd-doc-philosophy--finding-free-will]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md#finding-free-will>
-[wibomd-doc-phil--studying-to-tile-the-world]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md#studying-to-tile-the-world>
-[wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md>
+[wibomd-doc-cite]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/CITE.md>
+[wibomd-doc-philosophy--the-tree]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md#the-tree>
+[wibomd-doc-philosophy--finding-free-will]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md#finding-free-will>
+[wibomd-doc-phil--studying-to-tile-the-world]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md#studying-to-tile-the-world>
+[wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/USE.md>
 
 [wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml-mkdn>
 [wibomd-repo-semtree]: <https://github.com/wikibonsai/semtree>

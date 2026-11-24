@@ -151,23 +151,23 @@ Here's to making the road ahead a bit smoother for those that follow.
 [social-substack]: <https://wibomd.substack.com>
 [social-x]: <https://x.com/wibomd>
 
-[wibomd-doc-cite]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md>
+[wibomd-doc-cite]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/CITE.md>
 [wibomd-doc-cite-this]: <https://github.com/wikibonsai/wikibonsai/tree/main/CITATION.bib>
-[wibomd-doc-code-of-conduct]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CODE_OF_CONDUCT.md>
+[wibomd-doc-code-of-conduct]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/CODE_OF_CONDUCT.md>
 [wibomd-doc-contributing]: <#contributing>
 [wibomd-contrib-node]: <https://github.com/wikibonsai/soil-kit/tree/main/README.md>
 [wibomd-contrib-python]: <https://github.com/wikibonsai/soil-kit/tree/main/python/README.md>
 [wibomd-contrib-ruby]: <https://github.com/wikibonsai/soil-kit/tree/main/ruby/README.md>
-[wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md>
+[wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md>
 [wibomd-doc-interop]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/INTEROP.md>
-[wibomd-doc-design--drilling-down-to-standardization-bedrock]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#drilling-down-to-standardization-bedrock>
-[wibomd-doc-design--semantic-space]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#semantic-space8>
-[wibomd-doc-philosophy]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md>
-[wibomd-doc-questions]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/Q.md>
-[wibomd-doc-secure]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/SECURE.md>
-[wibomd-doc-story]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/STORY.md>
-[wibomd-doc-terms]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/TERMS.md>
-[wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md>
+[wibomd-doc-design--drilling-down-to-standardization-bedrock]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md#drilling-down-to-standardization-bedrock>
+[wibomd-doc-design--semantic-space]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md#semantic-space8>
+[wibomd-doc-philosophy]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md>
+[wibomd-doc-questions]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/Q.md>
+[wibomd-doc-secure]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/SECURE.md>
+[wibomd-doc-story]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/STORY.md>
+[wibomd-doc-terms]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/TERMS.md>
+[wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/USE.md>
 
 [wibomd-repo-almanac]: <https://github.com/wikibonsai/almanac>
 [wibomd-repo-astro-bloomz]: <https://github.com/wikibonsai/astro-bloomz>

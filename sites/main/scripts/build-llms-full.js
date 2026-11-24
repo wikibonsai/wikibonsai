@@ -7,15 +7,15 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 const repoRoot = '../..';
 const docs = [
   'README.md',
-  'docs/PHILOSOPHY.md',
-  'docs/USE.md',
-  'docs/TERMS.md',
-  'docs/DESIGN.md',
+  '_content/lore/PHILOSOPHY.md',
+  '_content/lore/USE.md',
+  '_content/lore/TERMS.md',
+  '_content/lore/DESIGN.md',
   'docs/INTEROP.md',
-  'docs/SECURE.md',
-  'docs/STORY.md',
-  'docs/CITE.md',
-  'docs/Q.md',
+  '_content/lore/SECURE.md',
+  '_content/lore/STORY.md',
+  '_content/lore/CITE.md',
+  '_content/lore/Q.md',
 ];
 
 const outDir = 'build';

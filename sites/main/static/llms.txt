@@ -30,11 +30,11 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 
 ## Docs
 
-- [Terminology](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/TERMS.md): read before assuming familiar vocabulary applies
+- [Terminology](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/TERMS.md): read before assuming familiar vocabulary applies
 - [Interoperability](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/INTEROP.md): per-app comparisons (Obsidian, Roam, Logseq, SilverBullet, TiddlyWiki, Dendron) and which assumptions carry over; links down to per-package INTEROP.md files in wikirefs, caml, and semtree
-- [Getting Started](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/USE.md): workflows for setting up and tending a garden
-- [Design Principles](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/DESIGN.md): why the pieces are factored this way; semantic space mapping ambitions
-- [Privacy and Security](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/SECURE.md): data stays in plain text files under user control
+- [Getting Started](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/USE.md): workflows for setting up and tending a garden
+- [Design Principles](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/DESIGN.md): why the pieces are factored this way; semantic space mapping ambitions
+- [Privacy and Security](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/SECURE.md): data stays in plain text files under user control
 
 ## Primitives
 
@@ -57,8 +57,8 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 
 ## Optional
 
-- [Guiding Philosophy](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/PHILOSOPHY.md): how the mechanics are meant to help people and AIs
-- [Origin Story](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/STORY.md)
-- [Citations and Sources](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/CITE.md): intellectual lineage
-- [Questions](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/Q.md): open questions the project invites input on
+- [Guiding Philosophy](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/PHILOSOPHY.md): how the mechanics are meant to help people and AIs
+- [Origin Story](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/STORY.md)
+- [Citations and Sources](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/CITE.md): intellectual lineage
+- [Questions](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/Q.md): open questions the project invites input on
 - [Full docs in one file](https://wikibonsai.io/llms-full.txt): all of the above concatenated

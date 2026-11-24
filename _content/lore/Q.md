@@ -48,5 +48,5 @@ Are these even the right questions?
 [wibomd-disc-5]: <https://github.com/wikibonsai/wikibonsai/discussions/5>
 [wibomd-disc-6]: <https://github.com/wikibonsai/wikibonsai/discussions/6>
 
-[wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md>
-[wibomd-doc-philosophy]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md>
+[wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md>
+[wibomd-doc-philosophy]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md>

@@ -1,6 +1,6 @@
 # How To Use
 
-This document describes, step-by-step, how to get up and running with a WikiBonsai digital garden. Some details are specific to WikiBonsai (e.g. configs and [`doctypes`](#doctypes)), but the rest of the workflow descriptions and overall structure could be adopted in other knowledge management applications or frameworks -- whether tended by a person, an AI agent, or both.
+This document describes, step-by-step, how to get up and running with a WikiBonsai knowledge layer. Some details are specific to WikiBonsai (e.g. configs and [`doctypes`](#doctypes)), but the rest of the workflow descriptions and overall structure could be adopted in other knowledge management applications or frameworks -- whether tended by a person, an AI agent, or both.
 
 So, to get started:
 
@@ -340,11 +340,11 @@ The digital world cannot replace practical, hands-in-the-mud experience. No matt
 [wikipedia]: <https://www.wikipedia.org>
 [yaml]: <https://yaml.org/>
 
-[wibomd-doc-philosophy--a-jungle-gym-for-thought]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md#a-jungle-gym-for-thought>
-[wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md>
-[wibomd-doc-design--an-api-for-the-mind]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#an-api-for-the-mind>
-[wibomd-doc-design--legacy-techniques-of-organizing-information]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md#legacy-techniques-of-organizing-information>
-[wibomd-doc-cite--sites]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md#site-navs>
+[wibomd-doc-philosophy--a-jungle-gym-for-thought]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md#a-jungle-gym-for-thought>
+[wibomd-doc-design]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md>
+[wibomd-doc-design--an-api-for-the-mind]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md#an-api-for-the-mind>
+[wibomd-doc-design--legacy-techniques-of-organizing-information]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md#legacy-techniques-of-organizing-information>
+[wibomd-doc-cite--sites]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/CITE.md#site-navs>
 
 [wibomd-repo-bed-starter]: <https://github.com/wikibonsai/transplant-starters/tree/main/minima>
 [wibomd-repo-transplant-starters]: <https://github.com/wikibonsai/transplant-starters>

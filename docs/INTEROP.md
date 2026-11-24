@@ -31,7 +31,7 @@ Arriving from the tools above, these defaults do not transfer:
 3. **`attr:: value` is not just query metadata.** The surface syntax matches Roam attributes, Dataview inline fields, and Logseq properties, and caml supports the prefix-colon-free form. But an attribute whose value is a `[[wikiref]]` becomes a typed edge between documents in the index, carrying reftype semantics; it is reference structure, not only key-value metadata.
 4. **Documents, not blocks.** Wikirefs address documents by filename (optionally down to headers); there are no Roam/Logseq-style block references in authored gardens.
 5. **The grammar's source of truth is executable.** Exact syntax questions are answered by the spec suites ([wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec), [caml-spec](https://github.com/wikibonsai/caml/tree/main/spec)), not prose docs.
-6. **Vocabulary is redefined.** Words like doc, zombie, orphan, reftype, and doctype are terms of art here; see [TERMS.md](./TERMS.md) before assuming the usual meanings.
+6. **Vocabulary is redefined.** Words like doc, zombie, orphan, reftype, and doctype are terms of art here; see [TERMS.md](../_content/lore/TERMS.md) before assuming the usual meanings.
 
 ## Per-App Notes
 

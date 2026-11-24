@@ -4,11 +4,11 @@ Every action we take follows a (sub)consciously plotted course which moves us in
 
 ## Information Organization
 
-With the explosion of information that came with the information age, many were more than happy to offload the work of organizing it all to someone else; to type in a textbox and be presented with a list of results, or better yet, answers. But reality is more complicated than a simple search box. Making sense of the world is humanity's collective responsibility and every individual has a unique perspective to contribute to the distributed network of sense-making that is our collective understanding.
+With the explosion of information that came with the information age, many were more than happy to offload the work of organizing it all to someone else;6 to type in a textbox and be presented with a list of results or (better yet) answers. But reality is more complicated than a simple search box. Making sense of the world is humanity's collective responsibility and every individual has a unique perspective to contribute to the distributed network of sense-making that is our collective understanding.
 
 ## Learning Loops
 
-One of the quirky bits of human nature is that once we learn something, it [becomes invisible to us][utb-gorilla-exp], rendering articulation of that understanding difficult or impossible. Rather than "consulting an expert", it is actually the student that may hold the key to capturing knowledge. The note-taking of a student and the communication with a teacher is a continuous conversational loop which may be harnessed: To capture knowledge as it is explicated by the student, verified against the understanding of the teacher, and then preserved for posterity.
+One of the quirky bits of human nature is that once we learn something, it often becomes invisible to us. This can render articulation of that understanding difficult or impossible. Rather than "consulting an expert", it may actually the student that holds the key to continually capturing knowledge in a sustainable way. The note-taking of a student and the communication with a teacher is a continuous conversational loop which may be harnessed: To capture knowledge as it is explicated by the student, verified against the understanding of the teacher, and then preserved for posterity.
 
 ## Studying To Tile The World
 
@@ -144,4 +144,4 @@ So when any child asks, "Why are we learning this?" perhaps we should tell them:
 [utb-the-portal-story]: <https://www.youtube.com/watch?v=pb_yvBNLjNk>
 [wiki-penrose]: <https://en.wikipedia.org/wiki/Penrose_tiling>
 
-[wibomd-doc-story--walled-gardens]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/STORY.md#walled-gardens>
+[wibomd-doc-story--walled-gardens]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/STORY.md#walled-gardens>

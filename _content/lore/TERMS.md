@@ -1,14 +1,14 @@
 # Terminology
 
-There is some terminology that will help in understanding technical decisions like variable name choice and should make clear seemingly implicit decisions with regard to WikiBonsai's innerworkings.
+This document aims to establish some terms that recur across the WikiBonsai project in places like variable names. These terms stem from deeper architectural and philosophical choices that drive the WikiBonsai project.
 
-Most of this document is primarily meant for those that wish to develop software tooling in conjunction with the WikiBonsai project or those who wish to develop a deeper understanding of how the internals inform its workflows.
+It's primarily meant for those that wish to develop software tooling in conjunction with the WikiBonsai project or who simply wish to develop a deeper understanding of how the internals inform its workflows.
 
-If you just want to take notes in markdown and don't want the nitty-gritty, head to [How To Use][wibomd-doc-use].
+If you just want to take notes in markdown, head to [How To Use][wibomd-doc-use] instead.
 
 ## Entities
 
-Individual objects in the WikiBonsai framework -- generally corresponds to a single markdown file.
+Individual objects in the WikiBonsai framework that generally correspond to a single markdown file.
 
 ### File
 
@@ -54,66 +54,37 @@ All of this text constitutes as a "wikiref". Since it has a type defined by the 
 
 `Type`s are flexible and meant to be defined by the end-user in their markdown files.
 
+#### Template
+
+`Template` is a [doctype](#doc) for markdown documents that are skeletons used to populate new markdown files of the same type; mostly by copying over desired attributes.
+
 ### Kind
 
 `Kind` is the first level of the overall type hierarchy. `Kind`s are bound to WikiBonsai functionality and inform how [`entities`](#entities) should be handled. Notable `kind`s are document kinds ([`dockinds`](#dockinds)) and relationship kinds ([`relkinds`](#relkinds)).
 
 ### DocKinds
 
-`DocKind` stands for "kind of document". TIn WikiBonsai, [documents](#doc) are handled differently based on the [`kind`](#kind) that they are:
+`DocKind` stands for "kind of document". In WikiBonsai, [documents](#doc) are handled differently based on the [`kind`](#kind) that they are:
 
 ```mermaid
 graph TD;
   id1[doc / node]--> id2[dockind];
 
   id2[dockind]   --> id3[doc];
-  id2[dockind]   --> id4[template];
-  id2[dockind]   --> id5[media];
-  id2[dockind]   --> id6[zombie];
+  id2[dockind]   --> id4[media];
 
-  id3[doc]      -.-> id7[custom doctypes];
+  id3[doc]      -.-> id5[custom doctypes];
 
-
-  style id7 stroke-dasharray: 5 5;
+  style id5 stroke-dasharray: 5 5;
 ```
 
 #### Doc
 
-`Doc` is the generic kind which essentially tells the system "refer to user-defined doctypes". This basically acts as a root node for the doctype hierarchy as defined by the user. `doctypes` are largely interchangeable with `collections` in static site generators.
+`Doc` is the default kind which tells the system "refer to user-defined doctypes". This acts as a root node for the `doctypes` defined by the user. `doctypes` are largely interchangeable with `collections` in static site generators.
 
 #### Media
 
-`Media` refers to the kind of media the file is (markdown, audio, image, video) and is mainly used for wikiembeds to determine the appropriate embed method.
-
-#### Template
-
-`Template` refers to markdown documents that are skeletons used to populate new markdown files of the same type -- mostly by copying over desired attributes.
-
-#### Zombie
-
-A `zombie` is essentially an abstract document where there is no corresponding file. This allows for behaviors to be filled in where a document is expected, but one does not exist. For example, if `file-a.md` links to `[[file-b]]`, but `file-b.md` does not exist, then WikiBonsai will refer to a zombie document called `file-b` instead in places like the graph or in panels displaying forward or backward references.
-
-A `zombie` is a *docstate*: it describes the document layer. `invalid` is the matching classification at the wikiref layer (the link and render layer). A wikiref whose target resolves to a zombie document is an `invalid` wikiref, so the rendered and live-edited link wear the `invalid` class (`a.wiki.invalid`, `.cm-wikilink-invalid`), colored by the muted `--wb-syntax-invalid` token (distinct from `--wb-syntax-error`, the red danger-state color). A missing `#header` on a *live* document is `invalid` in the same way even though no zombie document exists; there only the fragment is dead. The docstate itself surfaces in the view layer as `--wb-view-zombie` (sourced from `--wb-syntax-invalid`), keeping the `zombie` name where the subject is the document rather than the wikiref. In short: a zombie doc is considered an invalid wikiref, but not every invalid wikiref is a zombie.
-
-### DocStates
-
-`DocState` stands for "state of a document". While [`dockinds`](#dockinds) describe what a document _is_, `docstates` describe what state a document is _in_ with respect to its relationships in the [tree](#tree) and [web](#web):
-
-```mermaid
-graph TD;
-  id1[doc / node]--> id2[docstate];
-
-  id2[docstate] --tree--> id3[orphan];
-  id2[docstate] --web---> id4[isolate];
-```
-
-#### Orphan
-
-An `orphan` is a [document](#doc) that exists, but lacks any [family](#fam) relationship (parent, child) in the [`tree`](#tree).
-
-#### Isolate
-
-An `isolate` is a [document](#doc) that exists, but lacks any [reference](#ref) relationship (attrs, links, or embeds) in the [`web`](#web).
+`Media` refers to the kind of media the file is (audio, image, video, etc.) and is mainly used for wikiembeds to determine the appropriate embed method.
 
 ### RelKinds
 
@@ -151,7 +122,10 @@ Granted it is a touch complex. But it is deliberately designed so that the [tree
 
 #### Fam
 
-`Fam` or "family relationships" are relationships that occur only in the [`tree`](#tree). `Parent` and `child` are listed here as they are the relationships directly attached to a node or document, but there are other tree relationships that may be calculated by traversing the tree too: `ancestors`, `parent`, `child`, `descendants`, and `lineage`.
+- #todo
+  - characteristics
+
+`Fam` or "family relationships" are relationships that occur only in the [`tree`](#tree). `Parent` and `child` are listed here as they are the relationships directly attached to a node or document, but there are other tree relationships that may be calculated by traversing the tree too: `ancestors`, `parent`, `siblings`, `child`, `descendants`, and `lineage`.
 
 #### Parent
 
@@ -162,6 +136,9 @@ A `parent` is a a [family](#fam) relationship is when an [entity](#entities) con
 A `child` is a [family](#fam) relationship is when the current [entity](#entities) contains other entities as a child the [tree](#tree).
 
 #### Ref
+
+- #todo
+  - features
 
 References or `ref`s are [entity](#entities) connections in that make up the [web](#web), are synonymous with `wikiref`, and related types are called `reftype`s.
 
@@ -182,6 +159,56 @@ It is a less formal kind of [reference](#ref) meant for casual connections that 
 An `embed` is a [reference](#ref) relationship in the [web](#web), and is often synonymous with `wikiembed`.
 
 It represents the instance where content is embedded in the linked location. It is also considered an informal relationship.
+
+## State
+
+`State` describes the current state of a node or document. While [`dockinds`](#dockinds) and [`doctypes`](#doc) describe what a document _is_, `docstates` describe if the document _exists_.
+
+```mermaid
+graph LR;
+  id1[void]   --> id2[zombie]
+  id2[zombie] --> id3[live];
+```
+
+#### Void
+
+A `void` is a string with no reference or document behind it.
+
+#### Zombie
+
+A `zombie` is a document state where there are references to the document, but the document or file itself has not been created yet. If a doc contains a link to `[[file]]`, but `file.md` does not exist, then 'file' is considered a zombie. This allows behaviors to be filled in where a document is expected, but one does not exist. For example, all references can be listed for a zombie doc.
+
+#### Live
+
+A `live` document is a node whose document exists. For example, for `[[file]]`, a `file.md` exists.
+
+### Phase
+
+`Phase` identifies which phase a node is in its lifecycle in terms of increasing connectedness: From a bare reference to a fully-integrated:
+
+```mermaid
+graph LR;
+  id1[isolate] --> id2[spur];
+  id1[isolate] --> id3[orphan];
+  id2[spur]    --> id4[integrated];
+  id3[orphan]  --> id4[integrated];
+```
+
+#### Isolate
+
+An `isolate` is a [document](#doc) that exists but is connected to _nothing_. It has no [`fam`](#fam) relationship in the [`tree`](#tree) **and** no [reference](#ref) relationships in the [`web`](#web). It's a lone island.
+
+#### Orphan
+
+An `orphan` is a [document](#doc) that has [reference](#ref) relationships in the [`web`](#web), but lacks [`fam`](#fam) relationships in the [`tree`](#tree). It is _associated_ with other notes, but has not yet been given a home in the hierarchy.
+
+#### Spur
+
+A `spur` is a [document](#doc) that has the [`tree`](#tree) [`fam`](#fam) relationships, but lacks [`web`](#web) [references](#ref). It exists in the tree, but lacks association with other nodes.
+
+#### Integrated
+
+An `integrated` document has both [`fam`](#fam) relationships in the [`tree`](#tree) and [`ref`](#ref) connections in the [`web`](#web). It is the fully-connected phase of a well-tended note.
 
 ## Colors
 
@@ -205,15 +232,32 @@ Colors that show up in syntax highlights or in the graph tend to remain true to 
 
 ## Natural Metaphors ↔️ Technical Terms
 
-| Metaphor            | Term            |
+Analogy is a useful tool in cultivating understanding in new domains. As agentic coding gets better, analogies become more powerful: People won't need to rely so much on understanding the explicit internals of software, so much as understand what is going on.
+
+Here, the gardening analogy gives newcomers a more familiar language to navigate its goings on.
+
+| Analogy             | Term            |
 | ------------------- | --------------- |
-| 🪴 digital garden   | vault           |
-| 🎋 knowledge bonsai | semantic tree   |
+| 🪴 garden           | vault           |
+| 🌰 seed             | concept(?)      |
+| 🎋 knowledge tree   | semantic tree   |
 | 🕸 web              | semantic web    |
-| 🪵 trunk/branch     | index doctype   |
-| 🍃 leaf             | entry doctype   |
-| 🛏 (garden) bed     | starter project |
-| 🌰 seed / germ      | sharable docs   |
+| 🪵 trunk/branch     | index (doctype) |
+| 🍃 leaf             | entry (doctype) |
+| 🧟 zombie           | empty ref       |
+
+| 🌸 bloomz           | share           |
+| 🔍 forage           | search          |
+| 🌾 thresh           | scan            |
+| 📦 transplant       | starters        |
+| 🌱 plant            | init            |
+| 💧 ripple           | sync            |
+| 🍄 germinate        | start?          |
+
+| 🪶 synthesis        | compose         |
+| 🪺 symbiosis        | contract        |
+
+| 🫛 bond             | ref             |
 
 
 [^web3.0]: Not to be confused with the [Web 3.0 semantic web][wiki-semantic-web] (although the two could possibly interopt in future).
@@ -224,4 +268,4 @@ Colors that show up in syntax highlights or in the graph tend to remain true to 
 [wiki-semantic-web]: <https://en.wikipedia.org/wiki/Semantic_Web>
 [wiki-word-sense]: <https://en.wikipedia.org/wiki/Word_sense>
 
-[wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md>
+[wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/USE.md>
