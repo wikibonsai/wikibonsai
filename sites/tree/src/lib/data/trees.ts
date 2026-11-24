@@ -25,5 +25,5 @@ export function graftTrees(index: Tree, all: Tree[]): Tree {
 }
 
 // the trees render at the site root: '/' is the index tree (every tree grafted in), '/<slug>' each other tree
-const loaded: Tree[] = loadTrees('./trees', '');
+const loaded: Tree[] = loadTrees('../../_content/tree', '');
 export const trees: Tree[] = loaded.map((tree: Tree): Tree => (tree.slug === '') ? graftTrees(tree, loaded) : tree);

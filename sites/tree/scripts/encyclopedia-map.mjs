@@ -1,9 +1,9 @@
 // generates src/lib/data/concept-map.json: wikipedia title token → per-encyclopedia coverage
-// (wikidata-derived); rerun when trees/ gain new concepts: node scripts/encyclopedia-map.mjs
+// (wikidata-derived); rerun when _content/tree/ gains new concepts: node scripts/encyclopedia-map.mjs
 
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
 
-const TREES_DIR = './trees';
+const TREES_DIR = '../../_content/tree';
 const OUT = './src/lib/data/concept-map.json';
 const WIKIPEDIA_URL_RGX = /https:\/\/en\.wikipedia\.org\/wiki\/([^()\s]*(?:\([^()\s]*\))?[^()\s]*)/g;
 const BATCH_SIZE = 50;

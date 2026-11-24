@@ -11,7 +11,7 @@ import { URL_TREE } from '$lib/util/const';
 import { collections, twitter } from './config';
 
 // the trees live with the tree site; wikirefs to them resolve to absolute tree site urls
-const trees: Tree[] = loadTrees('../tree/trees', URL_TREE);
+const trees: Tree[] = loadTrees('../../_content/tree', URL_TREE);
 
 const content: Content = await loadContent({
   collections,
