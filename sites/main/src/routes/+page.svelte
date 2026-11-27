@@ -1,6 +1,7 @@
 <script lang='ts'>
   // the landing: the hero and the ambient graph, sample notes, then the
-  // standard and the tooling that supports it, explained by the hybrid graph.
+  // standard and the tooling that supports it, explained by the hybrid graph:
+  // tools to use, then the prompt, core packages, and parsers to make an app with.
   import { URL_DOCS_PHIL_GYM, URL_TREE } from '$lib/util/const';
   import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
   import Footer from '$lib/components/section/Footer.svelte';
@@ -9,12 +10,17 @@
   import type { CtaButton } from '$lib/components/landing/CtaRow.svelte';
   import LinkCard from '$lib/components/landing/LinkCard.svelte';
   import LandingSection from '$lib/components/landing/LandingSection.svelte';
+  import PromptBlock from '$lib/components/landing/PromptBlock.svelte';
   import FunnelGraph from '$lib/components/landing/FunnelGraph.svelte';
   import SyntaxNote from '$lib/components/landing/SyntaxNote.svelte';
   import type { Cta } from '$lib/components/landing/data';
   import {
     CTAS,
     HOSTS,
+    MAKE_IT_ENGINE,
+    MAKE_IT_GRAPHS,
+    MAKE_IT_PARTS,
+    MAKE_IT_PROMPT,
     PRIMITIVES,
     USE_IT,
     URL_BEDROCK,
@@ -69,7 +75,7 @@
     title="Problem: Markdown Is Text, Not A Graph"
     ledeLead="Solution:"
     lede={
-        'Formalize syntax conventions in markdown that can build a graph. '
+        'Formalize syntax standards in markdown that can build a graph. '
       + 'Each primitive is legible without any tool, is small enough to specify, and has a library that parses and edits it.'
     }
     linkHref={URL_SYNTAX}
@@ -109,18 +115,53 @@
     </div>
   </LandingSection>
 
-  <!-- support it -->
+  <!-- make it -->
   <LandingSection
-    id="support-it"
-    kicker="For tool builders"
-    title="Build With It"
-    lede={
-        'Add the syntax to the markdown stack you already ship. '
-      + 'Each library is a small TypeScript module; take one primitive or all three.'
-    }
-    linkHref={URL_MODULAR}
-    linkLabel="Why so modular">
-    <div class="grid grid-3">
+    id="make-it"
+    kicker="For app makers"
+    title="Make Your Own">
+    <div class="intro">
+      <div class="intro-text">
+        <p class="intro-lede">
+          You might want to make your own app. That's great!
+          But you probably don't want to sweat the details or spend the tokens on file operations or parsing.
+        </p>
+        <p class="prose why">
+          For example, you probably want <code>[[wikilinks]]</code> to just work:
+          You want them to be parsed and highlighted, and if you rename a file you probably want the [[links]] pointing to that file to be renamed too.
+        </p>
+        <p class="prose why">
+          These are the parts you just want to work.
+          So point your agent to these packages and reuse them instead of re-inventing the wheel.
+        </p>
+      </div>
+      <div class="intro-prompt">
+        <h3 class="subhead">Prompt</h3>
+        <p class="subhead-lede">Paste this into your agent when you start.</p>
+        <div class="sub-body">
+          <PromptBlock lines={MAKE_IT_PROMPT} />
+        </div>
+      </div>
+    </div>
+    <h3 class="subhead">Core packages</h3>
+    <p class="subhead-lede">The engine and its parts. Take the whole engine, or only the parts you need.</p>
+    <div class="grid sub-body">
+      <LinkCard title={MAKE_IT_ENGINE.title} href={MAKE_IT_ENGINE.href} summary={MAKE_IT_ENGINE.summary} links={MAKE_IT_ENGINE.links} mono={true} />
+      <div class="grid grid-3">
+        {#each MAKE_IT_PARTS as pkg}
+          <LinkCard title={pkg.title} href={pkg.href} summary={pkg.summary} links={pkg.links} mono={true} />
+        {/each}
+      </div>
+      <LinkCard title={MAKE_IT_GRAPHS.title} href={MAKE_IT_GRAPHS.href} summary={MAKE_IT_GRAPHS.summary} links={MAKE_IT_GRAPHS.links} mono={true} />
+    </div>
+    <h3 class="subhead">Parser packages</h3>
+    <p class="subhead-lede">
+      Underneath the core packages, the parsing is its own layer.
+      If your app already renders markdown, add the syntax to the stack you ship.
+      Each library is a small TypeScript module. Take one primitive or all three.
+      <a href={URL_MODULAR}>Why so modular<span aria-hidden="true"> →</span></a>
+    </p>
+    <div class="grid grid-3 sub-body">
       {#each HOSTS as host}
         <LinkCard title={host.host} href={host.repos[0].href} summary={host.summary} links={host.repos} />
       {/each}
@@ -133,14 +174,16 @@
     kicker="Open source"
     title="Build on Bedrock"
     lede={
-        'The goal is knowledge layers that travel freely between open source tools, people, and agents, built on standardization bedrock. '
+        'The goal is a knowledge layer that travels freely between open source tools, people, and agents, built on the bedrock of shared standards.'
     }
     linkHref={URL_BEDROCK}
     linkLabel="Design">
     <p class="prose">
-      Plain text in markdown is the layer most tools already agree on, so that is where the standard sits.
-      WikiBonsai as a whole is opinionated, but each piece is only as opinionated as it needs to be:
-      small modules in the Unix spirit, each doing one job, each usable alone.
+      Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
+      WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
+      And, as a whole, it's somewhat opinionated.
+      But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
+      Yet each piece builds toward a synthesized unity that works in harmony together.
       Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
       <a href={URL_PHILOSOPHY}>Philosophy<span aria-hidden="true"> →</span></a>
     </p>
@@ -264,13 +307,15 @@
   }
 
   .aside a,
-  .prose a {
+  .prose a,
+  .subhead-lede a {
     color: var(--link-color);
     white-space: nowrap;
   }
 
   .aside a:hover,
-  .prose a:hover {
+  .prose a:hover,
+  .subhead-lede a:hover {
     color: var(--hover-color);
   }
 
@@ -284,6 +329,28 @@
 
   .subhead-lede {
     margin-top: 0.5rem;
+  }
+
+  /* make it */
+
+  .why {
+    margin-bottom: 1rem;
+  }
+
+  .sub-body {
+    margin-top: 1rem;
+  }
+
+  .intro-lede {
+    margin: 0 0 1rem;
+    max-width: 46rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--accent-text-color);
+  }
+
+  .intro-text > :last-child {
+    margin-bottom: 0;
   }
 
   /* final call to action */
@@ -315,6 +382,10 @@
   }
 
   @media (min-width: 768px) {
+    .intro-lede {
+      font-size: 1.15rem;
+    }
+
     .main-content {
       margin: auto;
       max-width: 1200px;
@@ -342,6 +413,17 @@
   }
 
   @media (min-width: 1024px) {
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .intro-prompt .subhead {
+      margin-top: 0;
+    }
+
     .grid-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

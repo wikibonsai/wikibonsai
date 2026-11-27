@@ -103,9 +103,10 @@
     color: var(--accent-text-color);
   }
 
+  /* pinned to the card's bottom, so pills line up across a row */
   .card-links {
     list-style: none;
-    margin: 0;
+    margin: auto 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;

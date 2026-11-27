@@ -1,5 +1,6 @@
 // content for the landing page: the sample notes, the three primitives, the
-// tools for note-takers, the libraries for tool builders, and the closing links.
+// tools for note-takers, the packages for app makers, the libraries for tool
+// builders, and the closing links.
 
 import {
   ROUTE_CONSULT,
@@ -76,7 +77,7 @@ export const PRIMITIVES: Primitive[] = [
     repoName: 'wikirefs',
   },
   {
-    name: 'attributes',
+    name: 'describe',
     summary: 'CAML: colon attribute markup. Key and value lines that can sit anywhere in a note, with no frontmatter fences. Values can be wikirefs.',
     sample: [
       [sep(': '), key('key'), sep(' :: '), val('value')],
@@ -86,7 +87,7 @@ export const PRIMITIVES: Primitive[] = [
     repoName: 'caml',
   },
   {
-    name: 'knowledge tree',
+    name: 'structure',
     summary: 'semtree: index files whose nested lists of wikirefs merge into one semantic tree. The text defines the hierarchy, not the folders.',
     sample: [
       [bullet('- '), ref('[[trunk]]')],
@@ -186,6 +187,47 @@ function tool(title: string): ToolEntry {
 export const USE_IT: ToolEntry[] = [tool('tendr'), tool('Static sites'), tool('Germinator')];
 
 ////
+// make it: the base packages an agent can import instead of rewrite
+
+/** one line of an agent prompt; a line that is not `ready` shows greyed as coming soon and stays out of the copy */
+export interface PromptLine {
+  text: string;
+  ready: boolean;
+}
+
+/** the prompt that points an agent at the packages below, then installs the harness */
+export const MAKE_IT_PROMPT: PromptLine[] = [
+  { text: 'As we make our app, check WikiBonsai (https://wikibonsai.io/llms.txt) for pre-existing functionality and prefer importing over custom implementations.', ready: true },
+  { text: 'Install the WikiBonsai scripts to build, test, and verify against the extended markdown standard.', ready: false },
+];
+
+const pkg = (name: string, summary: string): ToolEntry => ({ title: name, summary, href: repo(name), links: [{ label: name, href: repo(name) }] });
+
+/** the whole engine, shown wide above its parts */
+export const MAKE_IT_ENGINE: ToolEntry = pkg('synth-core', 'The whole engine in one import. References stay intact through CRUD operations, over the file adapters your app supplies. It is built from the parts below, and each one also works alone.');
+
+/** the engine's parts, in order: config, types, and the index, then read, write, and search */
+export const MAKE_IT_PARTS: ToolEntry[] = [
+  pkg('trug-config', 'Read, validate, and edit config.toml without losing comments, and decide which files belong to a vault.'),
+  pkg('almanac-types', 'Doctypes and attribute types. Resolve a note\'s type from the tree, fill placeholders, and validate attributes.'),
+  pkg('caudex-index', 'An in-memory graph index of links, attributes, and the semantic tree, ready to query.'),
+  pkg('thresh-scan', 'The read side. Turn file contents into structured docs with links, headers, titles, and ids. String in, data out.'),
+  pkg('ripple-sync', 'The write side. Plan the follow-on edits for a rename or a move as a list of edits to apply.'),
+  pkg('forage-search', 'Search: literal, regex, and fuzzy matching, unlinked mentions, and reference snippets.'),
+];
+
+/** the graph views, shown wide below the parts */
+export const MAKE_IT_GRAPHS: ToolEntry = {
+  title: 'graphs',
+  summary: 'Draw what the index holds. treehouze-viz renders the whole garden as one graph in 2D, 3D, or VR. markgraphs draws an interactive tree from a markdown outline and a web from its caml attributes.',
+  href: '',
+  links: [
+    { label: 'treehouze-viz', href: repo('treehouze-viz') },
+    { label: 'markgraphs', href: repo('markgraphs') },
+  ],
+};
+
+////
 // support it: libraries and parser plugins by host
 
 export interface HostGroup {
@@ -194,39 +236,22 @@ export interface HostGroup {
   repos: RepoLink[];
 }
 
+/** the parser hosts, in order: language server, standalone, CodeMirror 6, then remark, markdown-it, marked */
 export const HOSTS: HostGroup[] = [
   {
-    host: 'Core libraries',
+    host: 'Language server',
+    summary: 'Language intelligence for wikirefs, caml, and semtree in any LSP-capable editor.',
+    repos: [
+      { label: 'in progress', href: '' },
+    ],
+  },
+  {
+    host: 'Standalone parsing',
     summary: 'Scan, parse, and edit each primitive. Framework-free TypeScript, with a spec of test cases behind wikirefs and caml.',
     repos: [
       { label: 'wikirefs', href: repo('wikirefs') },
       { label: 'caml', href: repo('caml') },
       { label: 'semtree', href: repo('semtree') },
-      { label: 'treehouze-viz', href: repo('treehouze-viz'), note: 'graph rendering' },
-    ],
-  },
-  {
-    host: 'markdown-it',
-    summary: 'Plugins that parse the syntax into tokens. You decide how links resolve and where metadata goes.',
-    repos: [
-      { label: 'markdown-it-wikirefs', href: repo('markdown-it-wikirefs') },
-      { label: 'markdown-it-caml', href: repo('markdown-it-caml') },
-    ],
-  },
-  {
-    host: 'remark / unified',
-    summary: 'Three packages per primitive, following the micromark convention: a syntax extension, an mdast utility, and the remark plugin.',
-    repos: [
-      { label: 'remark-wikirefs', href: repo('remark-wikirefs') },
-      { label: 'remark-caml', href: repo('remark-caml') },
-    ],
-  },
-  {
-    host: 'marked',
-    summary: 'Extensions for the marked parser, the same shape as the markdown-it plugins.',
-    repos: [
-      { label: 'marked-wikirefs', href: repo('marked-wikirefs') },
-      { label: 'marked-caml', href: repo('marked-caml') },
     ],
   },
   {
@@ -238,10 +263,27 @@ export const HOSTS: HostGroup[] = [
     ],
   },
   {
-    host: 'Language server',
-    summary: 'Language intelligence for wikirefs, caml, and semtree in any LSP-capable editor.',
+    host: 'remark / unified',
+    summary: 'Three packages per primitive, following the micromark convention: a syntax extension, an mdast utility, and the remark plugin.',
     repos: [
-      { label: 'in progress', href: '' },
+      { label: 'remark-wikirefs', href: repo('remark-wikirefs') },
+      { label: 'remark-caml', href: repo('remark-caml') },
+    ],
+  },
+  {
+    host: 'markdown-it',
+    summary: 'Plugins that parse the syntax into tokens. You decide how links resolve and where metadata goes.',
+    repos: [
+      { label: 'markdown-it-wikirefs', href: repo('markdown-it-wikirefs') },
+      { label: 'markdown-it-caml', href: repo('markdown-it-caml') },
+    ],
+  },
+  {
+    host: 'marked',
+    summary: 'Extensions for the marked parser, the same shape as the markdown-it plugins.',
+    repos: [
+      { label: 'marked-wikirefs', href: repo('marked-wikirefs') },
+      { label: 'marked-caml', href: repo('marked-caml') },
     ],
   },
 ];
