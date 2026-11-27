@@ -54,11 +54,9 @@
         <a href={URL_DOCS_PHIL_GYM}>A structured knowledge layer in plain text</a>
       </p>
       <p class="hero-description">
-        Organize what you know in a format that you can read, edit, version, and verify.
-        <br />
-        Tend it yourself or let it be your AI agent's memory.
-        <br />
         Cultivate knowledge that is truly yours.
+        <br />
+        Tend your thoughts in a medium that mirrors the mind.
       </p>
     </div>
   </section>
