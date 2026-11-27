@@ -65,6 +65,10 @@
   // when set, the rail's Zen button works (and is highlighted) and calls this
   export let onZen: (() => void) | null = null;
 
+  // the corner toggles collapse and reopen each sidebar (routes/+page.svelte toggleSidebar)
+  let leftOpen: boolean = true;
+  let rightOpen: boolean = true;
+
   let graphOpen: boolean = mainTab === 'graph';
 
   function openGraph(): void {
@@ -134,7 +138,7 @@
 
 <svelte:window on:keydown={keydown} />
 
-<div class="window tendr-app" role="group" aria-label="tendr app window showing the note {NOTE_NAME}">
+<div class="window tendr-app" class:left-closed={!leftOpen} class:right-closed={!rightOpen} role="group" aria-label="tendr app window showing the note {NOTE_NAME}">
   <div class="titlebar">
     <span class="dot red"></span>
     <span class="dot yellow"></span>
@@ -148,10 +152,10 @@
       <NoteEditor bind:mode zen={true} lines={mainTab === 'daily' ? DAILY_NOTE_SOURCE : undefined} cursorLine={mainTab === 'daily' ? 5 : undefined} exitZen={() => (zenOn = false)}></NoteEditor>
     </div>
   {:else}
-  <!-- the frame's top edge: each sidebar's toggle and icon strip sit above that sidebar -->
+  <!-- the frame's top edge: each sidebar's toggle sits in the corner over its rail, its icon strip above the sidebar -->
   <div class="topbar">
+    <button class="strip-btn toggle-left" title="Toggle left sidebar" aria-label="Toggle left sidebar" aria-pressed={leftOpen} on:click={() => (leftOpen = !leftOpen)}>{@html leftOpen ? APP_ICONS.leftBarOpen : APP_ICONS.leftBarClosed}</button>
     <div class="top-left">
-      <span class="strip-btn demo-off" aria-disabled="true" title="Toggle left sidebar (not in this demo)">{@html APP_ICONS.leftBarOpen}</span>
       {#each LEFT_TABS as tab (tab.id)}
         <button class="strip-btn" class:on={left === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={left === tab.id} on:click={() => (left = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
       {/each}
@@ -160,8 +164,8 @@
       {#each RIGHT_TABS as tab (tab.id)}
         <button class="strip-btn" class:on={right === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={right === tab.id} on:click={() => (right = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
       {/each}
-      <span class="strip-btn demo-off" aria-disabled="true" title="Toggle right sidebar (not in this demo)">{@html APP_ICONS.rightBarOpen}</span>
     </div>
+    <button class="strip-btn toggle-right" title="Toggle right sidebar" aria-label="Toggle right sidebar" aria-pressed={rightOpen} on:click={() => (rightOpen = !rightOpen)}>{@html rightOpen ? APP_ICONS.rightBarOpen : APP_ICONS.rightBarClosed}</button>
   </div>
   <div class="body">
     <nav class="rail" aria-label="left activity rail">
@@ -291,7 +295,11 @@
     --frame-edge: 34px;
     --island-gap: 6px;
     --island-radius: 8px;
-    --cols: var(--frame-edge) minmax(0, 20fr) var(--island-gap) minmax(0, 60fr) var(--island-gap) minmax(0, 20fr) var(--frame-edge);
+    --left-col: minmax(0, 20fr);
+    --left-gap: var(--island-gap);
+    --right-col: minmax(0, 20fr);
+    --right-gap: var(--island-gap);
+    --cols: var(--frame-edge) var(--left-col) var(--left-gap) minmax(0, 60fr) var(--right-gap) var(--right-col) var(--frame-edge);
     overflow: hidden;
     border: 1px solid var(--wb-accent-color-light);
     border-radius: 12px;
@@ -371,12 +379,36 @@
     height: var(--frame-edge);
   }
 
+  /* every icon sits in a 34px square like the corner toggle's cell, so strips,
+     rails, and toggles all space 8px apart (34 - 26) */
   .top-left,
   .top-right {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
+  }
+
+  .top-left {
+    padding-left: 4px;
+  }
+
+  .top-right {
+    padding-right: 4px;
+  }
+
+  /* the toggles sit in the corner cells, centered over the rails */
+  .toggle-left,
+  .toggle-right {
+    justify-self: center;
+  }
+
+  .toggle-left {
+    grid-column: 1;
+  }
+
+  .toggle-right {
+    grid-column: -2;
   }
 
   .top-left {
@@ -386,6 +418,41 @@
   .top-right {
     grid-column: 6;
     justify-content: flex-end;
+  }
+
+  /* a collapsed sidebar's strip is put away into its toggle */
+  .top-left,
+  .top-right {
+    clip-path: inset(0);
+    transition: transform 0.2s ease-out, clip-path 0.2s ease-out;
+  }
+
+  .left-closed .top-left {
+    clip-path: inset(0 0 0 100%);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .right-closed .top-right {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(100%);
+    pointer-events: none;
+  }
+
+  /* a collapsed sidebar and its gap close to nothing (tendr-app's 0.2s pane width) */
+  .window.left-closed {
+    --left-col: minmax(0, 0fr);
+    --left-gap: 0px;
+  }
+
+  .window.right-closed {
+    --right-col: minmax(0, 0fr);
+    --right-gap: 0px;
+  }
+
+  .topbar,
+  .body {
+    transition: grid-template-columns 0.2s ease-out;
   }
 
   .body {
@@ -400,8 +467,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 2px 0 4px;
+    gap: 8px;
+    padding: 4px 0;
   }
 
   .rail-btn {
@@ -623,12 +690,14 @@
 
   @media (max-width: 900px) {
     .window {
-      --cols: var(--frame-edge) minmax(0, 1fr) var(--island-gap) minmax(0, 2fr) var(--frame-edge);
+      --left-col: minmax(0, 1fr);
+      --cols: var(--frame-edge) var(--left-col) var(--left-gap) minmax(0, 2fr) var(--frame-edge);
     }
 
     .right-split,
     .right-side,
     .top-right,
+    .toggle-right,
     .extra {
       display: none;
     }
@@ -646,6 +715,7 @@
     .left-split,
     .left-side,
     .top-left,
+    .toggle-left,
     .filepath {
       display: none;
     }

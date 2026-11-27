@@ -148,6 +148,7 @@
       <AppWindow></AppWindow>
       <p class="scribble scribble-tree" aria-hidden="true">your index, as a tree ↓</p>
       <p class="scribble scribble-context" aria-hidden="true">↓ everything that points here</p>
+      <p class="scribble scribble-live" aria-hidden="true">click on something!<br>it's not a screenshot!</p>
     </div>
   </section>
 
@@ -558,6 +559,18 @@
   .scribble-context {
     right: 2rem;
     transform: rotate(3deg);
+  }
+
+  /* written over the main pane's empty right side, clicks pass through to the app */
+  .hero-window .scribble-live {
+    top: 69%;
+    right: 24%;
+    z-index: 1;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    text-align: center;
+    transform: rotate(-5deg);
+    pointer-events: none;
   }
 
   /* ownership + agents */
