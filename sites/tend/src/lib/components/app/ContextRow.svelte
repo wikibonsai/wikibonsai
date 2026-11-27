@@ -10,12 +10,14 @@
   export let refs: number = 0;
   export let expandable: boolean = true;
   export let open: boolean = false;
+  // pulses with the note wherever it shows (ManyViews .note-focus)
+  export let focus: boolean = false;
 </script>
 
 <div class="acc-row">
   {#if expandable}<span class="demo-off" style="display: inline-flex" aria-disabled="true" title="show references (not in this demo)"><Chevron {open}></Chevron></span>{:else}<span class="acc-toggle-spacer"></span>{/if}
   <div class="acc-cell">
-    <div class="context-item" class:zombie={doctypeOf(name) === 'zombie'}>
+    <div class="context-item" class:zombie={doctypeOf(name) === 'zombie'} class:note-focus={focus}>
       <NodeDot doctype={doctypeOf(name)}></NodeDot>
       <span class="item-name">{titleOf(name)}</span>
     </div>

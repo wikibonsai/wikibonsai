@@ -26,7 +26,7 @@
   export let mode: EditorMode = 'live';
   // the note's lines with their parser token spans (lib/data/app-tokens.ts)
   export let lines: SourceLine[] = NOTE_SOURCE;
-  export let title: string = 'active reading';
+  export let title: string = 'Active Reading';
   export let ancestors: string[] = ANCESTORS;
   export let foldable: number[] = FOLDABLE;
   export let cursorLine: number = lines.length;

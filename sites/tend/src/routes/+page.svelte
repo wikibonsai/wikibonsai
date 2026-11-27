@@ -337,7 +337,7 @@
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap close-inner">
       <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
-      <h2>Start a Garden</h2>
+      <h2>Plant a Garden</h2>
       <p class="lede close-lede">Make a folder. Write a note. Link it to the next one.</p>
       <DownloadButton></DownloadButton>
     </div>

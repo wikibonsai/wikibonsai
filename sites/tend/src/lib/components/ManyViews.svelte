@@ -83,7 +83,7 @@
         {:else if view.id === 'graph'}
           <GraphView zoom={1} interactive={false}></GraphView>
         {:else if view.id === 'back'}
-          <ContextRefs lens="back"></ContextRefs>
+          <ContextRefs lens="back" focus={true}></ContextRefs>
         {:else if view.id === 'types'}
           <TypesView></TypesView>
         {:else}

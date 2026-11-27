@@ -58,7 +58,7 @@
     <div class="cols tag-split">
       <div class="col side"><SemTree rows={SEM_TREE.slice(2, 9)}></SemTree></div>
       <div class="col main">
-        <NoteEditor mode="edit" lines={untimed(INDEX_NOTE_SOURCE)} title="reading index" ancestors={['i.root']} foldable={[6, 7]} cursorLine={10} interactive={false}></NoteEditor>
+        <NoteEditor mode="edit" lines={untimed(INDEX_NOTE_SOURCE)} title="Reading Index" ancestors={['i.root']} foldable={[6, 7]} cursorLine={10} interactive={false}></NoteEditor>
       </div>
       <div class="col main">
         <NoteEditor mode="edit" lines={TAGGED_NOTE_SOURCE} title="2026-08-11" ancestors={[]} foldable={[]} cursorLine={1} interactive={false}></NoteEditor>
@@ -102,12 +102,12 @@
   <AppFrame {label} height="28rem" stack={true}>
     <div class="cols tree-split">
       <div class="col side rename-tree">
-        <div class="tree-cell"><span class="indent"></span><span class="demo-off" style="display: inline-flex" aria-disabled="true"><Chevron open={true}></Chevron></span><NodeDot doctype="entry"></NodeDot><span class="tree-name">read</span></div>
+        <div class="tree-cell"><span class="indent"></span><span class="demo-off" style="display: inline-flex" aria-disabled="true"><Chevron open={true}></Chevron></span><NodeDot doctype="entry"></NodeDot><span class="tree-name">Read</span></div>
         <div class="tree-cell"><span class="indent deeper"></span><span class="demo-off" style="display: inline-flex" aria-disabled="true"><Chevron></Chevron></span><NodeDot doctype="entry"></NodeDot><span class="tree-name">Demanding Reader</span></div>
         <div class="tree-cell"><span class="indent deeper"></span><span class="leaf">–</span><NodeDot doctype="entry"></NodeDot>
           <span class="tree-rename-input">{renamed ? RENAMED : NOTE_NAME}</span><span class="tree-rename-suffix">.md</span>
         </div>
-        <div class="tree-cell"><span class="indent deeper"></span><span class="leaf">–</span><NodeDot doctype="entry"></NodeDot><span class="tree-name">reading goals</span></div>
+        <div class="tree-cell"><span class="indent deeper"></span><span class="leaf">–</span><NodeDot doctype="entry"></NodeDot><span class="tree-name">Reading Goals</span></div>
       </div>
       <div class="col main snippets">
         {#each REFS_TO_NOTE as group (group.name)}
@@ -170,6 +170,7 @@
   .cols {
     display: grid;
     flex: 1;
+    gap: 6px;
     min-width: 0;
   }
 
@@ -196,11 +197,7 @@
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    border-left: 1px solid var(--wb-accent-color-light);
-  }
-
-  .col:first-child {
-    border-left: none;
+    border-radius: 8px;
   }
 
   .col.side {
@@ -513,12 +510,6 @@
 
     .col {
       height: 15rem;
-      border-left: none;
-      border-top: 1px solid var(--wb-accent-color-light);
-    }
-
-    .col:first-child {
-      border-top: none;
     }
   }
 </style>

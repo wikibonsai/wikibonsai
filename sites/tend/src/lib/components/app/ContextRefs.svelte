@@ -11,6 +11,9 @@
   import SigilDivider from './SigilDivider.svelte';
 
   export let lens: 'back' | 'fore' = 'back';
+  // each linked mention pulses with the note wherever it shows (ManyViews): every
+  // backlink describes the note, so each one is a view of it
+  export let focus: boolean = false;
 
   let group: RefGroup;
   $: group = (lens === 'back') ? BACK : FORE;
@@ -41,14 +44,14 @@
       {#if !folded.has(type)}
         <div class="attr-children">
           {#each names as name (name)}
-            <ContextRow {name}></ContextRow>
+            <ContextRow {name} {focus}></ContextRow>
           {/each}
         </div>
       {/if}
     {/each}
     <SigilDivider sigil="[[]]" title="links"></SigilDivider>
     {#each group.links as name (name)}
-      <ContextRow {name} refs={1}></ContextRow>
+      <ContextRow {name} refs={1} {focus}></ContextRow>
     {/each}
     <SigilDivider sigil="!" title="embeds"></SigilDivider>
     <p class="sub-empty">none</p>

@@ -1,6 +1,7 @@
 <script lang='ts'>
-  // a css-drawn tendr app window open on one note: activity rail, left sidebar,
-  // tabbed main pane, right sidebar, status bar (tendr-app routes/+page.svelte layout).
+  // a css-drawn tendr app window open on one note, in the islands look: topbar,
+  // activity rail, left sidebar, tabbed main pane, right sidebar, status bar
+  // (tendr-app routes/+page.svelte layout).
   // the sidebar tabs, the rail's graph button, and the editor mode toggle switch
   // views of that same note. pane contents live in ./app/.
   import type { AppIconName } from '$lib/data/app-icons';
@@ -42,12 +43,18 @@
     { id: 'phase', icon: 'linkHybrid', label: 'Context Phase' },
   ];
 
-  const RAIL_TOP: Tab<string>[] = [
-    { id: 'zen', icon: 'zen', label: 'Zen' },
+  type RailAction = 'zen' | 'graph' | 'wizard' | 'jot' | 'daily';
+
+  // the default rails (tendr-app widget/activity-bar.ts DEFAULT_RAILS)
+  const RAIL_LEFT: Tab<RailAction>[] = [
+    { id: 'zen', icon: 'zen', label: 'Zen mode' },
     { id: 'graph', icon: 'graph', label: 'Graph' },
-    { id: 'daily', icon: 'daily', label: 'Daily note' },
-    { id: 'jot', icon: 'jot', label: 'Jot' },
+  ];
+
+  const RAIL_RIGHT: Tab<RailAction>[] = [
     { id: 'wizard', icon: 'wand', label: 'Wizard' },
+    { id: 'jot', icon: 'jot', label: 'Jot' },
+    { id: 'daily', icon: 'daily', label: 'Daily note' },
   ];
 
   export let left: LeftView = 'semtree';
@@ -95,6 +102,26 @@
     overlay = 'none';
   }
 
+  function runAction(id: RailAction): void {
+    if (id === 'zen') {
+      if (onZen) onZen();
+      else zenOn = true;
+    } else if (id === 'graph') {
+      openGraph();
+    } else if (id === 'daily') {
+      openDaily();
+    } else {
+      overlay = id;
+    }
+  }
+
+  // zen is lit only when it hands off to the page (onZen); the others while their view is up
+  function actionOn(id: RailAction, tab: MainTab, open: Overlay): boolean {
+    if (id === 'zen') return onZen !== null;
+    if (id === 'graph' || id === 'daily') return tab === id;
+    return open === id;
+  }
+
   function keydown(event: KeyboardEvent): void {
     if (event.key === 'Escape' && overlay !== 'none') closeOverlay();
   }
@@ -121,18 +148,25 @@
       <NoteEditor bind:mode zen={true} lines={mainTab === 'daily' ? DAILY_NOTE_SOURCE : undefined} cursorLine={mainTab === 'daily' ? 5 : undefined} exitZen={() => (zenOn = false)}></NoteEditor>
     </div>
   {:else}
+  <!-- the frame's top edge: each sidebar's toggle and icon strip sit above that sidebar -->
+  <div class="topbar">
+    <div class="top-left">
+      <span class="strip-btn demo-off" aria-disabled="true" title="Toggle left sidebar (not in this demo)">{@html APP_ICONS.leftBarOpen}</span>
+      {#each LEFT_TABS as tab (tab.id)}
+        <button class="strip-btn" class:on={left === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={left === tab.id} on:click={() => (left = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
+      {/each}
+    </div>
+    <div class="top-right">
+      {#each RIGHT_TABS as tab (tab.id)}
+        <button class="strip-btn" class:on={right === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={right === tab.id} on:click={() => (right = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
+      {/each}
+      <span class="strip-btn demo-off" aria-disabled="true" title="Toggle right sidebar (not in this demo)">{@html APP_ICONS.rightBarOpen}</span>
+    </div>
+  </div>
   <div class="body">
-    <nav class="rail" aria-label="activity rail">
-      {#each RAIL_TOP as item (item.id)}
-        {#if item.id === 'zen'}
-          <button class="rail-btn" class:on={onZen !== null} title="Zen mode" aria-label="Zen mode" on:click={() => (onZen ? onZen() : (zenOn = true))}>{@html APP_ICONS.zen}</button>
-        {:else if item.id === 'graph'}
-          <button class="rail-btn" class:on={graphOpen && mainTab === 'graph'} title={item.label} aria-label={item.label} on:click={openGraph}>{@html APP_ICONS[item.icon]}</button>
-        {:else if item.id === 'daily'}
-          <button class="rail-btn" class:on={mainTab === 'daily'} title={item.label} aria-label={item.label} on:click={openDaily}>{@html APP_ICONS[item.icon]}</button>
-        {:else if item.id === 'jot' || item.id === 'wizard'}
-          <button class="rail-btn" class:on={overlay === item.id} title={item.label} aria-label={item.label} on:click={() => (overlay = item.id === 'jot' ? 'jot' : 'wizard')}>{@html APP_ICONS[item.icon]}</button>
-        {/if}
+    <nav class="rail" aria-label="left activity rail">
+      {#each RAIL_LEFT as item (item.id)}
+        <button class="rail-btn" class:on={actionOn(item.id, mainTab, overlay)} title={item.label} aria-label={item.label} on:click={() => runAction(item.id)}>{@html APP_ICONS[item.icon]}</button>
       {/each}
       <span class="gap"></span>
       <button class="rail-btn" class:on={overlay === 'info'} title="Info" aria-label="Info" on:click={() => (overlay = 'info')}>{@html APP_ICONS.info}</button>
@@ -140,12 +174,6 @@
     </nav>
 
     <aside class="side left-side">
-      <span class="strip-btn corner-toggle left demo-off" aria-disabled="true" title="Toggle left sidebar (not in this demo)">{@html APP_ICONS.leftBarOpen}</span>
-      <div class="strip pad-left">
-        {#each LEFT_TABS as tab (tab.id)}
-          <button class="strip-btn" class:on={left === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={left === tab.id} on:click={() => (left = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
-        {/each}
-      </div>
       <div class="pane-body">
         {#if left === 'semtree'}
           <SemTree rows={SEM_TREE}></SemTree>
@@ -163,7 +191,7 @@
       </div>
     </aside>
 
-    <div class="splitter left-split" aria-hidden="true"></div>
+    <div class="left-split" aria-hidden="true"></div>
 
     <section class="main">
       <div class="tabs">
@@ -212,15 +240,9 @@
       {/if}
     </section>
 
-    <div class="splitter right-split" aria-hidden="true"></div>
+    <div class="right-split" aria-hidden="true"></div>
 
     <aside class="side right-side">
-      <span class="strip-btn corner-toggle right demo-off" aria-disabled="true" title="Toggle right sidebar (not in this demo)">{@html APP_ICONS.rightBarOpen}</span>
-      <div class="strip pad-right">
-        {#each RIGHT_TABS as tab (tab.id)}
-          <button class="strip-btn" class:on={right === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={right === tab.id} on:click={() => (right = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
-        {/each}
-      </div>
       <div class="pane-body">
         {#if right === 'back' || right === 'fore'}
           <ContextRefs lens={right}></ContextRefs>
@@ -233,6 +255,12 @@
         {/if}
       </div>
     </aside>
+
+    <nav class="rail rail-right" aria-label="right activity rail">
+      {#each RAIL_RIGHT as item (item.id)}
+        <button class="rail-btn" class:on={actionOn(item.id, mainTab, overlay)} title={item.label} aria-label={item.label} on:click={() => runAction(item.id)}>{@html APP_ICONS[item.icon]}</button>
+      {/each}
+    </nav>
   </div>
   {/if}
   {#if overlay === 'wizard'}
@@ -257,12 +285,17 @@
 </div>
 
 <style>
+  /* the islands look (tendr-app gui/state/chrome.ts): a frame of rail-width edges on
+     all four sides, and panes that float on it as rounded islands split by gaps */
   .window {
-    --app-strip: var(--wb-background-color);
+    --frame-edge: 34px;
+    --island-gap: 6px;
+    --island-radius: 8px;
+    --cols: var(--frame-edge) minmax(0, 20fr) var(--island-gap) minmax(0, 60fr) var(--island-gap) minmax(0, 20fr) var(--frame-edge);
     overflow: hidden;
     border: 1px solid var(--wb-accent-color-light);
     border-radius: 12px;
-    background: var(--wb-background-color);
+    background: var(--wb-background-accent-color);
     font-size: 15px;
     text-align: left;
     box-shadow:
@@ -292,9 +325,7 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.5rem 0.85rem;
-    border-bottom: 1px solid var(--wb-accent-color-light);
-    background: var(--wb-background-accent-color);
+    padding: 0.5rem 0.85rem 0.15rem;
   }
 
   .dot {
@@ -323,37 +354,65 @@
     position: relative;
   }
 
+  /* zen fills the topbar, the panes, and the status bar */
   .zen-body {
     display: flex;
-    height: calc(26rem + 20px);
+    height: calc(26rem + 2 * var(--frame-edge));
+    margin: 0 var(--island-gap) var(--island-gap);
+    overflow: hidden;
+    border-radius: var(--island-radius);
+  }
+
+  /* the topbar shares the body's columns, so each strip sits over its sidebar */
+  .topbar {
+    display: grid;
+    grid-template-columns: var(--cols);
+    align-items: center;
+    height: var(--frame-edge);
+  }
+
+  .top-left,
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .top-left {
+    grid-column: 2;
+  }
+
+  .top-right {
+    grid-column: 6;
+    justify-content: flex-end;
   }
 
   .body {
     display: grid;
-    grid-template-columns: 40px minmax(0, 20fr) 7px minmax(0, 60fr) 7px minmax(0, 20fr);
+    grid-template-columns: var(--cols);
     height: 26rem;
   }
 
-  /* activity rail */
+  /* activity rails: the frame's left and right edges */
 
   .rail {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.5rem 0;
-    background: var(--wb-background-accent-color);
+    gap: 10px;
+    padding: 2px 0 4px;
   }
 
   .rail-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     border-radius: 6px;
     color: var(--wb-accent-text-color);
-    font-size: 18px;
+    font-size: 17px;
   }
 
   button.rail-btn:hover,
@@ -362,55 +421,24 @@
     color: var(--wb-text-color);
   }
 
-  /* sidebars: icon-only tab strip, then the active view */
+  /* sidebars: islands holding the active view */
 
   .side {
-    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
+    border-radius: var(--island-radius);
     background: var(--wb-background-color);
-  }
-
-  .strip {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 4px 6px;
-    border-bottom: 1px solid var(--wb-accent-color-light);
-    background: var(--app-strip);
-  }
-
-  /* the sidebar toggle sits in the top corner; the strip pads its icons aside
-     (left icons hug the right edge, right icons stay left) */
-  .strip.pad-left {
-    justify-content: flex-end;
-    padding-left: 36px;
-  }
-
-  .strip.pad-right {
-    padding-right: 36px;
-  }
-
-  .corner-toggle {
-    position: absolute;
-    top: 4px;
-  }
-
-  .corner-toggle.left {
-    left: 4px;
-  }
-
-  .corner-toggle.right {
-    right: 4px;
   }
 
   .strip-btn {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 5px;
     color: var(--wb-accent-text-color);
     font-size: 16px;
@@ -471,36 +499,22 @@
     color: var(--wb-accent);
   }
 
-  .splitter {
-    position: relative;
-    background: var(--wb-background-color);
-  }
-
-  .splitter::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 3px;
-    width: 1px;
-    background: var(--wb-accent-color-light);
-  }
-
-  /* main: chrome-style tabs over the active view */
+  /* main: one island, pill tabs over the active view */
 
   .main {
     display: flex;
     flex-direction: column;
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
+    border-radius: var(--island-radius);
     background: var(--wb-dirt);
   }
 
   .tabs {
     display: flex;
-    align-items: flex-end;
-    gap: 2px;
-    padding: 5px 6px 0;
+    align-items: center;
+    padding-right: 6px;
     background: var(--wb-background-color);
   }
 
@@ -510,14 +524,18 @@
     gap: 6px;
     min-width: 0;
     max-width: 12rem;
-    padding: 5px 8px;
-    border-radius: 10px 10px 0 0;
-    background: var(--wb-accent-color-light);
+    margin: 4px 0 4px 4px;
+    padding: 4px 10px;
+    border-radius: 6px;
     color: var(--wb-accent-text-color);
   }
 
+  .tab:hover {
+    background: color-mix(in srgb, var(--wb-accent-color-light) 55%, transparent);
+  }
+
   .tab.on {
-    background: var(--wb-editor-content-bg);
+    background: var(--wb-accent-color-light);
     color: var(--wb-text-color);
   }
 
@@ -548,7 +566,6 @@
   }
 
   .tab-tool {
-    align-self: center;
     padding: 0 6px;
     color: var(--wb-accent-text-color);
   }
@@ -558,27 +575,27 @@
     background: var(--wb-editor-content-bg);
   }
 
-  /* status bar (widget/WindowStatusBar.svelte) */
+  /* status bar (widget/WindowStatusBar.svelte): the frame's bottom edge */
 
   .status-bar {
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 20px;
+    height: var(--frame-edge);
     padding: 0 10px;
-    border-top: 1px solid var(--wb-accent-color-light);
-    background-color: var(--wb-background-accent-color);
     color: var(--wb-accent-text-color);
-    font-size: 0.7em;
+    font-size: 0.8em;
     white-space: nowrap;
   }
 
+  /* a rounded badge centered in the frame's corner */
   .save-indicator {
     display: flex;
     align-items: center;
-    align-self: stretch;
-    margin-left: -10px;
+    height: 22px;
+    margin-left: -4px;
     padding: 0 8px;
+    border-radius: 4px;
     background-color: color-mix(in srgb, var(--wb-accent) 20%, transparent);
     color: var(--wb-syntax-wiki);
     font-size: 0.9em;
@@ -605,25 +622,30 @@
   }
 
   @media (max-width: 900px) {
-    .body {
-      grid-template-columns: 40px minmax(0, 1fr) 7px minmax(0, 2fr);
+    .window {
+      --cols: var(--frame-edge) minmax(0, 1fr) var(--island-gap) minmax(0, 2fr) var(--frame-edge);
     }
 
     .right-split,
     .right-side,
+    .top-right,
     .extra {
       display: none;
     }
   }
 
   @media (max-width: 600px) {
+    .window {
+      --cols: var(--frame-edge) minmax(0, 1fr) var(--frame-edge);
+    }
+
     .body {
-      grid-template-columns: 36px minmax(0, 1fr);
       height: 22rem;
     }
 
     .left-split,
     .left-side,
+    .top-left,
     .filepath {
       display: none;
     }
