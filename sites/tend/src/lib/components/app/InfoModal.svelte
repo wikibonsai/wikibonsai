@@ -17,7 +17,7 @@
 <div class="modal-backdrop" on:click={onclose}></div>
 <div class="modal-shell" role="dialog" aria-label="About tendr">
   <div class="modal-lane">
-    <button class="close-x" on:click={onclose} aria-label="Close">
+    <button class="icon-btn close-x" on:click={onclose} aria-label="Close">
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M16.292 2.292l-1.584-1.584-6.708 6.708-6.708-6.708-1.584 1.584 6.708 6.708-6.708 6.708 1.584 1.584 6.708-6.708 6.708 6.708 1.584-1.584-6.708-6.708z"></path></svg>
     </button>
   </div>
@@ -79,16 +79,8 @@
   }
 
   .close-x {
-    display: inline-flex;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: var(--wb-accent-text-color);
-    cursor: pointer;
-  }
-
-  .close-x:hover {
-    color: var(--wb-text-color);
+    width: 22px;
+    height: 22px;
   }
 
   .abt {

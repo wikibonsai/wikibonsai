@@ -6,10 +6,10 @@
 <div class="context-view">
   <div class="context-toolbar">
     <span class="filter demo-off" aria-disabled="true" title="filter (not in this demo)">Filter...</span>
-    <span class="bulk-toggle demo-off" aria-disabled="true" title="Collapse all (not in this demo)">
+    <span class="icon-btn bulk-toggle demo-off" aria-disabled="true" title="Collapse all (not in this demo)">
       <svg width="11" height="11" viewBox="0 0 10 10"><path d="M2.5 1 L5 3.5 l2.5 -2.5 M2.5 9 L5 6.5 l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <span class="bulk-toggle demo-off" aria-disabled="true" title="Expand all (not in this demo)">
+    <span class="icon-btn bulk-toggle demo-off" aria-disabled="true" title="Expand all (not in this demo)">
       <svg width="11" height="11" viewBox="0 0 10 10"><path d="M2.5 3.5 L5 1 l2.5 2.5 M2.5 6.5 L5 9 l2.5 -2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
   </div>
@@ -48,12 +48,8 @@
   }
 
   .bulk-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 22px;
     height: 22px;
-    color: var(--wb-accent-text-color);
   }
 
   .context-content {

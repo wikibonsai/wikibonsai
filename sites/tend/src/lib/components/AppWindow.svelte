@@ -154,27 +154,27 @@
   {:else}
   <!-- the frame's top edge: each sidebar's toggle sits in the corner over its rail, its icon strip above the sidebar -->
   <div class="topbar">
-    <button class="strip-btn toggle-left" title="Toggle left sidebar" aria-label="Toggle left sidebar" aria-pressed={leftOpen} on:click={() => (leftOpen = !leftOpen)}>{@html leftOpen ? APP_ICONS.leftBarOpen : APP_ICONS.leftBarClosed}</button>
+    <button class="icon-btn strip-btn toggle-left" title="Toggle left sidebar" aria-label="Toggle left sidebar" aria-pressed={leftOpen} on:click={() => (leftOpen = !leftOpen)}>{@html leftOpen ? APP_ICONS.leftBarOpen : APP_ICONS.leftBarClosed}</button>
     <div class="top-left">
       {#each LEFT_TABS as tab (tab.id)}
-        <button class="strip-btn" class:on={left === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={left === tab.id} on:click={() => (left = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
+        <button class="icon-btn strip-btn" class:on={left === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={left === tab.id} on:click={() => (left = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
       {/each}
     </div>
     <div class="top-right">
       {#each RIGHT_TABS as tab (tab.id)}
-        <button class="strip-btn" class:on={right === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={right === tab.id} on:click={() => (right = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
+        <button class="icon-btn strip-btn" class:on={right === tab.id} title={tab.label} aria-label={tab.label} aria-pressed={right === tab.id} on:click={() => (right = tab.id)}>{@html APP_ICONS[tab.icon]}</button>
       {/each}
     </div>
-    <button class="strip-btn toggle-right" title="Toggle right sidebar" aria-label="Toggle right sidebar" aria-pressed={rightOpen} on:click={() => (rightOpen = !rightOpen)}>{@html rightOpen ? APP_ICONS.rightBarOpen : APP_ICONS.rightBarClosed}</button>
+    <button class="icon-btn strip-btn toggle-right" title="Toggle right sidebar" aria-label="Toggle right sidebar" aria-pressed={rightOpen} on:click={() => (rightOpen = !rightOpen)}>{@html rightOpen ? APP_ICONS.rightBarOpen : APP_ICONS.rightBarClosed}</button>
   </div>
   <div class="body">
     <nav class="rail" aria-label="left activity rail">
       {#each RAIL_LEFT as item (item.id)}
-        <button class="rail-btn" class:on={actionOn(item.id, mainTab, overlay)} title={item.label} aria-label={item.label} on:click={() => runAction(item.id)}>{@html APP_ICONS[item.icon]}</button>
+        <button class="icon-btn rail-btn" class:on={actionOn(item.id, mainTab, overlay)} title={item.label} aria-label={item.label} on:click={() => runAction(item.id)}>{@html APP_ICONS[item.icon]}</button>
       {/each}
       <span class="gap"></span>
-      <button class="rail-btn" class:on={overlay === 'info'} title="Info" aria-label="Info" on:click={() => (overlay = 'info')}>{@html APP_ICONS.info}</button>
-      <span class="rail-btn demo-off" aria-disabled="true" title="Settings (not in this demo)">{@html APP_ICONS.settings}</span>
+      <button class="icon-btn rail-btn" class:on={overlay === 'info'} title="Info" aria-label="Info" on:click={() => (overlay = 'info')}>{@html APP_ICONS.info}</button>
+      <span class="icon-btn rail-btn demo-off" aria-disabled="true" title="Settings (not in this demo)">{@html APP_ICONS.settings}</span>
     </nav>
 
     <aside class="side left-side">
@@ -204,7 +204,7 @@
             <span class="tab-icon">{@html APP_ICONS.file}</span>
             <span class="tab-title">{NOTE_NAME}</span>
           </button>
-          <span class="tab-x demo-off" aria-disabled="true" title="Close (not in this demo)">{@html APP_ICONS.close}</span>
+          <span class="icon-btn close-x tab-x demo-off" aria-disabled="true" title="Close (not in this demo)">{@html APP_ICONS.close}</span>
         </div>
         {#if graphOpen}
           <div class="tab" class:on={mainTab === 'graph'}>
@@ -212,7 +212,7 @@
               <span class="tab-icon">{@html APP_ICONS.graph}</span>
               <span class="tab-title">graph</span>
             </button>
-            <button class="tab-x" aria-label="Close graph" on:click={closeGraph}>{@html APP_ICONS.close}</button>
+            <button class="icon-btn close-x tab-x" aria-label="Close graph" on:click={closeGraph}>{@html APP_ICONS.close}</button>
           </div>
         {/if}
         {#if dailyOpen}
@@ -221,12 +221,12 @@
               <span class="tab-icon">{@html APP_ICONS.file}</span>
               <span class="tab-title">{DAILY_NAME}</span>
             </button>
-            <button class="tab-x" aria-label="Close daily note" on:click={closeDaily}>{@html APP_ICONS.close}</button>
+            <button class="icon-btn close-x tab-x" aria-label="Close daily note" on:click={closeDaily}>{@html APP_ICONS.close}</button>
           </div>
         {/if}
-        <span class="tab-tool demo-off" aria-disabled="true" title="New tab (not in this demo)">{@html APP_ICONS.add}</span>
+        <span class="icon-btn tab-tool demo-off" aria-disabled="true" title="New tab (not in this demo)">{@html APP_ICONS.add}</span>
         <span class="gap"></span>
-        <span class="tab-tool demo-off" aria-disabled="true" title="Tab menu (not in this demo)">{@html APP_ICONS.menu}</span>
+        <span class="icon-btn tab-tool demo-off" aria-disabled="true" title="Tab menu (not in this demo)">{@html APP_ICONS.menu}</span>
       </div>
       {#if mainTab === 'note'}
         <NoteEditor bind:mode></NoteEditor>
@@ -262,7 +262,7 @@
 
     <nav class="rail rail-right" aria-label="right activity rail">
       {#each RAIL_RIGHT as item (item.id)}
-        <button class="rail-btn" class:on={actionOn(item.id, mainTab, overlay)} title={item.label} aria-label={item.label} on:click={() => runAction(item.id)}>{@html APP_ICONS[item.icon]}</button>
+        <button class="icon-btn rail-btn" class:on={actionOn(item.id, mainTab, overlay)} title={item.label} aria-label={item.label} on:click={() => runAction(item.id)}>{@html APP_ICONS[item.icon]}</button>
       {/each}
     </nav>
   </div>
@@ -310,15 +310,6 @@
       0 30px 80px rgba(0, 0, 0, 0.35),
       0 0 0 1px rgba(255, 255, 255, 0.03) inset,
       0 0 120px var(--glow-teal);
-  }
-
-  button {
-    padding: 0;
-    border: none;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
   }
 
   p {
@@ -472,20 +463,9 @@
   }
 
   .rail-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 26px;
     height: 26px;
-    border-radius: 6px;
-    color: var(--wb-accent-text-color);
     font-size: 17px;
-  }
-
-  button.rail-btn:hover,
-  .rail-btn.on {
-    background: var(--wb-accent-color-light);
-    color: var(--wb-text-color);
   }
 
   /* sidebars: islands holding the active view */
@@ -500,24 +480,10 @@
   }
 
   .strip-btn {
-    display: flex;
     flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
     width: 26px;
     height: 26px;
-    border-radius: 5px;
-    color: var(--wb-accent-text-color);
     font-size: 16px;
-  }
-
-  button.strip-btn:hover {
-    color: var(--wb-text-color);
-  }
-
-  .strip-btn.on {
-    background: var(--wb-accent-color-light);
-    color: var(--wb-text-color);
   }
 
   .pane-body {
@@ -606,11 +572,18 @@
     color: var(--wb-text-color);
   }
 
+  /* the tab's title button: a bare button that takes the tab's color */
   .tab-main {
     display: flex;
     align-items: center;
     gap: 6px;
     min-width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
   }
 
   .tab-icon,
@@ -621,20 +594,18 @@
     font-size: 14px;
   }
 
+  /* the close × and the tab tools are icon buttons; a 20px square keeps the × circle round */
+  .tab-x,
+  .tab-tool {
+    width: 20px;
+    height: 20px;
+  }
+
   .tab-title {
     overflow: hidden;
     font-size: 0.78rem;
     white-space: nowrap;
     text-overflow: ellipsis;
-  }
-
-  button.tab-x {
-    opacity: 0.6;
-  }
-
-  .tab-tool {
-    padding: 0 6px;
-    color: var(--wb-accent-text-color);
   }
 
   .graph-loading {

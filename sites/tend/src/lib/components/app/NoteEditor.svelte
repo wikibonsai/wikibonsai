@@ -166,15 +166,15 @@
 <div class="editor" class:zen>
   {#if chrome && !zen}
     <div class="editor-toolbar">
-      <span class="nav-btn demo-off" aria-disabled="true" title="Back (not in this demo)">{@html APP_ICONS.back}</span>
-      <span class="nav-btn demo-off" aria-disabled="true" title="Forward (not in this demo)">{@html APP_ICONS.forward}</span>
+      <span class="icon-btn nav-btn demo-off" aria-disabled="true" title="Back (not in this demo)">{@html APP_ICONS.back}</span>
+      <span class="icon-btn nav-btn demo-off" aria-disabled="true" title="Forward (not in this demo)">{@html APP_ICONS.forward}</span>
       <span class="toolbar-gap"></span>
       <div class="mode-toggle" role="group" aria-label="editor mode">
         {#each MODES as m (m.id)}
           {#if interactive}
-            <button class="toolbar-btn" class:mode-active={mode === m.id} title={m.id} aria-label={m.id} aria-pressed={mode === m.id} on:click={() => (mode = m.id)}>{@html APP_ICONS[m.icon]}</button>
+            <button class="icon-btn toolbar-btn" class:mode-active={mode === m.id} title={m.id} aria-label={m.id} aria-pressed={mode === m.id} on:click={() => (mode = m.id)}>{@html APP_ICONS[m.icon]}</button>
           {:else}
-            <span class="toolbar-btn" class:mode-active={mode === m.id} class:demo-off={mode !== m.id} aria-disabled="true" title={m.id}>{@html APP_ICONS[m.icon]}</span>
+            <span class="icon-btn toolbar-btn" class:mode-active={mode === m.id} class:demo-off={mode !== m.id} aria-disabled="true" title={m.id}>{@html APP_ICONS[m.icon]}</span>
           {/if}
         {/each}
       </div>
@@ -191,7 +191,7 @@
     {/if}
     <div class="zen-toolbar mode-toggle">
       {#each MODES as m (m.id)}
-        <span class="toolbar-btn" class:mode-active={mode === m.id} class:demo-off={mode !== m.id} aria-disabled="true" title={m.id}>{@html APP_ICONS[m.icon]}</span>
+        <span class="icon-btn toolbar-btn" class:mode-active={mode === m.id} class:demo-off={mode !== m.id} aria-disabled="true" title={m.id}>{@html APP_ICONS[m.icon]}</span>
       {/each}
     </div>
   {/if}
@@ -256,13 +256,10 @@
     background-color: var(--wb-editor-banner-bg);
   }
 
-  .nav-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .editor .nav-btn {
     width: 20px;
     height: 20px;
-    color: var(--wb-accent-text-color);
+    border-radius: 3px;
     font-size: 14px;
   }
 
@@ -276,27 +273,15 @@
     gap: 1px;
   }
 
-  .toolbar-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  /* the editor's toolbar icons keep the app's tighter 3px corner (tools/editor/Editor.svelte) */
+  .editor .toolbar-btn {
     width: 22px;
     height: 22px;
-    padding: 0;
-    border: none;
     border-radius: 3px;
-    background: none;
-    color: var(--wb-accent-text-color);
     font-size: 14px;
-    cursor: pointer;
   }
 
-  span.toolbar-btn {
-    cursor: default;
-  }
-
-  .toolbar-btn.mode-active,
-  button.toolbar-btn:hover {
+  .editor .toolbar-btn.mode-active {
     background-color: var(--wb-accent-color-light);
     color: var(--wb-text-color);
   }

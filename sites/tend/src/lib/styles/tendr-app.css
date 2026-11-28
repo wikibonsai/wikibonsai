@@ -144,3 +144,37 @@
   opacity: 0.35;
   cursor: default;
 }
+
+/* icon buttons (tendr-app styles/app.css .icon-btn): a quiet square glyph that fills
+   with the accent on hover or while on. skin only; each component sets its own size. */
+.tendr-app .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--wb-accent-text-color);
+  cursor: pointer;
+}
+
+.tendr-app .icon-btn:hover,
+.tendr-app .icon-btn.on {
+  background-color: var(--wb-accent-color-light);
+  color: var(--wb-text-color);
+}
+
+/* a close × is a round icon button: the same accent fill in a circle, so its box
+   must be square */
+.tendr-app .icon-btn.close-x {
+  border-radius: 50%;
+}
+
+/* disabled icons keep their resting look under the pointer */
+.tendr-app .icon-btn:disabled,
+.tendr-app .icon-btn.demo-off {
+  background: transparent;
+  color: var(--wb-accent-text-color);
+  cursor: default;
+}
