@@ -178,15 +178,40 @@
     }
     linkHref={URL_BEDROCK}
     linkLabel="Design">
-    <p class="prose">
-      Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
-      WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
-      And, as a whole, it's somewhat opinionated.
-      But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
-      Yet each piece builds toward a synthesized unity that works in harmony together.
-      Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
-      <a href={URL_PHILOSOPHY}>Philosophy<span aria-hidden="true"> →</span></a>
-    </p>
+    <div class="bedrock">
+      <p class="prose">
+        Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
+        WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
+        And, as a whole, it's somewhat opinionated.
+        But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
+        Yet each piece builds toward a synthesized unity that works in harmony together.
+        Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
+        <a href={URL_PHILOSOPHY}>Philosophy<span aria-hidden="true"> →</span></a>
+      </p>
+      <figure class="paper">
+        <div class="paper-stack" aria-label="three printed notes">
+          <pre class="paper-sheet sheet-1"><span class="sheet-name">i.root.md</span>
+- [[root]]
+  - [[connecting]]
+  - [[pruning]]</pre>
+          <pre class="paper-sheet sheet-2"><span class="sheet-name">pruning.md</span>
+<span class="ink-attr">: type :: [[technique]]</span>
+# Pruning
+
+Cut back growth to shape the [[tree]].</pre>
+          <pre class="paper-sheet sheet-3"><span class="sheet-name">connecting.md</span>
+<span class="ink-attr">: type :: [[technique]]</span>
+# Connecting
+
+Link notes across the [[tree]].
+Pairs with [[pruning]].</pre>
+        </div>
+        <figcaption class="paper-caption">
+          <strong>Print it, and it still works.</strong>
+          On paper, the links still name their notes, the attributes still read as plain lines, and the index lists still lay out the tree.
+        </figcaption>
+      </figure>
+    </div>
   </LandingSection>
 
   <!-- final call to action -->
@@ -353,6 +378,87 @@
     margin-bottom: 0;
   }
 
+  /* bedrock: the prose beside a printed note */
+
+  .bedrock {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .paper {
+    margin: 0;
+    max-width: 26rem;
+    justify-self: center;
+  }
+
+  /* index cards (5:3), loosely piled, each a little turned */
+  .paper-stack {
+    --card: min(15rem, 78vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0;
+  }
+
+  .paper-sheet {
+    box-sizing: border-box;
+    width: var(--card);
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.25rem;
+    background: var(--surface-card-strong);
+    box-shadow: 0 10px 30px var(--shadow-accent-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--text-color);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .sheet-1 {
+    transform: translateX(-2.5rem) rotate(-4deg);
+  }
+
+  .sheet-2 {
+    margin-top: -1.5rem;
+    transform: translateX(2.5rem) rotate(3deg);
+  }
+
+  .sheet-3 {
+    margin-top: -1.5rem;
+    transform: rotate(-1deg);
+  }
+
+  .sheet-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--link-color);
+  }
+
+  .ink-attr {
+    color: var(--accent-text-color);
+  }
+
+  .paper-caption {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--accent-text-color);
+  }
+
+  .paper-caption strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+    color: var(--text-color);
+  }
+
   /* final call to action */
 
   .final {
@@ -413,6 +519,16 @@
   }
 
   @media (min-width: 1024px) {
+    .bedrock {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 3rem;
+    }
+
+    /* the sheet rises into the empty space beside the section's lede */
+    .paper {
+      margin-top: -8rem;
+    }
+
     .intro {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
