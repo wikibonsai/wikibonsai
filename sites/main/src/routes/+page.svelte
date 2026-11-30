@@ -10,6 +10,7 @@
   import type { CtaButton } from '$lib/components/landing/CtaRow.svelte';
   import LinkCard from '$lib/components/landing/LinkCard.svelte';
   import LandingSection from '$lib/components/landing/LandingSection.svelte';
+  import LandingSubsection from '$lib/components/landing/LandingSubsection.svelte';
   import PromptBlock from '$lib/components/landing/PromptBlock.svelte';
   import FunnelGraph from '$lib/components/landing/FunnelGraph.svelte';
   import SyntaxNote from '$lib/components/landing/SyntaxNote.svelte';
@@ -133,35 +134,34 @@
         So point your agent to these packages and reuse them instead of re-inventing the wheel.
       </p>
     </svelte:fragment>
-    <svelte:fragment slot="side">
-      <h3 class="subhead">Prompt</h3>
-      <p class="subhead-lede">Paste this into your agent when you start.</p>
-      <div class="sub-body">
-        <PromptBlock lines={MAKE_IT_PROMPT} />
+    <LandingSubsection slot="side" title="Prompt">
+      <svelte:fragment slot="lede">Paste this into your agent when you start.</svelte:fragment>
+      <PromptBlock lines={MAKE_IT_PROMPT} />
+    </LandingSubsection>
+    <LandingSubsection title="Core packages">
+      <svelte:fragment slot="lede">The engine and its parts. Depend on the whole engine or only the parts you need.</svelte:fragment>
+      <div class="grid">
+        <LinkCard title={MAKE_IT_ENGINE.title} href={MAKE_IT_ENGINE.href} summary={MAKE_IT_ENGINE.summary} links={MAKE_IT_ENGINE.links} mono={true} />
+        <div class="grid grid-3">
+          {#each MAKE_IT_PARTS as pkg}
+            <LinkCard title={pkg.title} href={pkg.href} summary={pkg.summary} links={pkg.links} mono={true} />
+          {/each}
+        </div>
+        <LinkCard title={MAKE_IT_GRAPHS.title} href={MAKE_IT_GRAPHS.href} summary={MAKE_IT_GRAPHS.summary} links={MAKE_IT_GRAPHS.links} mono={true} />
       </div>
-    </svelte:fragment>
-    <h3 class="subhead">Core packages</h3>
-    <p class="subhead-lede">The engine and its parts. Depend on the whole engine or only the parts you need.</p>
-    <div class="grid sub-body">
-      <LinkCard title={MAKE_IT_ENGINE.title} href={MAKE_IT_ENGINE.href} summary={MAKE_IT_ENGINE.summary} links={MAKE_IT_ENGINE.links} mono={true} />
+    </LandingSubsection>
+    <LandingSubsection title="Parser packages">
+      <svelte:fragment slot="lede">
+        Underneath the core packages, the parsing is its own layer.
+        If your app already renders markdown, add the syntax to the stack you ship.
+        Each library is a small TypeScript module. Take one primitive or all three.
+      </svelte:fragment>
       <div class="grid grid-3">
-        {#each MAKE_IT_PARTS as pkg}
-          <LinkCard title={pkg.title} href={pkg.href} summary={pkg.summary} links={pkg.links} mono={true} />
+        {#each HOSTS as host}
+          <LinkCard title={host.host} href={host.repos[0].href} summary={host.summary} links={host.repos} />
         {/each}
       </div>
-      <LinkCard title={MAKE_IT_GRAPHS.title} href={MAKE_IT_GRAPHS.href} summary={MAKE_IT_GRAPHS.summary} links={MAKE_IT_GRAPHS.links} mono={true} />
-    </div>
-    <h3 class="subhead">Parser packages</h3>
-    <p class="subhead-lede">
-      Underneath the core packages, the parsing is its own layer.
-      If your app already renders markdown, add the syntax to the stack you ship.
-      Each library is a small TypeScript module. Take one primitive or all three.
-    </p>
-    <div class="grid grid-3 sub-body">
-      {#each HOSTS as host}
-        <LinkCard title={host.host} href={host.repos[0].href} summary={host.summary} links={host.repos} />
-      {/each}
-    </div>
+    </LandingSubsection>
   </LandingSection>
 
   <!-- open source close -->
@@ -315,8 +315,7 @@ Pairs with [[pruning]].</pre>
   }
 
   .aside,
-  .prose,
-  .subhead-lede {
+  .prose {
     margin: 1.5rem 0 0;
     max-width: 46rem;
     font-size: 1rem;
@@ -333,37 +332,19 @@ Pairs with [[pruning]].</pre>
   }
 
   .aside a,
-  .prose a,
-  .subhead-lede a {
+  .prose a {
     color: var(--link-color);
     white-space: nowrap;
   }
 
   .aside a:hover,
-  .prose a:hover,
-  .subhead-lede a:hover {
+  .prose a:hover {
     color: var(--hover-color);
-  }
-
-  .subhead {
-    margin: 2.5rem 0 0;
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text-color);
-  }
-
-  .subhead-lede {
-    margin-top: 0.5rem;
   }
 
   /* make it */
 
   .why {
-    margin-top: 1rem;
-  }
-
-  .sub-body {
     margin-top: 1rem;
   }
 
