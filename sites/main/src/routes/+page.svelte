@@ -331,14 +331,12 @@ Pairs with [[pruning]].</pre>
     font-size: 0.9em;
   }
 
-  .aside a,
-  .prose a {
+  .aside a {
     color: var(--link-color);
     white-space: nowrap;
   }
 
-  .aside a:hover,
-  .prose a:hover {
+  .aside a:hover {
     color: var(--hover-color);
   }
 
@@ -484,16 +482,10 @@ Pairs with [[pruning]].</pre>
     color: var(--text-color);
   }
 
-
-
-
-
   @media (min-width: 640px) {
     .grid-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-
   }
 
   @media (min-width: 768px) {
