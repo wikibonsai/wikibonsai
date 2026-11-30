@@ -234,6 +234,50 @@
     </div>
   </section>
 
+  <!-- no ai inside -->
+  <section class="band slim statement">
+    <div class="wrap narrow">
+      <h2 class="center">No AI Inside…</h2>
+      <p class="lede">
+        tendr is traditional, deterministic software. The same command on the same notes gives the same result, every time.
+        Your agent brings the intelligence. tendr keeps the knowledge consistent.
+      </p>
+    </div>
+    <div class="wrap determinism">
+      <DeterminismDiagram kind="inference"></DeterminismDiagram>
+      <DeterminismDiagram kind="tendr"></DeterminismDiagram>
+    </div>
+  </section>
+
+  <!-- open source -->
+  <section class="band slim statement open">
+    <div class="wrap narrow">
+      <h2 class="center">Open All the Way Down</h2>
+      <p class="lede">
+        Many WikiBonsai projects are open source, from apps to parsers to syntax specs.
+        The tools are open, so you can see exactly what goes into the ground.
+      </p>
+      {#if LICENSE_NAME}<p class="footnote">Licensed under {LICENSE_NAME}.</p>{/if}
+      <p class="open-links"><a class="github" href={URL_GITHUB_ORG}>GitHub →</a></p>
+    </div>
+    <!-- a stem grows from the open ground down into the close's garden -->
+    <div class="sprout" aria-hidden="true">
+      <span class="stem"></span>
+      <p class="scribble">now grow your own</p>
+    </div>
+  </section>
+
+  <!-- close -->
+  <section class="band close">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap close-inner">
+      <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
+      <h2>Plant a Garden</h2>
+      <p class="lede close-lede">Make a folder. Write a note. Link it to the next one.</p>
+      <DownloadButton></DownloadButton>
+    </div>
+  </section>
+
   <!-- cli -->
   <section id="cli" class="band cli-band">
     <div class="wrap">
@@ -252,18 +296,22 @@
     </div>
   </section>
 
-  <!-- no ai inside -->
-  <section class="band slim statement tint">
-    <div class="wrap narrow">
-      <h2 class="center">No AI Inside…</h2>
-      <p class="lede">
-        tendr is traditional, deterministic software. The same command on the same notes gives the same result, every time.
-        Your agent brings the intelligence. tendr keeps the knowledge consistent.
-      </p>
-    </div>
-    <div class="wrap determinism">
-      <DeterminismDiagram kind="inference"></DeterminismDiagram>
-      <DeterminismDiagram kind="tendr"></DeterminismDiagram>
+  <!-- vscode -->
+  <section id="devs" class="band tint slim">
+    <div class="wrap vscode">
+      <div class="vscode-shot">
+        <Shot alt="vscode-tendr" src="/img/demo-vscode-tendr.png"></Shot>
+      </div>
+      <div>
+        <p class="kicker">vscode-tendr</p>
+        <h2>An IDE Extension</h2>
+        <p>
+          Unlock WikiBonsai from your IDE.
+          Follow wikirefs, walk the semantic tree, and see the graph right beside your code,
+          so your notes and your projects grow in the same place.
+        </p>
+        <p><a href={URL_VSCODE_PLUGIN}>vscode-tendr on the Marketplace →</a></p>
+      </div>
     </div>
   </section>
 
@@ -296,53 +344,6 @@
     </div>
   </section>
 
-  <!-- vscode -->
-  <section id="devs" class="band tint slim">
-    <div class="wrap vscode">
-      <div class="vscode-shot">
-        <Shot alt="vscode-tendr" src="/img/demo-vscode-tendr.png"></Shot>
-      </div>
-      <div>
-        <p class="kicker">vscode-tendr</p>
-        <h2>An IDE Extension</h2>
-        <p>
-          Unlock WikiBonsai from your IDE.
-          Follow wikirefs, walk the semantic tree, and see the graph right beside your code,
-          so your notes and your projects grow in the same place.
-        </p>
-        <p><a href={URL_VSCODE_PLUGIN}>vscode-tendr on the Marketplace →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- open source -->
-  <section class="band slim statement open">
-    <div class="wrap narrow">
-      <h2 class="center">Open All the Way Down</h2>
-      <p class="lede">
-        Many WikiBonsai projects are open source, from apps to parsers to syntax specs.
-        The tools are open, so you can see exactly what goes into the ground.
-      </p>
-      {#if LICENSE_NAME}<p class="footnote">Licensed under {LICENSE_NAME}.</p>{/if}
-      <p class="open-links"><a class="github" href={URL_GITHUB_ORG}>GitHub →</a></p>
-    </div>
-    <!-- a stem grows from the open ground down into the close's garden -->
-    <div class="sprout" aria-hidden="true">
-      <span class="stem"></span>
-      <p class="scribble">now grow your own</p>
-    </div>
-  </section>
-
-  <!-- close -->
-  <section class="band close">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="wrap close-inner">
-      <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
-      <h2>Plant a Garden</h2>
-      <p class="lede close-lede">Make a folder. Write a note. Link it to the next one.</p>
-      <DownloadButton></DownloadButton>
-    </div>
-  </section>
 </main>
 
 <SiteFooter logoHref={URL_ROOT}></SiteFooter>
@@ -892,6 +893,7 @@
 
   .band.open {
     padding-bottom: 0;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .sprout {
