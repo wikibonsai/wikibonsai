@@ -122,7 +122,7 @@
           You might want to make your own app. That's great!
           But you probably don't want to sweat the details or spend the tokens on things like file operations, parsing, or
           <span class="quip">
-            <a href={URL_TWO_HARD} aria-describedby="quip-karlton">cache invalidation</a><span id="quip-karlton" class="quip-pop" role="tooltip">There are only two hard things in Computer Science: cache invalidation and naming things.<br />~ Phil Karlton</span></span>.
+            <a href={URL_TWO_HARD} target="_blank" rel="noopener noreferrer" aria-describedby="quip-karlton">cache invalidation</a><span id="quip-karlton" class="quip-pop" role="tooltip">There are only two hard things in Computer Science: cache invalidation and naming things.<br />~ Phil Karlton</span></span>.
         </p>
         <p class="prose why">
           For example, you probably want <code>[[wikilinks]]</code> to just work:
