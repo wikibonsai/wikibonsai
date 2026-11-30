@@ -107,7 +107,7 @@
     </p>
     <div class="grid grid-3">
       {#each USE_IT as tool}
-        <LinkCard title={tool.title} href={tool.href} summary={tool.summary} links={tool.links} />
+        <LinkCard {...tool} />
       {/each}
     </div>
   </LandingSection>
@@ -141,13 +141,13 @@
     <LandingSubsection title="Core packages">
       <svelte:fragment slot="lede">The engine and its parts. Depend on the whole engine or only the parts you need.</svelte:fragment>
       <div class="grid">
-        <LinkCard title={MAKE_IT_ENGINE.title} href={MAKE_IT_ENGINE.href} summary={MAKE_IT_ENGINE.summary} links={MAKE_IT_ENGINE.links} mono={true} />
+        <LinkCard {...MAKE_IT_ENGINE} mono={true} />
         <div class="grid grid-3">
           {#each MAKE_IT_PARTS as pkg}
-            <LinkCard title={pkg.title} href={pkg.href} summary={pkg.summary} links={pkg.links} mono={true} />
+            <LinkCard {...pkg} mono={true} />
           {/each}
         </div>
-        <LinkCard title={MAKE_IT_GRAPHS.title} href={MAKE_IT_GRAPHS.href} summary={MAKE_IT_GRAPHS.summary} links={MAKE_IT_GRAPHS.links} mono={true} />
+        <LinkCard {...MAKE_IT_GRAPHS} mono={true} />
       </div>
     </LandingSubsection>
     <LandingSubsection title="Parser packages">
