@@ -60,9 +60,9 @@
         <a href={URL_DOCS_PHIL_GYM}>A structured knowledge layer in plain text</a>
       </p>
       <p class="hero-description">
-        Cultivate knowledge that is truly yours.
-        <br />
         Tend your thoughts in a medium that mirrors the mind.
+        <br />
+        Cultivate knowledge that is truly yours.
       </p>
     </div>
   </section>
