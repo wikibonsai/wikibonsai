@@ -98,7 +98,7 @@
   <!-- use it -->
   <LandingSection
     id="use-it"
-    kicker="For note-takers"
+    kicker="For App Users"
     title="Use It">
     <p class="lede" slot="lede">
       Tend a garden in the editor you already like.
@@ -166,15 +166,19 @@
     title="Build on Bedrock">
     <svelte:fragment slot="lede">
       <p class="lede">
-        The goal is a knowledge layer that travels freely between open source tools, people, and agents, built on the bedrock of shared standards.
+        The goal is a knowledge layer that travels freely between tools, people, and agents, built on the bedrock of shared standards.
       </p>
       <p class="prose">
         Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
-        WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
-        And, as a whole, it's somewhat opinionated.
-        But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
-        Yet each piece builds toward a synthesized unity that works in harmony together.
-        Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
+        WikiBonsai formalizes syntaxes and workflows that have already begun to grow:
+        <code>[[wikilinks]]</code> have become a de facto standard.
+        <code>:attributes::</code> are sprinkled across implementations in various forms.
+        And many different kinds of hierarchy exist, but no one agrees on the specific syntax or structure.
+      </p>
+      <p class="prose why">
+        So each piece is its own module in the Unix spirit: It does one job and works on its own.
+        Yet the pieces build toward a synthesized unity that works in harmony.
+        Take <code>[[wikirefs]]</code> by itself or grow the whole garden.
       </p>
     </svelte:fragment>
     <figure class="paper" slot="side">

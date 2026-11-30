@@ -197,7 +197,7 @@ export const MAKE_IT_PROMPT: PromptLine[] = [
 const pkg = (name: string, summary: string): ToolEntry => ({ title: name, summary, href: repo(name), links: [{ label: name, href: repo(name) }] });
 
 /** the whole engine, shown wide above its parts */
-export const MAKE_IT_ENGINE: ToolEntry = pkg('synth-core', 'The whole engine in one import. References stay intact through CRUD operations, over the file adapters your app supplies. It is built from the parts below, and each one also works alone.');
+export const MAKE_IT_ENGINE: ToolEntry = pkg('synth-core', 'The whole engine in one import. References stay intact through CRUD operations (optionally) over the file adapters your app supplies. It is built from the parts below and each one also works alone.');
 
 /** a group of the engine's parts: one card, one pill per package */
 const group = (title: string, names: string[], summary: string): ToolEntry => ({
@@ -240,7 +240,7 @@ export const HOSTS: HostGroup[] = [
   },
   {
     host: 'Standalone parsing',
-    summary: 'Scan, parse, and edit each primitive. Framework-free TypeScript, with a spec of test cases behind wikirefs and caml.',
+    summary: 'Scan, parse, and edit each primitive. Framework-free TypeScript, with a spec of test cases behind each.',
     repos: [
       { label: 'wikirefs', href: repo('wikirefs') },
       { label: 'caml', href: repo('caml') },
