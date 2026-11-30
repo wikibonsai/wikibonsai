@@ -27,6 +27,7 @@
     URL_MODULAR,
     URL_PHILOSOPHY,
     URL_SYNTAX,
+    URL_HYBRID,
     URL_TREE_SITE,
     repo,
     spec,
@@ -76,7 +77,8 @@
     ledeLead="Solution:"
     lede={
         'Formalize syntax standards in markdown that can build a graph. '
-      + 'Each primitive is legible without any tool, is small enough to specify, and has a library that parses and edits it.'
+      + 'The primitives below supply its links, attributes, and hierarchy, each in plain text. '
+      + 'The result is light, legible, editable, and checkable.'
     }
     linkHref={URL_SYNTAX}
     linkLabel="Terms">
@@ -93,7 +95,8 @@
       {/each}
     </div>
     <p class="aside">
-      A graph is built from data. This one is drawn from the links, attributes, and tree above.
+      WikiBonsai-style markdown unlocks graph-building from plain text.
+      And the graph's shape is engineered to remain true to how knowledge and learning actually <a href={URL_HYBRID}>work</a>.
       <a href={URL_TREE_SITE}>Explore the tree<span aria-hidden="true"> →</span></a>
     </p>
     <FunnelGraph />
