@@ -8,6 +8,7 @@
   // (WikiBonsaiGraph): --graph-root/-mid/-deep/-loose, else the site tokens.
   import { onMount } from 'svelte';
   import {
+    forceCollide,
     forceLink,
     forceManyBody,
     forceSimulation,
@@ -43,6 +44,7 @@
   let showTree: boolean = true;
   let showWeb: boolean = true;
   let redraw: () => void = () => {};
+  let setMode: (m: 'tree' | 'web' | 'hybrid', tree: boolean, web: boolean) => void = () => {};
 
   // mulberry32: a small seeded generator
   function seeded(seed: number): () => number {
@@ -144,6 +146,81 @@
     return t < 0.5 ? mix(palette.root, palette.mid, t * 2) : mix(palette.mid, palette.deep, (t - 0.5) * 2);
   }
 
+  // the toggles pick the layout, as treehouze's graph kinds do: tree alone is
+  // the layered tree, web alone is the clustered web, both is the hybrid funnel
+  type Mode = 'tree' | 'web' | 'hybrid';
+  type Positions = Map<string, [number, number]>;
+
+  const MODE_TITLE: Record<Mode, string> = { tree: 'tree graph', web: 'web graph', hybrid: 'hybrid graph' };
+  // a morph runs in two beats: the links that change fade in or out where the
+  // nodes stand, then the nodes move. Toward more hierarchy the graph grows,
+  // root first and then each depth; toward less it falls, crumbling and landing
+  const LINK_MS: number = 500;
+  const MOVE_MS: number = 1300;
+  // how much of the move the last nodes wait before they start
+  const MOVE_STAGGER: number = 0.35;
+  const HIERARCHY: Record<Mode, number> = { web: 0, hybrid: 1, tree: 2 };
+
+  function modeOf(tree: boolean, web: boolean, current: Mode): Mode {
+    if (tree && web) return 'hybrid';
+    if (tree) return 'tree';
+    if (web) return 'web';
+    // nothing shown: the nodes stay where they are
+    return current;
+  }
+
+  let mode: Mode = 'hybrid';
+
+  const nodeId = (e: string | FunnelNode): string => (typeof e === 'object' ? e.id : e);
+  const easeInOut = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // springs a little past the end and settles back, like a shoot straightening
+  const easeOutBack = (t: number): number => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+  // drops with gravity and bounces as it lands
+  function easeOutBounce(t: number): number {
+    const n: number = 7.5625;
+    const d: number = 2.75;
+    if (t < 1 / d) return n * t * t;
+    if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+    if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+    return n * (t -= 2.625 / d) * t + 0.984375;
+  }
+
+  /** runs a stopped simulation until it would have cooled on its own */
+  function settle(sim: Simulation<FunnelNode, FunnelLink>): void {
+    sim.stop();
+    const ticks: number = Math.ceil(Math.log(sim.alphaMin()) / Math.log(1 - sim.alphaDecay()));
+    for (let i: number = 0; i < ticks; i++) sim.tick();
+  }
+
+  /** copies the nodes and links so a layout can run without moving the live ones */
+  function cloneGraph(nodes: FunnelNode[], links: FunnelLink[]): { nodes: FunnelNode[]; links: FunnelLink[] } {
+    return {
+      nodes: nodes.map((n: FunnelNode): FunnelNode => ({ ...n, vx: 0, vy: 0, fx: null, fy: null })),
+      links: links.map((l: FunnelLink): FunnelLink => ({ source: nodeId(l.source), target: nodeId(l.target), type: l.type })),
+    };
+  }
+
+  function positionsOf(nodes: FunnelNode[]): Positions {
+    return new Map(nodes.map((n: FunnelNode): [string, [number, number]] => [n.id, [n.x ?? 0, n.y ?? 0]]));
+  }
+
+  /** centers positions in the box; grow lets a small layout scale up to fill it */
+  function fit(pos: Positions, grow: boolean): Positions {
+    const pad: number = 24;
+    let minX: number = Infinity, maxX: number = -Infinity, minY: number = Infinity, maxY: number = -Infinity;
+    for (const [x, y] of pos.values()) {
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    const fitScale: number = Math.min((VW - 2 * pad) / Math.max(maxX - minX, 1), (VH - 2 * pad) / Math.max(maxY - minY, 1));
+    const s: number = grow ? fitScale : Math.min(1, fitScale);
+    const cx: number = (minX + maxX) / 2;
+    const cy: number = (minY + maxY) / 2;
+    const out: Positions = new Map();
+    for (const [id, [x, y]] of pos) out.set(id, [VW / 2 + (x - cx) * s, VH / 2 + (y - cy) * s]);
+    return out;
+  }
+
   onMount((): (() => void) => {
     const ctx: CanvasRenderingContext2D | null = canvas.getContext('2d');
     if (!ctx) throw new Error('FunnelGraph: no 2d canvas context');
@@ -157,12 +234,18 @@
     const W: number = VW;
     const H: number = VH;
     const band: number = H / (MAX_DEPTH + 4);
+    const reduceMotion: boolean = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /** screen px per layout unit */
     let scale: number = 1;
     let hovered: FunnelNode | null = null;
     let lit: Set<string> = new Set();
     let litLinks: Set<FunnelLink> = new Set();
     let dragged: FunnelNode | null = null;
+    // link visibility by type, eased during a morph so links fade rather than pop
+    let treeAlpha: number = 1;
+    let webAlpha: number = 1;
+    let morphFrame: number = 0;
+    const layouts: Map<Mode, Positions> = new Map();
 
     const halfWidth = (depth: number): number => 10 + (W * 0.42 - 10) * Math.pow(depth / MAX_DEPTH, 1.0);
 
@@ -177,10 +260,133 @@
     }
     resize();
 
-    for (const n of nodes) {
-      const parent: FunnelNode | undefined = n.treeParent ? byId.get(n.treeParent) : undefined;
-      n.x = parent ? (parent.x ?? W / 2) + (Math.random() - 0.5) * 30 : W / 2 + (n.treeDepth > 0 ? (Math.random() - 0.5) * halfWidth(n.treeDepth) * 1.5 : 0);
-      n.y = (n.treeDepth + 1) * band;
+    function seedFunnel(graph: FunnelNode[], rand: () => number): void {
+      const ids: Map<string, FunnelNode> = new Map(graph.map((n: FunnelNode): [string, FunnelNode] => [n.id, n]));
+      for (const n of graph) {
+        const parent: FunnelNode | undefined = n.treeParent ? ids.get(n.treeParent) : undefined;
+        n.x = parent ? (parent.x ?? W / 2) + (rand() - 0.5) * 30 : W / 2 + (n.treeDepth > 0 ? (rand() - 0.5) * halfWidth(n.treeDepth) * 1.5 : 0);
+        n.y = (n.treeDepth + 1) * band;
+      }
+    }
+
+    // hybrid: the tree held in a funnel by depth, web links pulling gently across it
+    function hybridSim(graph: FunnelNode[], graphLinks: FunnelLink[]): Simulation<FunnelNode, FunnelLink> {
+      return forceSimulation<FunnelNode>(graph)
+        .force('link', forceLink<FunnelNode, FunnelLink>(graphLinks).id((d: FunnelNode): string => d.id)
+          .distance((l: FunnelLink): number => (l.type === 'tree' ? band * 0.7 : band * 1.5))
+          .strength((l: FunnelLink): number => (l.type === 'tree' ? 0.7 : 0.15)))
+        .force('charge', forceManyBody<FunnelNode>().strength(-25))
+        .force('x', forceX<FunnelNode>(W / 2).strength(0.03))
+        .force('y', forceY<FunnelNode>((d: FunnelNode): number => (d.treeDepth + 1) * band).strength(0.85))
+        .force('funnel', (alpha: number): void => {
+          for (const n of graph) {
+            const hw: number = halfWidth(n.treeDepth);
+            const dx: number = (n.x ?? 0) - W / 2;
+            if (Math.abs(dx) > hw) n.vx = (n.vx ?? 0) - (dx - Math.sign(dx) * hw) * 0.15 * alpha;
+          }
+        })
+        .alphaDecay(0.02)
+        .velocityDecay(0.3);
+    }
+
+    // tree: one row per depth with a little sibling jitter, everything outside
+    // the tree parked on a row below the leaves (treehouze's treeLayout)
+    function treeLayout(): Positions {
+      const graph: { nodes: FunnelNode[]; links: FunnelLink[] } = cloneGraph(nodes, links);
+      seedFunnel(graph.nodes, seeded(11));
+      const siblings: Map<string, string[]> = new Map();
+      for (const n of graph.nodes) {
+        if (n.treeParent) siblings.set(n.treeParent, [...(siblings.get(n.treeParent) ?? []), n.id]);
+      }
+      const jitter: Map<string, number> = new Map();
+      for (const ids of siblings.values()) {
+        if (ids.length <= 1) continue;
+        ids.forEach((id: string, i: number): void => {
+          jitter.set(id, (i % 2 === 0 ? 1 : -1) * (Math.ceil(i / 2) / ids.length) * band * 0.3);
+        });
+      }
+      const parkedRow: number = (MAX_DEPTH + 2) * band;
+      for (const n of graph.nodes) {
+        const inTree: boolean = !n.isOrphan && !n.isIsolate;
+        n.fy = inTree ? (n.treeDepth + 1) * band + (jitter.get(n.id) ?? 0) : parkedRow;
+        n.y = n.fy;
+      }
+      const treeLinks: FunnelLink[] = graph.links.filter((l: FunnelLink): boolean => l.type === 'tree');
+      settle(forceSimulation<FunnelNode>(graph.nodes)
+        .force('link', forceLink<FunnelNode, FunnelLink>(treeLinks).id((d: FunnelNode): string => d.id).distance(band * 0.7))
+        .force('charge', forceManyBody<FunnelNode>().strength(-30))
+        .force('x', forceX<FunnelNode>(W / 2).strength(0.02)));
+      return fit(positionsOf(graph.nodes), false);
+    }
+
+    // web: short stiff links ball each community up, bounded repulsion pushes
+    // the knots apart, and unlinked nodes ring the outside (treehouze's webLayout)
+    function webLayout(): Positions {
+      const graph: { nodes: FunnelNode[]; links: FunnelLink[] } = cloneGraph(nodes, links);
+      const webLinks: FunnelLink[] = graph.links.filter((l: FunnelLink): boolean => l.type === 'web');
+      const rand: () => number = seeded(13);
+      for (const n of graph.nodes) {
+        const a: number = rand() * Math.PI * 2;
+        const r: number = Math.sqrt(rand()) * 300;
+        n.x = Math.cos(a) * r;
+        n.y = Math.sin(a) * r;
+      }
+      const linked: Set<string> = new Set();
+      for (const l of webLinks) { linked.add(nodeId(l.source)); linked.add(nodeId(l.target)); }
+      const grav = (n: FunnelNode): number => (linked.has(n.id) ? 0.0015 : 0);
+      settle(forceSimulation<FunnelNode>(graph.nodes)
+        .force('charge', forceManyBody<FunnelNode>().strength(-170).distanceMax(480).theta(0.9))
+        .force('link', forceLink<FunnelNode, FunnelLink>(webLinks).id((d: FunnelNode): string => d.id).distance(20).strength(0.5))
+        .force('collide', forceCollide<FunnelNode>(9).strength(0.9))
+        .force('x', forceX<FunnelNode>(0).strength(grav))
+        .force('y', forceY<FunnelNode>(0).strength(grav))
+        .force('ring', (alpha: number): void => {
+          let maxR: number = 0;
+          for (const n of graph.nodes) {
+            if (linked.has(n.id)) maxR = Math.max(maxR, Math.hypot(n.x ?? 0, n.y ?? 0));
+          }
+          const ringR: number = Math.max(maxR * 1.12 + 45, 80);
+          const k: number = 0.35 * alpha + 0.04;
+          for (const n of graph.nodes) {
+            if (linked.has(n.id)) continue;
+            const ang: number = Math.atan2(n.y ?? 0, n.x ?? 0);
+            n.vx = (n.vx ?? 0) + (ringR * Math.cos(ang) - (n.x ?? 0)) * k;
+            n.vy = (n.vy ?? 0) + (ringR * Math.sin(ang) - (n.y ?? 0)) * k;
+          }
+        })
+        .velocityDecay(0.4));
+      // small linked pairs drift far from the knot and would shrink the fitted
+      // picture, so the ring sits just past most of the knot and anything beyond
+      // it comes in to the ring's inner edge; unlinked nodes sit on the ring
+      const radii: number[] = graph.nodes
+        .filter((n: FunnelNode): boolean => linked.has(n.id))
+        .map((n: FunnelNode): number => Math.hypot(n.x ?? 0, n.y ?? 0))
+        .sort((a: number, b: number): number => a - b);
+      const knotR: number = radii[Math.floor(radii.length * 0.97)] ?? 0;
+      const ringR: number = knotR * 1.12 + 45;
+      for (const n of graph.nodes) {
+        const r: number = Math.hypot(n.x ?? 0, n.y ?? 0);
+        const to: number = linked.has(n.id) ? Math.min(r, knotR * 1.05) : ringR;
+        if (r === 0 || to === r) continue;
+        n.x = ((n.x ?? 0) / r) * to;
+        n.y = ((n.y ?? 0) / r) * to;
+      }
+      return fit(positionsOf(graph.nodes), true);
+    }
+
+    function hybridLayout(): Positions {
+      const graph: { nodes: FunnelNode[]; links: FunnelLink[] } = cloneGraph(nodes, links);
+      seedFunnel(graph.nodes, seeded(11));
+      settle(hybridSim(graph.nodes, graph.links));
+      return positionsOf(graph.nodes);
+    }
+
+    function layout(m: Mode): Positions {
+      const cached: Positions | undefined = layouts.get(m);
+      if (cached) return cached;
+      const pos: Positions = m === 'tree' ? treeLayout() : m === 'web' ? webLayout() : hybridLayout();
+      layouts.set(m, pos);
+      return pos;
     }
 
     function draw(): void {
@@ -193,7 +399,8 @@
         const s: FunnelNode = l.source as FunnelNode;
         const t: FunnelNode = l.target as FunnelNode;
         const tree: boolean = l.type === 'tree';
-        if ((tree && !showTree) || (!tree && !showWeb)) continue;
+        const shown: number = tree ? treeAlpha : webAlpha;
+        if (shown <= 0) continue;
         const hl: boolean = litLinks.has(l);
         const dim: boolean = hovered !== null && !hl;
         ctx.beginPath();
@@ -201,7 +408,7 @@
           ctx.setLineDash([]);
           ctx.moveTo(s.x ?? 0, s.y ?? 0);
           ctx.lineTo(t.x ?? 0, t.y ?? 0);
-          ctx.strokeStyle = dim ? rgba(palette.loose, 0.1) : rgba(depthRgb(Math.min(s.treeDepth, t.treeDepth)), hl ? 0.9 : 0.4);
+          ctx.strokeStyle = dim ? rgba(palette.loose, 0.1 * shown) : rgba(depthRgb(Math.min(s.treeDepth, t.treeDepth)), (hl ? 0.9 : 0.4) * shown);
           ctx.lineWidth = (hl ? 1.8 : 1) * ink;
         } else {
           const fade: number = Math.max(0.08, 0.45 - Math.abs(s.treeDepth - t.treeDepth) * 0.06);
@@ -210,7 +417,7 @@
           const mx: number = ((s.x ?? 0) + (t.x ?? 0)) / 2 + ((s.y ?? 0) - (t.y ?? 0)) * 0.1;
           const my: number = ((s.y ?? 0) + (t.y ?? 0)) / 2 + ((t.x ?? 0) - (s.x ?? 0)) * 0.1;
           ctx.quadraticCurveTo(mx, my, t.x ?? 0, t.y ?? 0);
-          ctx.strokeStyle = rgba(palette.loose, dim ? 0.05 : hl ? Math.min(fade * 2, 0.85) : fade);
+          ctx.strokeStyle = rgba(palette.loose, (dim ? 0.05 : hl ? Math.min(fade * 2, 0.85) : fade) * shown);
           ctx.lineWidth = (hl ? 1 : 0.6) * ink;
         }
         ctx.stroke();
@@ -246,25 +453,89 @@
         ctx.fill();
       }
     }
-    redraw = (): void => { if (sim.alpha() < 0.05) draw(); };
 
-    const sim: Simulation<FunnelNode, FunnelLink> = forceSimulation<FunnelNode>(nodes)
-      .force('link', forceLink<FunnelNode, FunnelLink>(links).id((d: FunnelNode): string => d.id)
-        .distance((l: FunnelLink): number => (l.type === 'tree' ? band * 0.7 : band * 1.5))
-        .strength((l: FunnelLink): number => (l.type === 'tree' ? 0.7 : 0.15)))
-      .force('charge', forceManyBody<FunnelNode>().strength(-25))
-      .force('x', forceX<FunnelNode>(W / 2).strength(0.03))
-      .force('y', forceY<FunnelNode>((d: FunnelNode): number => (d.treeDepth + 1) * band).strength(0.85))
-      .force('funnel', (alpha: number): void => {
+    // first paint: the hybrid settles live, from the same seed its cached layout uses
+    seedFunnel(nodes, seeded(11));
+    const sim: Simulation<FunnelNode, FunnelLink> = hybridSim(nodes, links).on('tick', draw);
+    redraw = (): void => { if (morphFrame === 0 && sim.alpha() < 0.05) draw(); };
+
+    // after a morph the live forces hold each node to its spot in the layout, so
+    // a dragged node springs back and its visible neighbours follow it a little
+    function holdLayout(pos: Positions, m: Mode): void {
+      const at = (n: FunnelNode): [number, number] => pos.get(n.id) ?? [n.x ?? 0, n.y ?? 0];
+      const span = (l: FunnelLink): number => {
+        const [sx, sy]: [number, number] = at(l.source as FunnelNode);
+        const [tx, ty]: [number, number] = at(l.target as FunnelNode);
+        return Math.hypot(tx - sx, ty - sy);
+      };
+      const held = (l: FunnelLink): boolean => m === 'hybrid' || l.type === m;
+      sim
+        .force('funnel', null)
+        .force('charge', null)
+        .force('x', forceX<FunnelNode>((n: FunnelNode): number => at(n)[0]).strength(0.12))
+        .force('y', forceY<FunnelNode>((n: FunnelNode): number => at(n)[1]).strength(0.12))
+        .force('link', forceLink<FunnelNode, FunnelLink>(links).id((d: FunnelNode): string => d.id)
+          .distance(span)
+          .strength((l: FunnelLink): number => (held(l) ? 0.3 : 0)));
+    }
+
+    // the layout on screen, so a morph knows whether it grows or falls
+    let shown: Mode = 'hybrid';
+    // a fixed shuffle so a fall crumbles in the same order every time
+    const crumble: Map<string, number> = ((): Map<string, number> => {
+      const rand: () => number = seeded(17);
+      return new Map(nodes.map((n: FunnelNode): [string, number] => [n.id, rand()]));
+    })();
+
+    function morph(m: Mode, tree: boolean, web: boolean): void {
+      sim.stop();
+      sim.alpha(0);
+      cancelAnimationFrame(morphFrame);
+      const target: Positions = layout(m);
+      const from: Positions = positionsOf(nodes);
+      const grows: boolean = HIERARCHY[m] > HIERARCHY[shown];
+      const falls: boolean = HIERARCHY[m] < HIERARCHY[shown];
+      shown = m;
+      const fromTree: number = treeAlpha;
+      const fromWeb: number = webAlpha;
+      const toTree: number = tree ? 1 : 0;
+      const toWeb: number = web ? 1 : 0;
+      const linkMs: number = reduceMotion ? 0 : LINK_MS;
+      const moveMs: number = reduceMotion ? 0 : MOVE_MS;
+      const start: number = performance.now();
+      const progress = (elapsed: number, ms: number): number => (ms === 0 ? 1 : Math.min(1, Math.max(0, elapsed / ms)));
+      const step = (now: number): void => {
+        const fade: number = easeInOut(progress(now - start, linkMs));
+        treeAlpha = fromTree + (toTree - fromTree) * fade;
+        webAlpha = fromWeb + (toWeb - fromWeb) * fade;
+        const t: number = progress(now - start - linkMs, moveMs);
         for (const n of nodes) {
-          const hw: number = halfWidth(n.treeDepth);
-          const dx: number = (n.x ?? 0) - W / 2;
-          if (Math.abs(dx) > hw) n.vx = (n.vx ?? 0) - (dx - Math.sign(dx) * hw) * 0.15 * alpha;
+          const [x0, y0]: [number, number] = from.get(n.id) ?? [n.x ?? 0, n.y ?? 0];
+          const [x1, y1]: [number, number] = target.get(n.id) ?? [x0, y0];
+          const order: number = grows
+            ? Math.min(n.treeDepth, MAX_DEPTH + 2) / (MAX_DEPTH + 2)
+            : falls ? (crumble.get(n.id) ?? 0) : 0;
+          const local: number = Math.min(1, Math.max(0, (t - order * MOVE_STAGGER) / (1 - MOVE_STAGGER)));
+          const ex: number = grows ? easeOutBack(local) : easeInOut(local);
+          const ey: number = grows ? easeOutBack(local)
+            : falls && y1 > y0 ? easeOutBounce(local)
+              : easeInOut(local);
+          n.x = x0 + (x1 - x0) * ex;
+          n.y = y0 + (y1 - y0) * ey;
+          n.vx = 0;
+          n.vy = 0;
         }
-      })
-      .alphaDecay(0.02)
-      .velocityDecay(0.3)
-      .on('tick', draw);
+        draw();
+        if (now - start < linkMs + moveMs) {
+          morphFrame = requestAnimationFrame(step);
+          return;
+        }
+        morphFrame = 0;
+        holdLayout(target, m);
+      };
+      morphFrame = requestAnimationFrame(step);
+    }
+    setMode = morph;
 
     function find(mx: number, my: number): FunnelNode | null {
       let best: FunnelNode | null = null;
@@ -304,6 +575,7 @@
       redraw();
     }
     function onDown(e: PointerEvent): void {
+      if (morphFrame !== 0) return;
       const [mx, my]: [number, number] = local(e);
       const n: FunnelNode | null = find(mx, my);
       if (!n) return;
@@ -346,6 +618,8 @@
 
     return (): void => {
       sim.stop();
+      cancelAnimationFrame(morphFrame);
+      setMode = (): void => {};
       ro.disconnect();
       mo.disconnect();
       scheme.removeEventListener('change', retheme);
@@ -360,13 +634,14 @@
   function toggle(which: 'tree' | 'web'): void {
     if (which === 'tree') showTree = !showTree;
     else showWeb = !showWeb;
-    redraw();
+    mode = modeOf(showTree, showWeb, mode);
+    setMode(mode, showTree, showWeb);
   }
 </script>
 
 <figure class="funnel">
   <div class="funnel-bar">
-    <span class="funnel-title">hybrid graph</span>
+    <span class="funnel-title">{MODE_TITLE[mode]}</span>
     <div class="funnel-toggles">
       <button type="button" class="toggle" class:active={showTree} aria-pressed={showTree} on:click={() => toggle('tree')}>Tree</button>
       <button type="button" class="toggle" class:active={showWeb} aria-pressed={showWeb} on:click={() => toggle('web')}>Web</button>
