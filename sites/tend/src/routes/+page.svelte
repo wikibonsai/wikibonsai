@@ -260,11 +260,6 @@
       {#if LICENSE_NAME}<p class="footnote">Licensed under {LICENSE_NAME}.</p>{/if}
       <p class="open-links"><a class="github" href={URL_GITHUB_ORG}>GitHub →</a></p>
     </div>
-    <!-- a stem grows from the open ground down into the close's garden -->
-    <div class="sprout" aria-hidden="true">
-      <span class="stem"></span>
-      <p class="scribble">now grow your own</p>
-    </div>
   </section>
 
   <!-- close -->
@@ -889,44 +884,17 @@
     color: var(--btn-color);
   }
 
-  /* open source flows into the close: no gap between the bands, a stem bridges them */
+  /* open source and the close follow plain bands, so a rule marks where each starts */
 
-  .band.open {
-    padding-bottom: 0;
+  .band.open,
+  .band.close {
     border-top: 1px solid var(--border-subtle);
-  }
-
-  .sprout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 2.5rem;
-  }
-
-  .stem {
-    width: 2px;
-    height: 4.5rem;
-    border-radius: 2px;
-    background: linear-gradient(transparent, var(--btn-color));
-  }
-
-  .sprout .scribble {
-    margin: 0.4rem 0 0;
-    font-size: 1.7rem;
-    transform: rotate(-2deg);
   }
 
   /* close */
 
   .band.close {
-    padding-top: 1.5rem;
     padding-bottom: 4rem;
-  }
-
-  /* the glow fades in from the top, so no seam shows where the stem enters */
-  .close .glow {
-    -webkit-mask-image: linear-gradient(transparent, #000 8rem);
-    mask-image: linear-gradient(transparent, #000 8rem);
   }
 
   .close-lede {
