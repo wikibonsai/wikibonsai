@@ -142,7 +142,7 @@
       </div>
     </div>
     <h3 class="subhead">Core packages</h3>
-    <p class="subhead-lede">The engine and its parts. Take the whole engine, or only the parts you need.</p>
+    <p class="subhead-lede">The engine and its parts. Depend on the whole engine or only the parts you need.</p>
     <div class="grid sub-body">
       <LinkCard title={MAKE_IT_ENGINE.title} href={MAKE_IT_ENGINE.href} summary={MAKE_IT_ENGINE.summary} links={MAKE_IT_ENGINE.links} mono={true} />
       <div class="grid grid-3">
