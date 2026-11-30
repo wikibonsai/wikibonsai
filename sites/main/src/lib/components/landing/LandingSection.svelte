@@ -1,6 +1,8 @@
 <script lang='ts'>
   // a landing section: a small kicker line, the heading, a lede paragraph (with
   // an optional bold lead-in), and the section body in the slot. `id` is the in-page anchor target.
+  // The `side` slot sets a figure beside the text: the heading and body stay
+  // together in one column, centered against it on wide screens.
   export let id: string;
   export let kicker: string = '';
   export let title: string;
@@ -10,7 +12,8 @@
   export let linkLabel: string | undefined = undefined;
 </script>
 
-<section {id} class="landing-section" aria-labelledby={`${id}-title`}>
+<section {id} class="landing-section" class:has-side={$$slots.side} aria-labelledby={`${id}-title`}>
+  <div class="section-text">
   <header class="section-head">
     {#if kicker}
       <p class="kicker">{kicker}</p>
@@ -32,12 +35,35 @@
   <div class="section-body">
     <slot />
   </div>
+  </div>
+  {#if $$slots.side}
+    <div class="section-side">
+      <slot name="side" />
+    </div>
+  {/if}
 </section>
 
 <style>
   .landing-section {
     padding: 2.5rem 0;
     border-top: 1px solid var(--border-subtle);
+  }
+
+  .has-side {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .section-side {
+    justify-self: center;
+  }
+
+  @media (min-width: 1024px) {
+    .has-side {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 3rem;
+      align-items: center;
+    }
   }
 
   .section-head {
