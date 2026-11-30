@@ -19,8 +19,7 @@
     CTAS,
     HOSTS,
     MAKE_IT_ENGINE,
-    MAKE_IT_GRAPHS,
-    MAKE_IT_PARTS,
+    MAKE_IT_GROUPS,
     MAKE_IT_PROMPT,
     PRIMITIVES,
     USE_IT,
@@ -140,11 +139,10 @@
       <div class="grid">
         <LinkCard {...MAKE_IT_ENGINE} mono={true} />
         <div class="grid grid-3">
-          {#each MAKE_IT_PARTS as pkg}
-            <LinkCard {...pkg} mono={true} />
+          {#each MAKE_IT_GROUPS as group}
+            <LinkCard {...group} mono={true} />
           {/each}
         </div>
-        <LinkCard {...MAKE_IT_GRAPHS} mono={true} />
       </div>
     </LandingSubsection>
     <LandingSubsection title="Parser packages">

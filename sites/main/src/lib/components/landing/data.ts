@@ -199,26 +199,26 @@ const pkg = (name: string, summary: string): ToolEntry => ({ title: name, summar
 /** the whole engine, shown wide above its parts */
 export const MAKE_IT_ENGINE: ToolEntry = pkg('synth-core', 'The whole engine in one import. References stay intact through CRUD operations, over the file adapters your app supplies. It is built from the parts below, and each one also works alone.');
 
-/** the engine's parts, in order: config, types, and the index, then read, write, and search */
-export const MAKE_IT_PARTS: ToolEntry[] = [
-  pkg('trug-config', 'Read, validate, and edit config.toml without losing comments, and decide which files belong to a vault.'),
-  pkg('almanac-types', 'Doctypes and attribute types. Resolve a note\'s type from the tree, fill placeholders, and validate attributes.'),
-  pkg('caudex-index', 'An in-memory graph index of links, attributes, and the semantic tree, ready to query.'),
-  pkg('thresh-scan', 'The read side. Turn file contents into structured docs with links, headers, titles, and ids. String in, data out.'),
-  pkg('ripple-sync', 'The write side. Plan the follow-on edits for a rename or a move as a list of edits to apply.'),
-  pkg('forage-search', 'Search: literal, regex, and fuzzy matching, unlinked mentions, and reference snippets.'),
-];
-
-/** the graph views, shown wide below the parts */
-export const MAKE_IT_GRAPHS: ToolEntry = {
-  title: 'graphs',
-  summary: 'Draw what the index holds. treehouze-viz renders the whole garden as one graph in 2D, 3D, or VR. markgraphs draws an interactive tree from a markdown outline and a web from its caml attributes.',
+/** a group of the engine's parts: one card, one pill per package */
+const group = (title: string, names: string[], summary: string): ToolEntry => ({
+  title,
+  summary,
   href: '',
-  links: [
-    { label: 'treehouze-viz', href: repo('treehouze-viz') },
-    { label: 'markgraphs', href: repo('markgraphs') },
-  ],
-};
+  links: names.map((name: string): RepoLink => ({ label: name, href: repo(name) })),
+});
+
+/** the engine's parts by role: what the vault holds, what you do with it, and how you show it */
+export const MAKE_IT_GROUPS: ToolEntry[] = [
+  group('index', ['caudex-index', 'trug-config', 'almanac-types'],
+    'What the vault holds. caudex-index keeps links, attributes, and the semantic tree in an in-memory graph, ready to query. '
+    + 'trug-config reads and edits config.toml without losing comments. almanac-types resolves doctypes and validates attributes.'),
+  group('operations', ['thresh-scan', 'ripple-sync', 'forage-search'],
+    'What you do with it. thresh-scan reads file contents into structured docs. '
+    + 'ripple-sync plans the follow-on edits for a rename or a move. forage-search finds notes by literal, regex, or fuzzy match, along with unlinked mentions.'),
+  group('graphs', ['treehouze-viz', 'markgraphs'],
+    'How you show it. treehouze-viz renders the whole garden as one graph in 2D, 3D, or VR. '
+    + 'markgraphs draws an interactive tree from a markdown outline and a web from its caml attributes.'),
+];
 
 ////
 // support it: libraries and parser plugins by host
