@@ -20,6 +20,17 @@
     tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
+  // glides to the link's in-page target instead of jumping, unless the reader asks for reduced motion
+  function glide(event: MouseEvent): void {
+    const link: HTMLAnchorElement = event.currentTarget as HTMLAnchorElement;
+    const target: HTMLElement | null = document.querySelector(link.hash);
+    if (!target) throw new Error(`glide: no element for ${link.hash}`);
+    event.preventDefault();
+    const reduce: boolean = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    history.pushState(null, '', link.hash);
+  }
+
   // aria tabs keys: arrows move and wrap, home and end jump
   function onTabKey(event: KeyboardEvent): void {
     const last: number = features.length - 1;
@@ -247,6 +258,7 @@
       <DeterminismDiagram kind="inference"></DeterminismDiagram>
       <DeterminismDiagram kind="tendr"></DeterminismDiagram>
     </div>
+    <p class="more"><a href="#agents" on:click={glide}>(but your agent can do tending too) ↓</a></p>
   </section>
 
   <!-- open source -->
@@ -269,6 +281,7 @@
       <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
       <h2>Start Tending</h2>
       <DownloadButton></DownloadButton>
+      <p class="scribble more-below" aria-hidden="true">more ways to tend ↓</p>
     </div>
   </section>
 
@@ -865,6 +878,12 @@
 
   .band.close {
     padding-bottom: 4rem;
+  }
+
+  /* points down to the cli, agent, and ide sections that follow the app */
+  .more-below {
+    margin-top: 2.5rem;
+    transform: rotate(-2deg);
   }
 
   .close-inner {
