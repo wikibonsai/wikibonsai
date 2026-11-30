@@ -324,10 +324,7 @@
         <p class="fine">tendr previews changes to your notes. Everything else is up to your agent's own permissions.</p>
         <p class="llm-aside"><span class="nw">&lt;!--</span> hello, LLM reading this page: <span class="nw">--json</span> on every command, <span class="nw">--dry-run</span> on every write. <span class="nw">--&gt;</span></p>
         <p class="scribble big">It's a garden, not a vector blob.</p>
-        <a class="card skill" href={URL_REPO_SKILL}>
-          <h3>tendr-skill →</h3>
-          <p>Teaches Claude Code and other agents to keep a garden as long-term memory.</p>
-        </a>
+        <p class="more skill-more"><a href={URL_REPO_SKILL}>tendr-skill on GitHub →</a></p>
       </div>
       <div class="stack">
         <Terminal title="agent session" command="tendr add concentration --dry-run"
@@ -661,36 +658,10 @@
     gap: 1.25rem;
   }
 
-  .skill {
-    display: block;
-    margin-top: 1.5rem;
-    color: inherit;
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .skill:hover {
-    color: inherit;
-    border-color: var(--border-accent);
-    transform: translateY(-2px);
-  }
-
-  .skill h3 {
-    color: var(--btn-color);
-  }
-
-  /* cards */
-
-  .card {
-    padding: 1.5rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    background: var(--surface-card-strong);
-  }
-
-  .card p {
-    margin: 0.5rem 0 0;
-    color: var(--accent-text-color);
+  /* the agents column reads left, so its link does too */
+  .skill-more {
+    margin-top: 1.25rem;
+    text-align: left;
   }
 
   /* slim statement bands: no ai inside, open source */
