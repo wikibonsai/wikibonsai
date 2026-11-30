@@ -44,7 +44,7 @@
   let showTree: boolean = true;
   let showWeb: boolean = true;
   let redraw: () => void = () => {};
-  let setMode: (m: 'tree' | 'web' | 'hybrid', tree: boolean, web: boolean) => void = () => {};
+  let setMode: (m: 'tree' | 'web' | 'hybrid' | 'none', tree: boolean, web: boolean) => void = () => {};
 
   // mulberry32: a small seeded generator
   function seeded(seed: number): () => number {
@@ -147,11 +147,12 @@
   }
 
   // the toggles pick the layout, as treehouze's graph kinds do: tree alone is
-  // the layered tree, web alone is the clustered web, both is the hybrid funnel
-  type Mode = 'tree' | 'web' | 'hybrid';
+  // the layered tree, web alone is the clustered web, both is the hybrid funnel,
+  // and neither leaves every note an isolate, pulled together by gravity
+  type Mode = 'tree' | 'web' | 'hybrid' | 'none';
   type Positions = Map<string, [number, number]>;
 
-  const MODE_TITLE: Record<Mode, string> = { tree: 'tree graph', web: 'web graph', hybrid: 'hybrid graph' };
+  const MODE_TITLE: Record<Mode, string> = { tree: 'tree graph', web: 'web graph', hybrid: 'hybrid graph', none: 'no links' };
   // a morph runs in two beats: the links that change fade in or out where the
   // nodes stand, then the nodes move. Toward more hierarchy the graph grows,
   // root first and then each depth; toward less it falls, crumbling and landing
@@ -159,15 +160,36 @@
   const MOVE_MS: number = 1300;
   // how much of the move the last nodes wait before they start
   const MOVE_STAGGER: number = 0.35;
-  const HIERARCHY: Record<Mode, number> = { web: 0, hybrid: 1, tree: 2 };
+  const HIERARCHY: Record<Mode, number> = { none: -1, web: 0, hybrid: 1, tree: 2 };
 
-  function modeOf(tree: boolean, web: boolean, current: Mode): Mode {
+  function modeOf(tree: boolean, web: boolean): Mode {
     if (tree && web) return 'hybrid';
     if (tree) return 'tree';
     if (web) return 'web';
-    // nothing shown: the nodes stay where they are
-    return current;
+    return 'none';
   }
+
+  type Role = 'tree' | 'orphan' | 'isolate';
+
+  /** what a node reads as under the links a mode shows: in the tree, linked
+   *  only outside it (an orphan), or with no shown links at all (an isolate) */
+  function roleIn(n: FunnelNode, m: Mode): Role {
+    const inTree: boolean = !n.isOrphan && !n.isIsolate;
+    const hasWeb: boolean = n.webLinkCount > 0;
+    if (m === 'hybrid') return inTree ? 'tree' : hasWeb ? 'orphan' : 'isolate';
+    if (m === 'tree') return inTree ? 'tree' : 'isolate';
+    if (m === 'web') return hasWeb ? 'orphan' : 'isolate';
+    return 'isolate';
+  }
+
+  /** a node's dot radius in layout units, before hover or screen scaling */
+  function nodeRadius(n: FunnelNode): number {
+    if (n.treeDepth === 0) return 6;
+    if (n.isIsolate || n.isOrphan) return 2.5;
+    return 2 + Math.min(n.webLinkCount * 0.3, 3);
+  }
+  // the gap gravity leaves between unlinked nodes, scaled by their size
+  const collideRadius = (n: FunnelNode): number => nodeRadius(n) * 1.6 + 2;
 
   let mode: Mode = 'hybrid';
 
@@ -244,6 +266,15 @@
     // link visibility by type, eased during a morph so links fade rather than pop
     let treeAlpha: number = 1;
     let webAlpha: number = 1;
+    // how far each node is drawn as an orphan or an isolate (0 to 1 each, the
+    // rest is its tree colour), eased during a morph like the links
+    const orphanMix: Map<string, number> = new Map();
+    const isolateMix: Map<string, number> = new Map();
+    for (const n of nodes) {
+      const role: Role = roleIn(n, 'hybrid');
+      orphanMix.set(n.id, role === 'orphan' ? 1 : 0);
+      isolateMix.set(n.id, role === 'isolate' ? 1 : 0);
+    }
     let morphFrame: number = 0;
     const layouts: Map<Mode, Positions> = new Map();
 
@@ -381,10 +412,25 @@
       return positionsOf(graph.nodes);
     }
 
+    // none: no links left, so gravity draws every node to the center and each
+    // keeps a gap set by its size
+    function noneLayout(): Positions {
+      const graph: { nodes: FunnelNode[]; links: FunnelLink[] } = cloneGraph(nodes, links);
+      seedFunnel(graph.nodes, seeded(11));
+      settle(forceSimulation<FunnelNode>(graph.nodes)
+        .force('x', forceX<FunnelNode>(W / 2).strength(0.06))
+        .force('y', forceY<FunnelNode>(H / 2).strength(0.06))
+        .force('collide', forceCollide<FunnelNode>(collideRadius).strength(1)));
+      return fit(positionsOf(graph.nodes), false);
+    }
+
     function layout(m: Mode): Positions {
       const cached: Positions | undefined = layouts.get(m);
       if (cached) return cached;
-      const pos: Positions = m === 'tree' ? treeLayout() : m === 'web' ? webLayout() : hybridLayout();
+      const pos: Positions = m === 'tree' ? treeLayout()
+        : m === 'web' ? webLayout()
+          : m === 'none' ? noneLayout()
+            : hybridLayout();
       layouts.set(m, pos);
       return pos;
     }
@@ -427,12 +473,15 @@
         const root: boolean = n.treeDepth === 0;
         const hov: boolean = hovered === n;
         const dim: boolean = hovered !== null && !hov && !lit.has(n.id);
-        const base: number = root ? 6 : n.isIsolate ? 2.5 : n.isOrphan ? 2.5 : 2 + Math.min(n.webLinkCount * 0.3, 3);
+        const base: number = nodeRadius(n);
         const r: number = (hov ? base * 1.5 : base) * ink;
-        if (root || hov) {
+        const ring: number = isolateMix.get(n.id) ?? 0;
+        const orphan: number = orphanMix.get(n.id) ?? 0;
+        if ((root || hov) && ring < 1) {
           const g: CanvasGradient = ctx.createRadialGradient(n.x ?? 0, n.y ?? 0, r, n.x ?? 0, n.y ?? 0, r * 4);
-          g.addColorStop(0, rgba(depthRgb(n.treeDepth), 0.4));
-          g.addColorStop(1, rgba(depthRgb(n.treeDepth), 0));
+          const glow: Rgb = mix(depthRgb(n.treeDepth), palette.loose, orphan);
+          g.addColorStop(0, rgba(glow, 0.4 * (1 - ring)));
+          g.addColorStop(1, rgba(glow, 0));
           ctx.beginPath();
           ctx.fillStyle = g;
           ctx.arc(n.x ?? 0, n.y ?? 0, r * 4, 0, Math.PI * 2);
@@ -441,16 +490,16 @@
         ctx.beginPath();
         ctx.arc(n.x ?? 0, n.y ?? 0, r, 0, Math.PI * 2);
         // isolates: hollow rings, nothing attached
-        if (n.isIsolate) {
-          ctx.strokeStyle = rgba(palette.loose, dim ? 0.3 : 0.8);
+        if (ring > 0) {
+          ctx.strokeStyle = rgba(palette.loose, (dim ? 0.3 : 0.8) * ring);
           ctx.lineWidth = 1.2 * ink;
           ctx.stroke();
-          continue;
         }
-        ctx.fillStyle = dim ? rgba(palette.loose, 0.3)
-          : n.isOrphan ? rgba(palette.loose, 0.8)
-            : rgba(depthRgb(n.treeDepth), 1);
-        ctx.fill();
+        if (ring < 1) {
+          ctx.fillStyle = dim ? rgba(palette.loose, 0.3 * (1 - ring))
+            : rgba(mix(depthRgb(n.treeDepth), palette.loose, orphan), (1 - orphan * 0.2) * (1 - ring));
+          ctx.fill();
+        }
       }
     }
 
@@ -476,7 +525,8 @@
         .force('y', forceY<FunnelNode>((n: FunnelNode): number => at(n)[1]).strength(0.12))
         .force('link', forceLink<FunnelNode, FunnelLink>(links).id((d: FunnelNode): string => d.id)
           .distance(span)
-          .strength((l: FunnelLink): number => (held(l) ? 0.3 : 0)));
+          .strength((l: FunnelLink): number => (held(l) ? 0.3 : 0)))
+        .force('collide', m === 'none' ? forceCollide<FunnelNode>(collideRadius) : null);
     }
 
     // the layout on screen, so a morph knows whether it grows or falls
@@ -500,6 +550,9 @@
       const fromWeb: number = webAlpha;
       const toTree: number = tree ? 1 : 0;
       const toWeb: number = web ? 1 : 0;
+      const fromOrphan: Map<string, number> = new Map(orphanMix);
+      const fromIsolate: Map<string, number> = new Map(isolateMix);
+      const toRole: Map<string, Role> = new Map(nodes.map((n: FunnelNode): [string, Role] => [n.id, roleIn(n, m)]));
       const linkMs: number = reduceMotion ? 0 : LINK_MS;
       const moveMs: number = reduceMotion ? 0 : MOVE_MS;
       const start: number = performance.now();
@@ -508,6 +561,13 @@
         const fade: number = easeInOut(progress(now - start, linkMs));
         treeAlpha = fromTree + (toTree - fromTree) * fade;
         webAlpha = fromWeb + (toWeb - fromWeb) * fade;
+        for (const n of nodes) {
+          const role: Role | undefined = toRole.get(n.id);
+          const o0: number = fromOrphan.get(n.id) ?? 0;
+          const i0: number = fromIsolate.get(n.id) ?? 0;
+          orphanMix.set(n.id, o0 + ((role === 'orphan' ? 1 : 0) - o0) * fade);
+          isolateMix.set(n.id, i0 + ((role === 'isolate' ? 1 : 0) - i0) * fade);
+        }
         const t: number = progress(now - start - linkMs, moveMs);
         for (const n of nodes) {
           const [x0, y0]: [number, number] = from.get(n.id) ?? [n.x ?? 0, n.y ?? 0];
@@ -634,7 +694,7 @@
   function toggle(which: 'tree' | 'web'): void {
     if (which === 'tree') showTree = !showTree;
     else showWeb = !showWeb;
-    mode = modeOf(showTree, showWeb, mode);
+    mode = modeOf(showTree, showWeb);
     setMode(mode, showTree, showWeb);
   }
 </script>
