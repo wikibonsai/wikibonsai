@@ -237,7 +237,7 @@
   <!-- no ai inside -->
   <section class="band slim statement">
     <div class="wrap narrow">
-      <h2 class="center">No AI Inside…</h2>
+      <h2 class="center">No AI Inside</h2>
       <p class="lede">
         tendr is traditional, deterministic software. The same command on the same notes gives the same result, every time.
         Your agent brings the intelligence. tendr keeps the knowledge consistent.
@@ -267,8 +267,7 @@
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap close-inner">
       <img class="bonsai" src="/img/toy-bonsai-jungle-gym.svg" alt="" width="280" height="280" />
-      <h2>Plant a Garden</h2>
-      <p class="lede close-lede">Make a folder. Write a note. Link it to the next one.</p>
+      <h2>Start Tending</h2>
       <DownloadButton></DownloadButton>
     </div>
   </section>
@@ -299,7 +298,7 @@
       </div>
       <div>
         <p class="kicker">vscode-tendr</p>
-        <h2>An IDE Extension</h2>
+        <h2>Tend From an IDE</h2>
         <p>
           Unlock WikiBonsai from your IDE.
           Follow wikirefs, walk the semantic tree, and see the graph right beside your code,
@@ -314,8 +313,8 @@
   <section id="agents" class="band">
     <div class="wrap split agents">
       <div>
-        <p class="kicker">For agents</p>
-        <h2>…But Your Agent Can Tend It Too</h2>
+        <p class="kicker">tendr-skill</p>
+        <h2>Let Your Agents Do the Tending</h2>
         <p>
           Your agent keeps its memory in the same plain files you read.
           See what it knows, and fix what it got wrong.
@@ -897,10 +896,6 @@
     padding-bottom: 4rem;
   }
 
-  .close-lede {
-    margin-bottom: 1.75rem;
-  }
-
   .close-inner {
     display: flex;
     flex-direction: column;
@@ -915,6 +910,7 @@
   }
 
   .close h2 {
+    margin-bottom: 1.75rem;
     font-size: clamp(2.2rem, 5vw, 3.4rem);
   }
 
