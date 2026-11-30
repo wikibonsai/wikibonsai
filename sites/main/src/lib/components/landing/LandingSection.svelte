@@ -1,17 +1,22 @@
 <script lang='ts'>
-  // a landing section: a small kicker line, the heading, a lede paragraph (with
-  // an optional bold lead-in), and the section body in the slot. `id` is the in-page anchor target.
-  // The `side` slot sets a figure beside the text: the heading and body stay
-  // together in one column, centered against it on wide screens.
+  // a landing section: a small kicker line, the heading, the description in the
+  // `lede` slot, and the section body in the default slot. `id` is the in-page anchor target.
+  // The `side` slot sets content beside the header, and `sideLayout` says how:
+  // a `figure` is narrower and centered against the header on wide screens;
+  // a `column` is as wide as the lede and starts level with it on wide screens.
+  // Below the wide breakpoint the side stacks under the header, and the body always follows full width.
   export let id: string;
   export let kicker: string = '';
   export let title: string;
-  export let lede: string = '';
-  export let ledeLead: string = '';
+  export let sideLayout: 'figure' | 'column' = 'figure';
 </script>
 
-<section {id} class="landing-section" class:has-side={$$slots.side} aria-labelledby={`${id}-title`}>
-  <div class="section-text">
+<section
+  {id}
+  class="landing-section"
+  class:side-figure={$$slots.side && sideLayout === 'figure'}
+  class:side-column={$$slots.side && sideLayout === 'column'}
+  aria-labelledby={`${id}-title`}>
   <header class="section-head">
     {#if kicker}
       <p class="kicker">{kicker}</p>
@@ -20,20 +25,20 @@
       <span class="section-accent" aria-hidden="true">⟩</span>
       <span>{title}</span>
     </h2>
-    {#if lede}
-      <p class="lede">
-        {#if ledeLead}<strong>{ledeLead}</strong>{/if}
-        {lede}
-      </p>
+    {#if $$slots.lede}
+      <div class="section-lede">
+        <slot name="lede" />
+      </div>
     {/if}
   </header>
-  <div class="section-body">
-    <slot />
-  </div>
-  </div>
   {#if $$slots.side}
     <div class="section-side">
       <slot name="side" />
+    </div>
+  {/if}
+  {#if $$slots.default}
+    <div class="section-body">
+      <slot />
     </div>
   {/if}
 </section>
@@ -44,26 +49,8 @@
     border-top: 1px solid var(--border-subtle);
   }
 
-  .has-side {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .section-side {
-    justify-self: center;
-  }
-
-  @media (min-width: 1024px) {
-    .has-side {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 3rem;
-      align-items: center;
-    }
-  }
-
   .section-head {
     max-width: 46rem;
-    margin-bottom: 1.5rem;
   }
 
   .kicker {
@@ -93,11 +80,25 @@
     user-select: none;
   }
 
-  .lede {
-    margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: var(--accent-text-color);
+  /* the body sits under the header; after a side, the body's own content sets the gap */
+  .section-head + .section-body {
+    margin-top: 1.5rem;
+  }
+
+  /* figure side: a grid of header and figure, the figure centered */
+
+  .side-figure {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .side-figure .section-side {
+    justify-self: center;
+  }
+
+  /* column side: the title keeps the body gap above the lede, which reads as body text here */
+  .side-column .section-title {
+    margin-bottom: 1.5rem;
   }
 
   @media (min-width: 768px) {
@@ -108,9 +109,39 @@
     .section-title {
       font-size: 2rem;
     }
+  }
 
-    .lede {
-      font-size: 1.15rem;
+  @media (min-width: 1024px) {
+    .side-figure {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      column-gap: 3rem;
+      align-items: center;
+    }
+
+    /* kicker and title span both columns; the lede and the side share the row below */
+    .side-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 3rem;
+      align-items: start;
+    }
+
+    .side-column .section-head {
+      display: contents;
+    }
+
+    .side-column .kicker,
+    .side-column .section-title {
+      grid-column: 1 / -1;
+    }
+
+    /* the side column starts level with the lede, so its first block drops the top margin it keeps when stacked */
+    .side-column .section-side > :global(:first-child) {
+      margin-top: 0;
+    }
+
+    .section-body {
+      grid-column: 1 / -1;
     }
   }
 </style>

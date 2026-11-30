@@ -69,13 +69,13 @@
   <LandingSection
     id="standard"
     kicker="Why WikiBonsai"
-    title="Problem: Markdown Is Text, Not A Graph"
-    ledeLead="Solution:"
-    lede={
-        'Formalize syntax standards in markdown that can build a graph. '
-      + 'The primitives below supply its links, attributes, and hierarchy, each in plain text. '
-      + 'The result is light, legible, editable, and checkable.'
-    }>
+    title="Problem: Markdown Is Text, Not A Graph">
+    <p class="lede" slot="lede">
+      <strong>Solution:</strong>
+      Formalize syntax standards in markdown that can build a graph.
+      The primitives below supply its links, attributes, and hierarchy, each in plain text.
+      The result is light, legible, editable, and checkable.
+    </p>
     <div class="grid grid-3">
       {#each PRIMITIVES as primitive}
         <LinkCard
@@ -99,11 +99,11 @@
   <LandingSection
     id="use-it"
     kicker="For note-takers"
-    title="Use It"
-    lede={
-        'Tend a garden in the editor you already like. '
-      + 'The text stays yours while the tools come and go.'
-    }>
+    title="Use It">
+    <p class="lede" slot="lede">
+      Tend a garden in the editor you already like.
+      The text stays yours while the tools come and go.
+    </p>
     <div class="grid grid-3">
       {#each USE_IT as tool}
         <LinkCard title={tool.title} href={tool.href} summary={tool.summary} links={tool.links} />
@@ -115,32 +115,31 @@
   <LandingSection
     id="make-it"
     kicker="For app makers"
-    title="Make Your Own">
-    <div class="intro">
-      <div class="intro-text">
-        <p class="intro-lede">
-          You might want to make your own app. That's great!
-          But you probably don't want to sweat the details or spend the tokens on things like file operations, parsing, or
-          <span class="quip">
-            <a href={URL_TWO_HARD} target="_blank" rel="noopener noreferrer" aria-describedby="quip-karlton">cache invalidation</a><span id="quip-karlton" class="quip-pop" role="tooltip">There are only two hard things in Computer Science: cache invalidation and naming things.<br />~ Phil Karlton</span></span>.
-        </p>
-        <p class="prose why">
-          For example, you probably want <code>[[wikilinks]]</code> to just work:
-          You want them to be parsed and highlighted, and if you rename a file you probably want the [[links]] pointing to that file to be renamed too.
-        </p>
-        <p class="prose why">
-          These are the parts you just want to work.
-          So point your agent to these packages and reuse them instead of re-inventing the wheel.
-        </p>
+    title="Make Your Own"
+    sideLayout="column">
+    <svelte:fragment slot="lede">
+      <p class="lede">
+        You might want to make your own app. That's great!
+        But you probably don't want to sweat the details or spend the tokens on things like file operations, parsing, or
+        <span class="quip">
+          <a href={URL_TWO_HARD} target="_blank" rel="noopener noreferrer" aria-describedby="quip-karlton">cache invalidation</a><span id="quip-karlton" class="quip-pop" role="tooltip">There are only two hard things in Computer Science: cache invalidation and naming things.<br />~ Phil Karlton</span></span>.
+      </p>
+      <p class="prose why">
+        For example, you probably want <code>[[wikilinks]]</code> to just work:
+        You want them to be parsed and highlighted, and if you rename a file you probably want the [[links]] pointing to that file to be renamed too.
+      </p>
+      <p class="prose why">
+        These are the parts you just want to work.
+        So point your agent to these packages and reuse them instead of re-inventing the wheel.
+      </p>
+    </svelte:fragment>
+    <svelte:fragment slot="side">
+      <h3 class="subhead">Prompt</h3>
+      <p class="subhead-lede">Paste this into your agent when you start.</p>
+      <div class="sub-body">
+        <PromptBlock lines={MAKE_IT_PROMPT} />
       </div>
-      <div class="intro-prompt">
-        <h3 class="subhead">Prompt</h3>
-        <p class="subhead-lede">Paste this into your agent when you start.</p>
-        <div class="sub-body">
-          <PromptBlock lines={MAKE_IT_PROMPT} />
-        </div>
-      </div>
-    </div>
+    </svelte:fragment>
     <h3 class="subhead">Core packages</h3>
     <p class="subhead-lede">The engine and its parts. Depend on the whole engine or only the parts you need.</p>
     <div class="grid sub-body">
@@ -169,18 +168,20 @@
   <LandingSection
     id="bedrock"
     kicker="Open source"
-    title="Build on Bedrock"
-    lede={
-        'The goal is a knowledge layer that travels freely between open source tools, people, and agents, built on the bedrock of shared standards.'
-    }>
-    <p class="prose">
-      Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
-      WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
-      And, as a whole, it's somewhat opinionated.
-      But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
-      Yet each piece builds toward a synthesized unity that works in harmony together.
-      Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
-    </p>
+    title="Build on Bedrock">
+    <svelte:fragment slot="lede">
+      <p class="lede">
+        The goal is a knowledge layer that travels freely between open source tools, people, and agents, built on the bedrock of shared standards.
+      </p>
+      <p class="prose">
+        Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
+        WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
+        And, as a whole, it's somewhat opinionated.
+        But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
+        Yet each piece builds toward a synthesized unity that works in harmony together.
+        Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
+      </p>
+    </svelte:fragment>
     <figure class="paper" slot="side">
       <div class="paper-stack" aria-label="three printed notes">
         <pre class="paper-sheet sheet-1"><span class="sheet-name">i.root.md</span>
@@ -296,6 +297,15 @@ Pairs with [[pruning]].</pre>
     color: var(--accent-text-color);
   }
 
+  /* section ledes: the first paragraph under a section title */
+
+  .lede {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--accent-text-color);
+  }
+
   /* section bodies */
 
   .grid {
@@ -315,7 +325,6 @@ Pairs with [[pruning]].</pre>
   }
 
   .prose {
-    margin-top: 0;
     font-size: 1.05rem;
   }
 
@@ -351,19 +360,11 @@ Pairs with [[pruning]].</pre>
   /* make it */
 
   .why {
-    margin-bottom: 1rem;
+    margin-top: 1rem;
   }
 
   .sub-body {
     margin-top: 1rem;
-  }
-
-  .intro-lede {
-    margin: 0 0 1rem;
-    max-width: 46rem;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: var(--accent-text-color);
   }
 
   /* a link with a quote that pops up on hover or focus */
@@ -410,10 +411,6 @@ Pairs with [[pruning]].</pre>
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
-  }
-
-  .intro-text > :last-child {
-    margin-bottom: 0;
   }
 
   /* bedrock: printed notes beside the section text */
@@ -519,7 +516,7 @@ Pairs with [[pruning]].</pre>
   }
 
   @media (min-width: 768px) {
-    .intro-lede {
+    .lede {
       font-size: 1.15rem;
     }
 
@@ -550,17 +547,6 @@ Pairs with [[pruning]].</pre>
   }
 
   @media (min-width: 1024px) {
-    .intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .intro-prompt .subhead {
-      margin-top: 0;
-    }
-
     .grid-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
