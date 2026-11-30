@@ -23,12 +23,7 @@
     MAKE_IT_PROMPT,
     PRIMITIVES,
     USE_IT,
-    URL_BEDROCK,
-    URL_MODULAR,
-    URL_PHILOSOPHY,
-    URL_SYNTAX,
     URL_HYBRID,
-    URL_TREE_SITE,
     URL_TWO_HARD,
     repo,
     spec,
@@ -80,9 +75,7 @@
         'Formalize syntax standards in markdown that can build a graph. '
       + 'The primitives below supply its links, attributes, and hierarchy, each in plain text. '
       + 'The result is light, legible, editable, and checkable.'
-    }
-    linkHref={URL_SYNTAX}
-    linkLabel="Terms">
+    }>
     <div class="grid grid-3">
       {#each PRIMITIVES as primitive}
         <LinkCard
@@ -98,7 +91,6 @@
     <p class="aside">
       WikiBonsai-style markdown unlocks graph-building from plain text.
       And the graph's shape is engineered to remain true to how knowledge and learning actually <a href={URL_HYBRID}>work</a>.
-      <a href={URL_TREE_SITE}>Explore the tree<span aria-hidden="true"> →</span></a>
     </p>
     <FunnelGraph />
   </LandingSection>
@@ -165,7 +157,6 @@
       Underneath the core packages, the parsing is its own layer.
       If your app already renders markdown, add the syntax to the stack you ship.
       Each library is a small TypeScript module. Take one primitive or all three.
-      <a href={URL_MODULAR}>Why so modular<span aria-hidden="true"> →</span></a>
     </p>
     <div class="grid grid-3 sub-body">
       {#each HOSTS as host}
@@ -181,9 +172,7 @@
     title="Build on Bedrock"
     lede={
         'The goal is a knowledge layer that travels freely between open source tools, people, and agents, built on the bedrock of shared standards.'
-    }
-    linkHref={URL_BEDROCK}
-    linkLabel="Design">
+    }>
     <p class="prose">
       Plain text in markdown is the layer most tools already agree on, so that is where the standard starts.
       WikiBonsai formalizes syntaxes and workflows that have already begun to grow.
@@ -191,7 +180,6 @@
       But each piece is only as opinionated as it needs to be: It's small modules in the Unix spirit, each doing one job, each usable in isolation.
       Yet each piece builds toward a synthesized unity that works in harmony together.
       Take <code>[[wikirefs]]</code> by itself, or grow the whole garden.
-      <a href={URL_PHILOSOPHY}>Philosophy<span aria-hidden="true"> →</span></a>
     </p>
     <figure class="paper" slot="side">
       <div class="paper-stack" aria-label="three printed notes">

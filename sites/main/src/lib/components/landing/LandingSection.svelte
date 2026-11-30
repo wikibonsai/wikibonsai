@@ -8,8 +8,6 @@
   export let title: string;
   export let lede: string = '';
   export let ledeLead: string = '';
-  export let linkHref: string | undefined = undefined;
-  export let linkLabel: string | undefined = undefined;
 </script>
 
 <section {id} class="landing-section" class:has-side={$$slots.side} aria-labelledby={`${id}-title`}>
@@ -26,9 +24,6 @@
       <p class="lede">
         {#if ledeLead}<strong>{ledeLead}</strong>{/if}
         {lede}
-        {#if linkHref && linkLabel}
-          <a class="lede-link" href={linkHref}>{linkLabel}<span aria-hidden="true"> →</span></a>
-        {/if}
       </p>
     {/if}
   </header>
@@ -103,15 +98,6 @@
     font-size: 1.05rem;
     line-height: 1.6;
     color: var(--accent-text-color);
-  }
-
-  .lede-link {
-    color: var(--link-color);
-    white-space: nowrap;
-  }
-
-  .lede-link:hover {
-    color: var(--hover-color);
   }
 
   @media (min-width: 768px) {
