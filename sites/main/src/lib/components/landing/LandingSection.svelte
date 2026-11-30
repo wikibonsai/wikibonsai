@@ -101,6 +101,11 @@
     margin-bottom: 1.5rem;
   }
 
+  /* stacked, the side column sits a paragraph gap below the lede */
+  .side-column .section-side {
+    margin-top: 1.5rem;
+  }
+
   @media (min-width: 768px) {
     .landing-section {
       padding: 4rem 0;
@@ -135,7 +140,8 @@
       grid-column: 1 / -1;
     }
 
-    /* the side column starts level with the lede, so its first block drops the top margin it keeps when stacked */
+    /* the side column starts level with the lede, so it and its first block drop the top margins they keep when stacked */
+    .side-column .section-side,
     .side-column .section-side > :global(:first-child) {
       margin-top: 0;
     }

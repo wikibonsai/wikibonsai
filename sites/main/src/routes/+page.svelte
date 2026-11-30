@@ -134,10 +134,7 @@
         So point your agent to these packages and reuse them instead of re-inventing the wheel.
       </p>
     </svelte:fragment>
-    <LandingSubsection slot="side" title="Prompt">
-      <svelte:fragment slot="lede">Paste this into your agent when you start.</svelte:fragment>
-      <PromptBlock lines={MAKE_IT_PROMPT} />
-    </LandingSubsection>
+    <PromptBlock slot="side" lines={MAKE_IT_PROMPT} />
     <LandingSubsection title="Core packages">
       <svelte:fragment slot="lede">The engine and its parts. Depend on the whole engine or only the parts you need.</svelte:fragment>
       <div class="grid">
