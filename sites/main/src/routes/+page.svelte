@@ -29,6 +29,7 @@
     URL_SYNTAX,
     URL_HYBRID,
     URL_TREE_SITE,
+    URL_TWO_HARD,
     repo,
     spec,
   } from '$lib/components/landing/data';
@@ -127,7 +128,9 @@
       <div class="intro-text">
         <p class="intro-lede">
           You might want to make your own app. That's great!
-          But you probably don't want to sweat the details or spend the tokens on file operations or parsing.
+          But you probably don't want to sweat the details or spend the tokens on things like file operations, parsing, or
+          <span class="quip">
+            <a href={URL_TWO_HARD} aria-describedby="quip-karlton">cache invalidation</a><span id="quip-karlton" class="quip-pop" role="tooltip">There are only two hard things in Computer Science: cache invalidation and naming things.<br />~ Phil Karlton</span></span>.
         </p>
         <p class="prose why">
           For example, you probably want <code>[[wikilinks]]</code> to just work:
@@ -375,6 +378,52 @@ Pairs with [[pruning]].</pre>
     font-size: 1.05rem;
     line-height: 1.6;
     color: var(--accent-text-color);
+  }
+
+  /* a link with a quote that pops up on hover or focus */
+  .quip {
+    position: relative;
+  }
+
+  .quip a {
+    color: var(--link-color);
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+  }
+
+  .quip a:hover {
+    color: var(--hover-color);
+  }
+
+  .quip-pop {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    z-index: 5;
+    width: max-content;
+    max-width: min(20rem, 80vw);
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.6rem;
+    background: var(--surface-card-strong);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-color);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 0.25rem);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+    pointer-events: none;
+  }
+
+  .quip:hover .quip-pop,
+  .quip:focus-within .quip-pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
   }
 
   .intro-text > :last-child {

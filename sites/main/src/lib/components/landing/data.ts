@@ -35,6 +35,7 @@ export const URL_MODULAR     : string = `${URL_DOCS_DESIGN}#why-so-modular`;
 export const URL_BEDROCK     : string = URL_DOCS_STD_BED;
 export const URL_PHILOSOPHY  : string = URL_DOCS_PHIL;
 export const URL_TREE_SITE   : string = URL_TREE;
+export const URL_TWO_HARD    : string = 'https://martinfowler.com/bliki/TwoHardThings.html';
 export const URL_HYBRID     : string = 'https://x.com/TivadarDanka/status/2037507164907110791';
 
 ////
