@@ -148,7 +148,7 @@ const tendSection = (anchor: string, label: string): SiteLink => ({ href: `${URL
 const TOOLS: ToolEntry[] = [
   {
     title: 'tendr',
-    summary: 'Tend a knowledge layer from a desktop app, the command line, VS Code, or an AI agent. Browse, link, rename, and move notes with every reference kept intact.',
+    summary: 'Tend a knowledge layer by the method you know best. Browse, link, rename, and move notes with every reference kept intact.',
     href: URL_TEND,
     links: [
       { label: 'tendr-app', href: repo('tendr-app'), site: { href: URL_TEND, imgSrc: TENDR_LOGO, label: 'tend.wikibonsai.io' } },
@@ -159,7 +159,7 @@ const TOOLS: ToolEntry[] = [
   },
   {
     title: 'Static sites',
-    summary: 'Share what you\'ve grown with your favorite static site generator. Each template renders wikirefs, attributes, and the tree.',
+    summary: 'Share what you\'ve grown with your favorite static site generator and retain the structure you\'ve cultivated in your markdown.',
     href: '',
     links: SSGS.map((ssg: SsgEntry): RepoLink => ({
       label: ssg.name,
@@ -169,7 +169,7 @@ const TOOLS: ToolEntry[] = [
   },
   {
     title: 'Germinator',
-    summary: 'An AI concept mapper. Grow a seed tree of concepts for a subject, then transplant it into your garden as index files.',
+    summary: 'An AI concept mapper: Grow the seed of a concept, then transplant it into your garden as structured markdown files.',
     href: URL_GERMINATOR,
     links: [
       { label: 'germinator', href: URL_REPO_GERMINATOR, site: { href: URL_GERMINATOR, imgSrc: '/img/logo/germinator.svg', label: 'the Germinator' } },
