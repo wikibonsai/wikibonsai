@@ -173,7 +173,7 @@
         WikiBonsai formalizes syntaxes and workflows that have already begun to grow:
         <code>[[wikilinks]]</code> have become a de facto standard.
         <code>:attributes::</code> are sprinkled across implementations in various forms.
-        And many different kinds of hierarchy exist, but no one agrees on the specific syntax or structure.
+        And many different kinds of <code>- hierarchy</code> exist, but no one agrees on the specific syntax or structure.
       </p>
       <p class="prose why">
         So each piece is its own module in the Unix spirit: It does one job and works on its own.
@@ -201,7 +201,7 @@ Pairs with [[pruning]].</pre>
       </div>
       <figcaption class="paper-caption">
         <strong>A Printable Ontology</strong>
-        On paper, the links still name their notes, the attributes still read as plain lines, and the index lists still lay out the tree.
+        You can even print it! On paper, the links still name their notes, the attributes still read as plain lines, and the index lists still lay out the tree.
       </figcaption>
     </figure>
   </LandingSection>
