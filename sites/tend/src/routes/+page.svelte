@@ -5,6 +5,7 @@
   import DownloadButton from '$lib/components/DownloadButton.svelte';
   import type { DemoKind } from '$lib/components/FeatureDemo.svelte';
   import LazyMount from '$lib/components/LazyMount.svelte';
+  import OpenStack from '$lib/components/OpenStack.svelte';
   import Shot from '$lib/components/Shot.svelte';
   import SiteFooter from '$ui/component/SiteFooter.svelte';
   import SiteHeader from '$ui/component/SiteHeader.svelte';
@@ -269,6 +270,7 @@
         Many WikiBonsai projects are open source, from apps to parsers to syntax specs.
         The tools are open, so you can see exactly what goes into the ground.
       </p>
+      <OpenStack></OpenStack>
       {#if LICENSE_NAME}<p class="footnote">Licensed under {LICENSE_NAME}.</p>{/if}
       <p class="open-links"><a class="github" href={URL_GITHUB_ORG}>GitHub →</a></p>
     </div>
@@ -296,7 +298,7 @@
       </p>
       <div class="terminals">
         <div class="fill"><Terminal command="tendr tree" output={TREE_OUTPUT} clickToScroll={true}></Terminal></div>
-        <Terminal command="tendr status active-reading" output={STATUS_OUTPUT}></Terminal>
+        <div class="fill"><Terminal command="tendr status active-reading" output={STATUS_OUTPUT} clickToScroll={true}></Terminal></div>
       </div>
       <p class="caption">Names are colored by doctype: index gold, entry green, book red. Zombies, links to notes that do not exist yet, print dim.</p>
       <p class="more"><a href={URL_NPM_CLI}>tendr-cli on npm →</a></p>
@@ -805,14 +807,19 @@
   .terminals {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    grid-auto-rows: 22.5rem;
     gap: 1.5rem;
     align-items: stretch;
   }
 
-  /* the tree terminal takes the status terminal's height and scrolls inside it */
+  /* both terminals fill a fixed row height and scroll inside it */
   .fill {
     position: relative;
-    min-height: 26rem;
+  }
+
+  /* the cli terminals set their text a touch smaller than the agent ones, so the band stays compact */
+  .terminals :global(pre) {
+    font-size: 0.74rem;
   }
 
   .fill > :global(.terminal) {
@@ -820,7 +827,7 @@
     inset: 0;
   }
 
-  /* a fade at the bottom hints that the tree scrolls */
+  /* a fade at the bottom hints that the output scrolls */
   .fill::after {
     content: '';
     position: absolute;
