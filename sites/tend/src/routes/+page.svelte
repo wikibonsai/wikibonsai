@@ -149,7 +149,7 @@
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-text">
-      <h1><span class="line">Tend notes.</span> <span class="line grad">Reap the fruit of understanding.</span></h1>
+      <h1><span class="line">Tend your knowledge.</span> <span class="line grad">Reap the fruit of understanding.</span></h1>
       <p class="lede">tendr turns markdown notes into a <a href={URL_ROOT}>knowledge layer</a>.</p>
       <div class="hero-actions">
         <DownloadButton></DownloadButton>
