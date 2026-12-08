@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "tree.wikibonsai.io: semantic trees of knowledge, rendered as 2D and 3D mind maps.",
+  "description": "tree.wikibonsai.io: knowledge trees, rendered as 2D and 3D mind maps.",
   "license": "GPL-3.0",
   "author": {
     "name": "manunamz",

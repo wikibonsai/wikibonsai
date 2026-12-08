@@ -46,7 +46,7 @@ Stronger connections can begin germinating the root of a more systematic order..
 
 ## The Tree
 
-WikiBonsai's central structure is a "semantic tree", which is a personal tree of knowledge. It provides an over-arching organizational framework for the systematic integration of new words and concepts. This in turn can ameliorate and explicitly address overspecialization based on the shape of one's tree.
+WikiBonsai's central structure is a personal "knowledge tree". It provides an over-arching organizational framework for the systematic integration of new words and concepts. This in turn can ameliorate and explicitly address overspecialization based on the shape of one's tree.
 
 The tree is also called a "knowledge bonsai", because "bonsai" is a beautiful recreation of nature in miniature form. This is a deliberate acknowledgement of our own limitations as individuals: We may never be able to completely understand everything, but we can certainly clean up some mess around us and cultivate something beautiful within our realm of responsibility.
 
@@ -58,7 +58,7 @@ The hope is that the tree structure may provide a way to calculate corresponding
 
 Perhaps one day, there could be a larger communal tree, a sort of "[hometree][hometree]", could be computationally derived from the distributed forest of personal bonsais. People could congregate to compare and contrast their different branch patterns or leaves, and mitigate the risk of building an ever taller Tower of Babel.
 
-Until such a day, it is **strongly** recommended that external references such as Wikipedia, Britannica, or your choice of common cultural reference point, is regularly visited when constructing the semantic tree. After all, **meanings of words are meant to be mutually intelligible and shared with others, otherwise they are meaningless.**
+Until such a day, it is **strongly** recommended that external references such as Wikipedia, Britannica, or your choice of common cultural reference point, is regularly visited when constructing the knowledge tree. After all, **meanings of words are meant to be mutually intelligible and shared with others, otherwise they are meaningless.**
 
 ## Abundant Meaning
 
