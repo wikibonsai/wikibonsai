@@ -58,8 +58,8 @@
         [icon('trug-config', 'basket'), icon('almanac-types', 'book')],
       ],
     },
-    { label: 'parsers', groups: [[glyph('wikirefs', '[[ ]]'), glyph('caml', ': ::'), glyph('semtree', '-')]] },
-    { label: 'specs', groups: [[spec('wikirefs spec', '[[ ]]'), spec('caml spec', ': ::'), spec('semtree spec', '-')]] },
+    { label: 'parsers', groups: [[glyph('wikirefs', '[[ ]]'), glyph('caml', ': ::'), glyph('knowtree', '-')]] },
+    { label: 'specs', groups: [[spec('wikirefs spec', '[[ ]]'), spec('caml spec', ': ::'), spec('knowtree spec', '-')]] },
   ];
 </script>
 

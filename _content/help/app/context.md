@@ -18,7 +18,7 @@ A vault-wide view of what still needs connecting, in reorderable sections:
 
 - **Zombies**: references with no document behind them.
 - **Isolates**: documents with no link references in or out.
-- **Orphans**: documents with no place in the [[semantic-tree]].
+- **Orphans**: documents with no place in the [[knowledge-tree]].
 - **Spurs**: tree nodes with no children.
 
 Section order and collapse state persist, so the view stays arranged the way you work through it.

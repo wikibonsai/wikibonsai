@@ -30,7 +30,7 @@ You can also wrap a selection by typing an emphasis marker over it. With text se
 
 ## Folding
 
-You can collapse sections of a note using the fold chevrons in the gutter, or the standard fold keybindings. Headings, code fences, blockquotes, and tables fold. List items fold too, so the outline in an index file collapses like a subtree, matching the [[semantic-tree]] view.
+You can collapse sections of a note using the fold chevrons in the gutter, or the standard fold keybindings. Headings, code fences, blockquotes, and tables fold. List items fold too, so the outline in an index file collapses like a subtree, matching the [[knowledge-tree]] view.
 
 ## Completion
 
@@ -40,7 +40,7 @@ You can collapse sections of a note using the fold chevrons in the gutter, or th
 
 ## Navigating
 
-- Ancestor breadcrumbs along the top show the note's path through the [[semantic-tree]]. Its children list along the bottom. Both are clickable.
+- Ancestor breadcrumbs along the top show the note's path through the [[knowledge-tree]]. Its children list along the bottom. Both are clickable.
 - `Cmd+[` / `Cmd+]` walk back and forward through your navigation history.
 
 ## Finding

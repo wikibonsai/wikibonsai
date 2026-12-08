@@ -6,17 +6,17 @@
   // views of that same note. pane contents live in ./app/.
   import type { AppIconName } from '$lib/data/app-icons';
   import { APP_ICONS } from '$lib/data/app-icons';
-  import { FILE_TREE, NOTE_NAME, NOTE_PATH, NOTE_STATS, SEARCH_HITS, SEARCH_QUERY, SEM_TREE, VAULT_NAME } from '$lib/data/app-sample';
+  import { FILE_TREE, NOTE_NAME, NOTE_PATH, NOTE_STATS, SEARCH_HITS, SEARCH_QUERY, KNOWTREE, VAULT_NAME } from '$lib/data/app-sample';
   import ContextPhase from './app/ContextPhase.svelte';
   import ContextRefs from './app/ContextRefs.svelte';
   import FileTree from './app/FileTree.svelte';
   import NoteEditor from './app/NoteEditor.svelte';
-  import SemTree from './app/SemTree.svelte';
+  import Knowtree from './app/Knowtree.svelte';
   import InfoModal from './app/InfoModal.svelte';
   import WizardPanel from './app/WizardPanel.svelte';
   import { DAILY_NOTE_SOURCE } from '$lib/data/app-tokens';
 
-  type LeftView = 'files' | 'semtree' | 'search';
+  type LeftView = 'files' | 'knowtree' | 'search';
   type RightView = 'outline' | 'tags' | 'back' | 'fore' | 'phase';
   type EditorMode = 'edit' | 'live' | 'preview';
   type GraphKind = 'tree' | 'hybrid' | 'web';
@@ -31,7 +31,7 @@
 
   const LEFT_TABS: Tab<LeftView>[] = [
     { id: 'files', icon: 'fileTree', label: 'File Tree' },
-    { id: 'semtree', icon: 'semtree', label: 'Semantic Tree' },
+    { id: 'knowtree', icon: 'knowtree', label: 'Knowledge Tree' },
     { id: 'search', icon: 'search', label: 'Search' },
   ];
 
@@ -57,7 +57,7 @@
     { id: 'daily', icon: 'daily', label: 'Daily note' },
   ];
 
-  export let left: LeftView = 'semtree';
+  export let left: LeftView = 'knowtree';
   export let right: RightView = 'back';
   export let mode: EditorMode = 'live';
   export let mainTab: MainTab = 'note';
@@ -179,8 +179,8 @@
 
     <aside class="side left-side">
       <div class="pane-body">
-        {#if left === 'semtree'}
-          <SemTree rows={SEM_TREE}></SemTree>
+        {#if left === 'knowtree'}
+          <Knowtree rows={KNOWTREE}></Knowtree>
         {:else if left === 'files'}
           <FileTree rows={FILE_TREE}></FileTree>
         {:else}

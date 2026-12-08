@@ -1,12 +1,12 @@
 <script lang='ts'>
-  // the semantic tree view (tendr-app tools/tree/semantic/SemTreeNode.svelte + TreeGuides):
+  // the knowledge tree view (tendr-app tools/tree/knowledge/KnowtreeNode.svelte + TreeGuides):
   // 14px indent per level, caret or faint leaf dash, doctype dot, title label.
-  import type { SemRow } from '$lib/data/app-sample';
+  import type { KnowtreeRow } from '$lib/data/app-sample';
   import { titleOf } from '$lib/data/app-sample';
   import Chevron from './Chevron.svelte';
   import NodeDot from './NodeDot.svelte';
 
-  export let rows: SemRow[];
+  export let rows: KnowtreeRow[];
 
   // open branches the reader folded; rows below a folded branch are hidden
   let folded: Set<string> = new Set();
@@ -15,8 +15,8 @@
     folded = new Set(folded.has(name) ? [...folded].filter((n: string) => n !== name) : [...folded, name]);
   }
 
-  function visibleRows(all: SemRow[], closed: Set<string>): SemRow[] {
-    const out: SemRow[] = [];
+  function visibleRows(all: KnowtreeRow[], closed: Set<string>): KnowtreeRow[] {
+    const out: KnowtreeRow[] = [];
     let hiddenBelow: number | null = null;
     for (const row of all) {
       if (hiddenBelow !== null && row.depth > hiddenBelow) continue;
@@ -26,11 +26,11 @@
     return out;
   }
 
-  let visible: SemRow[];
+  let visible: KnowtreeRow[];
   $: visible = visibleRows(rows, folded);
 </script>
 
-<ul class="semtree">
+<ul class="knowtree">
   {#each visible as row (row.name)}
     <li class="tree-node">
       {#each { length: row.depth } as _, k}<span class="tree-guide" style="left: {25 + k * 14}px"></span>{/each}

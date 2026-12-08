@@ -171,13 +171,13 @@ function glossaryAnchors(rawDocs: RawDoc[]): Map<string, string> {
   return anchors;
 }
 
-// ---- docs sidebar nav: groups ordered + nested by each group's index semtree ----
-// a group headed by an index doc (fname 'i.*') whose semtree entries name docs in
+// ---- docs sidebar nav: groups ordered + nested by each group's index knowtree ----
+// a group headed by an index doc (fname 'i.*') whose knowtree entries name docs in
 // the group takes that tree's order and nesting; otherwise it lists alphabetically
 // (e.g. i.bonsai's tree names TERMS concepts, not docs, so its group falls back).
 
-/** the indented `- [[wikilink]]` list entries of a semtree index body */
-function semtreeEntries(md: string): { depth: number; fname: string }[] {
+/** the indented `- [[wikilink]]` list entries of a knowtree index body */
+function knowtreeEntries(md: string): { depth: number; fname: string }[] {
   const entries: { depth: number; fname: string }[] = [];
   for (const line of md.split(/\r?\n/)) {
     const m: RegExpExecArray | null = /^([ \t]*)- \[\[([^\]#|]+)\]\][ \t]*$/.exec(line);
@@ -197,7 +197,7 @@ function groupNav(group: Doc[], index: Doc | null): NavNode[] {
   const roots: NavNode[] = [];
   const stack: { depth: number; node: NavNode }[] = [];
   const placed: Set<Doc> = new Set();
-  for (const e of semtreeEntries(index.markdown)) {
+  for (const e of knowtreeEntries(index.markdown)) {
     const doc: Doc | undefined = docBySlug.get(slugify(e.fname));
     if (!doc || placed.has(doc)) continue; // entries naming non-docs (terms, trees) don't nav
     placed.add(doc);

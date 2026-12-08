@@ -84,13 +84,13 @@ export const PRIMITIVES: Primitive[] = [
   },
   {
     name: 'structure',
-    summary: 'semtree: index files whose nested lists of wikirefs merge into one semantic tree. The text defines the hierarchy, not the folders.',
+    summary: 'knowtree: index files whose nested lists of wikirefs merge into one knowledge tree. The text defines the hierarchy, not the folders.',
     sample: [
       [bullet('- '), ref('[[trunk]]')],
       [bullet('  - '), ref('[[branch]]')],
       [bullet('    - '), ref('[[leaf]]')],
     ],
-    repoName: 'semtree',
+    repoName: 'knowtree',
   },
 ];
 
@@ -213,7 +213,7 @@ const group = (title: string, names: string[], summary: string): ToolEntry => ({
 /** the engine's parts by role: what the vault holds, what you do with it, and how you show it */
 export const MAKE_IT_GROUPS: ToolEntry[] = [
   group('index', ['caudex-index', 'trug-config', 'almanac-types'],
-    'What the vault holds. caudex-index keeps links, attributes, and the semantic tree in an in-memory graph, ready to query. '
+    'What the vault holds. caudex-index keeps links, attributes, and the knowledge tree in an in-memory graph, ready to query. '
     + 'trug-config reads and edits config.toml without losing comments. almanac-types resolves doctypes and validates attributes.'),
   group('operations', ['thresh-scan', 'ripple-sync', 'forage-search'],
     'What you do with it. thresh-scan reads file contents into structured docs. '
@@ -236,7 +236,7 @@ export interface HostGroup {
 export const HOSTS: HostGroup[] = [
   {
     host: 'Language server',
-    summary: 'Language intelligence for wikirefs, caml, and semtree in any LSP-capable editor.',
+    summary: 'Language intelligence for wikirefs, caml, and knowtree in any LSP-capable editor.',
     repos: [
       { label: 'in progress', href: '' },
     ],
@@ -247,7 +247,7 @@ export const HOSTS: HostGroup[] = [
     repos: [
       { label: 'wikirefs', href: repo('wikirefs') },
       { label: 'caml', href: repo('caml') },
-      { label: 'semtree', href: repo('semtree') },
+      { label: 'knowtree', href: repo('knowtree') },
     ],
   },
   {

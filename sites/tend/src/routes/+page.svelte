@@ -60,10 +60,10 @@
   const features: Feature[] = [
     {
       title: 'Bottomless Tag Trees',
-      body: 'Index notes are plain bullet lists. tendr grows them into one semantic tree you can browse and rearrange. It does what hierarchical tags try to do, with no limit on depth or levels: a bottomless tag tree that just works. Tag any note with a branch to file it there, at any depth.',
-      demo: 'semtree',
+      body: 'Index notes are plain bullet lists. tendr grows them into one knowledge tree you can browse and rearrange. It does what hierarchical tags try to do, with no limit on depth or levels: a bottomless tag tree that just works. Tag any note with a branch to file it there, at any depth.',
+      demo: 'knowtree',
       size: '--ph: 386.64px; --ph-700: 658.64px',
-      label: 'the semantic tree, the i.read index note that builds it, and a daily note tagged with one of its branches',
+      label: 'the knowledge tree, the i.read index note that builds it, and a daily note tagged with one of its branches',
       note: 'bullets become branches',
     },
     {
@@ -125,8 +125,8 @@
   ];
 
   // features tabs: one demo at a time, each mounted the first time its tab opens
-  const DEFAULT_FEATURE: number = features.findIndex((feature: Feature) => feature.demo === 'semtree');
-  if (DEFAULT_FEATURE === -1) throw new Error('features: no semtree feature to open by default');
+  const DEFAULT_FEATURE: number = features.findIndex((feature: Feature) => feature.demo === 'knowtree');
+  if (DEFAULT_FEATURE === -1) throw new Error('features: no knowtree feature to open by default');
   let active: number = DEFAULT_FEATURE;
   let opened: Set<number> = new Set([DEFAULT_FEATURE]);
   const tabs: HTMLButtonElement[] = [];
@@ -316,7 +316,7 @@
         <h2>Tend From an IDE</h2>
         <p>
           Unlock WikiBonsai from your IDE.
-          Follow wikirefs, walk the semantic tree, and see the graph right beside your code,
+          Follow wikirefs, walk the knowledge tree, and see the graph right beside your code,
           so your notes and your projects grow in the same place.
         </p>
         <p><a href={URL_VSCODE_PLUGIN}>vscode-tendr on the Marketplace →</a></p>

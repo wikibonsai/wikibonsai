@@ -45,4 +45,4 @@ A template is a skeleton document whose contents are copied into new files of th
 
 ## Built-In Expectations
 
-The [[semantic-tree]] expects two doctypes to exist: `index` docs (markdown outlines of `[[wikilinks]]` that build the hierarchy) and `entry` docs (the notes that hang off it). Beyond those two, the type system is yours to shape.
+The [[knowledge-tree]] expects two doctypes to exist: `index` docs (markdown outlines of `[[wikilinks]]` that build the hierarchy) and `entry` docs (the notes that hang off it). Beyond those two, the type system is yours to shape.

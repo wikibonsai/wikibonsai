@@ -5,15 +5,15 @@
   import { onMount } from 'svelte';
   import type { AppIconName } from '$lib/data/app-icons';
   import { APP_ICONS } from '$lib/data/app-icons';
-  import { FILE_TREE, NOTE_NAME, SEM_TREE, titleOf } from '$lib/data/app-sample';
+  import { FILE_TREE, NOTE_NAME, KNOWTREE, titleOf } from '$lib/data/app-sample';
   import ContextRefs from './app/ContextRefs.svelte';
   import FileTree from './app/FileTree.svelte';
   import GraphView from './app/GraphView.svelte';
   import NoteEditor from './app/NoteEditor.svelte';
-  import SemTree from './app/SemTree.svelte';
+  import Knowtree from './app/Knowtree.svelte';
   import TypesView from './app/TypesView.svelte';
 
-  type ViewId = 'files' | 'semtree' | 'graph' | 'back' | 'zen' | 'types';
+  type ViewId = 'files' | 'knowtree' | 'graph' | 'back' | 'zen' | 'types';
 
   interface View {
     id: ViewId;
@@ -21,13 +21,13 @@
     label: string;
   }
 
-  // row 1: File Tree, Zen (in preview mode), Graph; row 2: Semantic Tree, the note's doctype
+  // row 1: File Tree, Zen (in preview mode), Graph; row 2: Knowledge Tree, the note's doctype
   // (its type files, not an app view), Context Back
   const VIEWS: View[] = [
     { id: 'files', icon: 'fileTree', label: 'File Tree' },
     { id: 'zen', icon: 'zen', label: 'Zen' },
     { id: 'graph', icon: 'graph', label: 'Graph' },
-    { id: 'semtree', icon: 'semtree', label: 'Semantic Tree' },
+    { id: 'knowtree', icon: 'knowtree', label: 'Knowledge Tree' },
     { id: 'types', icon: 'file', label: 'Doctype' },
     { id: 'back', icon: 'linkBack', label: 'Context Back' },
   ];
@@ -78,8 +78,8 @@
       <div class="body">
         {#if view.id === 'files'}
           <div class="scroll"><FileTree rows={FILE_TREE.slice(4)}></FileTree></div>
-        {:else if view.id === 'semtree'}
-          <div class="scroll"><SemTree rows={SEM_TREE.slice(0, 10)}></SemTree></div>
+        {:else if view.id === 'knowtree'}
+          <div class="scroll"><Knowtree rows={KNOWTREE.slice(0, 10)}></Knowtree></div>
         {:else if view.id === 'graph'}
           <GraphView zoom={1} interactive={false}></GraphView>
         {:else if view.id === 'back'}

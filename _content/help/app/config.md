@@ -9,7 +9,7 @@ Config files tell tendr how a vault should behave. They are plain files at the r
 This is the main config file. `config.toml`, `config.yaml`, and `config.yml` are all accepted (the first one found wins). If none exists, tendr uses defaults. It covers vault basics such as:
 
 - which attribute engine handles metadata ([`caml`](https://github.com/wikibonsai/caml) or yaml frontmatter; see [[attrs]]),
-- which note is the root of the [[semantic-tree]],
+- which note is the root of the [[knowledge-tree]],
 - formatting preferences for generated text.
 
 ## Type Declarations

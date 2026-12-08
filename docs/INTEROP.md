@@ -6,7 +6,7 @@ The syntax-level comparisons live with each primitive:
 
 - [wikirefs comparisons](https://github.com/wikibonsai/wikirefs/tree/main/INTEROP.md)
 - [caml comparisons](https://github.com/wikibonsai/caml/tree/main/INTEROP.md)
-- [semtree comparisons](https://github.com/wikibonsai/semtree/tree/main/INTEROP.md)
+- [knowtree comparisons](https://github.com/wikibonsai/knowtree/tree/main/INTEROP.md)
 
 This doc covers the app-level view, which no single package owns: apps bundle links, metadata, hierarchy, and graphs differently, so one app maps to several WikiBonsai packages (and sometimes to a gap).
 
@@ -14,7 +14,7 @@ This doc covers the app-level view, which no single package owns: apps bundle li
 
 |                    | links            | typed relations        | attributes                    | hierarchy                    | embeds              |
 | ------------------ | ---------------- | ---------------------- | ----------------------------- | ---------------------------- | ------------------- |
-| **WikiBonsai**     | `[[wikirefs]]`   | `:reftype::[[target]]` | caml `:key::value`            | semtree index docs           | `![[embeds]]`       |
+| **WikiBonsai**     | `[[wikirefs]]`   | `:reftype::[[target]]` | caml `:key::value`            | knowtree index docs           | `![[embeds]]`       |
 | **Obsidian**       | `[[wikilinks]]`  | (via Dataview fields)  | frontmatter / Dataview fields | folders, MOCs (convention)   | `![[embeds]]`       |
 | **Roam Research**  | `[[page refs]]`  | `attr::`               | `attr::`                      | outline                      | block refs `((...))`|
 | **Logseq**         | `[[page refs]]`  | `key::`                | `key::` properties            | namespaces `a/b` + outline   | block refs          |
@@ -27,7 +27,7 @@ This doc covers the app-level view, which no single package owns: apps bundle li
 Arriving from the tools above, these defaults do not transfer:
 
 1. **Links inside frontmatter are not references.** In core WikiBonsai, a `[[wikiref]]` inside YAML frontmatter is not scanned as a reference. Interop with frontmatter-link conventions is the job of the obsmd layer, not the core scanners.
-2. **Folders do not define hierarchy.** The semantic tree is built from lists of wikirefs inside index docs; a doc's position in the tree is independent of its filesystem location. (Compare Dendron, which encodes hierarchy in filenames, and folder conventions in Obsidian.)
+2. **Folders do not define hierarchy.** The knowledge tree is built from lists of wikirefs inside index docs; a doc's position in the tree is independent of its filesystem location. (Compare Dendron, which encodes hierarchy in filenames, and folder conventions in Obsidian.)
 3. **`attr:: value` is not just query metadata.** The surface syntax matches Roam attributes, Dataview inline fields, and Logseq properties, and caml supports the prefix-colon-free form. But an attribute whose value is a `[[wikiref]]` becomes a typed edge between documents in the index, carrying reftype semantics; it is reference structure, not only key-value metadata.
 4. **Documents, not blocks.** Wikirefs address documents by filename (optionally down to headers); there are no Roam/Logseq-style block references in authored gardens.
 5. **The grammar's source of truth is executable.** Exact syntax questions are answered by the spec suites ([wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec), [caml-spec](https://github.com/wikibonsai/caml/tree/main/spec)), not prose docs.
@@ -42,8 +42,8 @@ Closest surface match, and therefore the richest source of false friends.
 - Link surface is the same: `[[fname]]`, `[[fname|label]]`, `![[embed]]`.
 - Obsidian properties live in YAML frontmatter; caml attributes live in the document body, no `---` fences required. Frontmatter-link interop is obsmd's territory (see above).
 - Dataview inline fields map to caml; see [caml comparisons](https://github.com/wikibonsai/caml/tree/main/INTEROP.md) for where the equivalence ends.
-- Obsidian has no native hierarchy beyond folders; MOCs and plugins like Breadcrumbs fill the gap by convention. Semtree is the first-class answer to that gap.
-- The Obsidian graph is untyped; treehouze renders typed edges and the semantic tree.
+- Obsidian has no native hierarchy beyond folders; MOCs and plugins like Breadcrumbs fill the gap by convention. Knowtree is the first-class answer to that gap.
+- The Obsidian graph is untyped; treehouze renders typed edges and the knowledge tree.
 
 ### Roam Research
 
@@ -54,7 +54,7 @@ Closest surface match, and therefore the richest source of false friends.
 ### Logseq
 
 - `key:: value` properties match caml's prefix-colon-free form.
-- Hierarchy comes from namespaces (`parent/child`), which require spelling out the full branch per page; see [semtree comparisons](https://github.com/wikibonsai/semtree/tree/main/INTEROP.md) for why semtree takes a different approach.
+- Hierarchy comes from namespaces (`parent/child`), which require spelling out the full branch per page; see [knowtree comparisons](https://github.com/wikibonsai/knowtree/tree/main/INTEROP.md) for why knowtree takes a different approach.
 - Outline-based, with block references, like Roam.
 
 ### SilverBullet
@@ -67,12 +67,12 @@ Closest surface match, and therefore the richest source of false friends.
 - The unit is the tiddler (a card-sized chunk), not a markdown file; WikiBonsai gardens are file-based documents on disk.
 - Same `[[double bracket]]` link surface, but with a reversed alias order: TiddlyWiki writes `[[label|target]]` where wikirefs write `[[target|label]]`.
 - Tiddler fields are per-tiddler key/value metadata, caml's closest relative here; caml lives in the document body as markup rather than in a metadata store.
-- Hierarchy is assembled from tags via table-of-contents macros, one of the prior-art approaches semtree responds to; see [semtree comparisons](https://github.com/wikibonsai/semtree/tree/main/INTEROP.md).
+- Hierarchy is assembled from tags via table-of-contents macros, one of the prior-art approaches knowtree responds to; see [knowtree comparisons](https://github.com/wikibonsai/knowtree/tree/main/INTEROP.md).
 - The transclusion pioneer (`{{tiddler}}`); wikirefs cover this ground with `![[embeds]]`.
 
 ### Dendron
 
-- Nearest relative for hierarchy: Dendron encodes one unified tree in dot-notation filenames (`a.b.c.md`); semtree encodes it in the content of index docs, so filenames stay flat and reorganizing the tree edits lists instead of renaming files.
+- Nearest relative for hierarchy: Dendron encodes one unified tree in dot-notation filenames (`a.b.c.md`); knowtree encodes it in the content of index docs, so filenames stay flat and reorganizing the tree edits lists instead of renaming files.
 - Dendron schemas play a role similar to doctypes in WikiBonsai's type system (almanac).
 
 ### MediaWiki

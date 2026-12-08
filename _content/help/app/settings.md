@@ -34,6 +34,6 @@ The Vault page edits the vault's `config.toml`, which is shared across every Wik
 
 - **Vault name**: the display name for the vault.
 - **Membership**: which files belong to the vault for indexing, links, the tree, and search. You list include and exclude patterns, one per line. A pattern can be an exact path, a folder, or a glob like `*.tmp.md`. An include pattern re-admits a file that an exclude pattern would drop. Leave both empty to keep everything.
-- **Shared config**: lint, attribute, and semtree settings that also live in `config.toml`.
+- **Shared config**: lint, attribute, and knowtree settings that also live in `config.toml`.
 
 Settings persist in the vault's `.tendr/` directory, so each vault keeps its own preferences.

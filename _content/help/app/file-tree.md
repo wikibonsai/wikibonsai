@@ -2,7 +2,7 @@
 : tldr     :: "the plain folder view of the vault, with vault-aware file operations."
 : hypernym :: [[tools]]
 
-The file tree shows the vault as it is on disk: folders, markdown, and media. It is the file layout. This is different from the [[semantic-tree]], which shows how your topics relate in concept rather than where files sit on disk.
+The file tree shows the vault as it is on disk: folders, markdown, and media. It is the file layout. This is different from the [[knowledge-tree]], which shows how your topics relate in concept rather than where files sit on disk.
 
 - **Open**: click a file to open it (`Cmd+Click` for a new tab). Markdown opens in the [[editor]]; media opens in the [[file-viewer]].
 - **Create**: add files and folders inline from the toolbar or context menu. New markdown files scaffold by doctype, and name conflicts prompt you to open the existing file, adjust the name, or cancel.

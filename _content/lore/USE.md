@@ -40,7 +40,7 @@ Organizing files by type makes it easy to know what kind of content you're looki
 
 Document types determine what can be done with a markdown file, like what metadata attributes can be expected, what directory those documents are in, or what the filename prefixes are. These attributes are defined in the doctype file whose default is `t.doc.toml`. Doctypes are mostly defined by you, but there are three kinds of types that are generally expected: `index`, `entry`, and `template` doctypes.
 
-`Index` documents are used to build the [semantic tree][wibomd-repo-semtree] and can be thought of as the "trunk" of that tree. They typically contain metadata attributes and a markdown list outline of `- [[wikilinks]]` that represents the shape of the tree. If an index document is linked, it will be traversed in full and appended to the tree. (This is useful in breaking the tree up over multiple files.) Any other documents that are linked will be included as "leaves", but will not be traversed.
+`Index` documents are used to build the [knowledge tree][wibomd-repo-knowtree] and can be thought of as the "trunk" of that tree. They typically contain metadata attributes and a markdown list outline of `- [[wikilinks]]` that represents the shape of the tree. If an index document is linked, it will be traversed in full and appended to the tree. (This is useful in breaking the tree up over multiple files.) Any other documents that are linked will be included as "leaves", but will not be traversed.
 
 ```markdown
 // i.bonsai.md
@@ -74,9 +74,9 @@ Template documents are used to define what attributes can be expected for that p
 : pdate  ::
 ```
 
-## Cultivating A Semantic Tree
+## Cultivating A Knowledge Tree
 
-A flat collection of notes is hard to navigate once it grows beyond a handful of files. A semantic tree gives your concepts a place in a hierarchy -- like a table of contents for everything you know. It makes large gardens navigable and gives both people and agents a structured way to find and relate concepts.
+A flat collection of notes is hard to navigate once it grows beyond a handful of files. A knowledge tree gives your concepts a place in a hierarchy -- like a table of contents for everything you know. It makes large gardens navigable and gives both people and agents a structured way to find and relate concepts.
 
 Let's walk through how you might build one as you're reading a book. Say we're reading "[How To Read A Book][bk-how-to-read]": Create a file for the book and call it `bk.how-to-read-a-book.md` (the `bk.` prefix means that it is a `book` doctype). Add a heading for the first chapter. Then add some of the vocab words from that chapter:
 
@@ -115,7 +115,7 @@ As you continue reading, you might discover connections between ideas discussed 
 - what a [[demanding-reader]] does.
 ```
 
-Once you've read more of the book or gotten a feel for the subject-matter, you might integrate those concepts into your "semantic tree" or "knowledge bonsai", which takes the form of a markdown outline:
+Once you've read more of the book or gotten a feel for the subject-matter, you might integrate those concepts into your "knowledge tree" or "knowledge bonsai", which takes the form of a markdown outline:
 
 ```markdown
 // i.bonsai.md
@@ -133,7 +133,7 @@ Once you've read more of the book or gotten a feel for the subject-matter, you m
     - [[demanding-reader]]
 ```
 
-This outline represents a semantic tree that would look like this:
+This outline represents a knowledge tree that would look like this:
 
 ```mermaid
 graph TD;
@@ -177,7 +177,7 @@ It is also possible to split the tree into multiple files:
   - [[demanding-reader]]
 ```
 
-This builds a semantic tree mostly identical to the single-file one, with the extra index file `i.read` added:
+This builds a knowledge tree mostly identical to the single-file one, with the extra index file `i.read` added:
 
 ```mermaid
 graph TD;
@@ -224,11 +224,11 @@ By now, you might have a structure that looks something like this -- if you used
 
 ### In The Abstract
 
-When building out the semantic tree, it's helpful to think of it as a hierarchical map of #tags. The tree outlines what you know and orders concepts into a quick and easy to traverse structure. Each tag name should be unique and map to a particular sense of a word -- like wikipedia pages.
+When building out the knowledge tree, it's helpful to think of it as a hierarchical map of #tags. The tree outlines what you know and orders concepts into a quick and easy to traverse structure. Each tag name should be unique and map to a particular sense of a word -- like wikipedia pages.
 
 ## Mapping A Semantic Web
 
-A semantic tree tells you *where* a concept sits in a hierarchy. But concepts also have relationships that cut across the tree -- "active reading" isn't just a child of "read," it's also an attribute of "demanding reader" and involves "effort." Capturing these cross-cutting relationships turns your tree into a richer semantic web (in a [semantic space][how-chatgpt--meaning-space]).
+A knowledge tree tells you *where* a concept sits in a hierarchy. But concepts also have relationships that cut across the tree -- "active reading" isn't just a child of "read," it's also an attribute of "demanding reader" and involves "effort." Capturing these cross-cutting relationships turns your tree into a richer semantic web (in a [semantic space][how-chatgpt--meaning-space]).
 
 To map these relationships, pay attention to `:caml-attributes::[[and-wikiattrs]]`.
 
@@ -296,7 +296,7 @@ This is a concrete example of a process that generally includes these steps:
 - **Capture**: When you come across a new word, add it as a `[[wikiref]]` -- perhaps in a file representing the source where you found it.
 - **Verbalize**: Create a document for the concept and add a quick `def`inition or `tldr` for it -- consider writing a full essay about it.[^iyow]
 - **Connect**: Add `[[wikirefs]]` to the new doc or to documents that point to it.
-- **Integrate**: Find a place in your semantic tree that makes sense -- somewhere you can find it again later.
+- **Integrate**: Find a place in your knowledge tree that makes sense -- somewhere you can find it again later.
 
 These steps do not need to be carried out in a single sitting or even in this particular order. It could take a week to get around to creating a document and half a year to start connecting it to other things you know.
 
@@ -304,7 +304,7 @@ As a sidenote, WikiBonsai has kept in mind legacy information organization techn
 
 ## Appendix: In The Wild
 
-The semantic tree is a very useful orienting structure once many concepts have been integrated into it. To see some larger examples for guidance, see the cited [site-navs][wibomd-doc-cite--sites].
+The knowledge tree is a very useful orienting structure once many concepts have been integrated into it. To see some larger examples for guidance, see the cited [site-navs][wibomd-doc-cite--sites].
 
 ## Usage Note
 
@@ -352,5 +352,5 @@ The digital world cannot replace practical, hands-in-the-mud experience. No matt
 [wibomd-repo-transplant-starters--how-to-read-a-book]: <https://github.com/wikibonsai/transplant-starters/tree/main/bk.how-to-read-a-book>
 [wibomd-repo-tendr-cli]: <https://github.com/wikibonsai/tendr-cli>
 [wibomd-repo-tendr-skill]: <https://github.com/wikibonsai/tendr-skill>
-[wibomd-repo-semtree]: <https://github.com/wikibonsai/semtree>
+[wibomd-repo-knowtree]: <https://github.com/wikibonsai/knowtree>
 [wibomd-repo-vscode-tendr]: <https://github.com/wikibonsai/vscode-tendr>

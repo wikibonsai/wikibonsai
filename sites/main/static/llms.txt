@@ -8,7 +8,7 @@ WikiBonsai gives that pile a shape using syntax you already know:
 
 - `[[wikilinks]]` connect notes. `:supports::[[note]]` types the connection, and `![[note]]` embeds one.
 - `:key::value` attributes add structure you can query. When the value is a `[[wikiref]]`, it becomes a typed edge.
-- Index docs with lists of `[[wikirefs]]` build one semantic tree, so every note has a place, independent of folders.
+- Index docs with lists of `[[wikirefs]]` build one knowledge tree, so every note has a place, independent of folders.
 
 Then you recall by structure instead of reading everything. `tendr stat <note>` shows where a note sits in the tree and what links to and from it, so you know which few files to read next.
 
@@ -24,14 +24,14 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 
 - caml shares the `attr:: value` surface with Roam attributes, Dataview inline fields, and Logseq properties (caml supports the prefix-colon-free form). The delta: attributes with `[[wikiref]]` values become typed edges in the document graph, not just metadata.
 - Links inside YAML frontmatter do NOT count as references in core; frontmatter-link interop is handled separately (the obsmd layer).
-- Folder structure does not define hierarchy; semtree index docs do. A doc's tree position is independent of its filesystem location.
+- Folder structure does not define hierarchy; knowtree index docs do. A doc's tree position is independent of its filesystem location.
 - The canonical grammar is executable: exact syntax questions are answered by the spec test suites (wikirefs-spec, caml-spec), not prose docs.
 - Common words (doc, zombie, orphan, reftype, doctype) are terms of art here; see Terminology below.
 
 ## Docs
 
 - [Terminology](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/TERMS.md): read before assuming familiar vocabulary applies
-- [Interoperability](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/INTEROP.md): per-app comparisons (Obsidian, Roam, Logseq, SilverBullet, TiddlyWiki, Dendron) and which assumptions carry over; links down to per-package INTEROP.md files in wikirefs, caml, and semtree
+- [Interoperability](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/docs/INTEROP.md): per-app comparisons (Obsidian, Roam, Logseq, SilverBullet, TiddlyWiki, Dendron) and which assumptions carry over; links down to per-package INTEROP.md files in wikirefs, caml, and knowtree
 - [Getting Started](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/USE.md): workflows for setting up and tending a garden
 - [Design Principles](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/DESIGN.md): why the pieces are factored this way; semantic space mapping ambitions
 - [Privacy and Security](https://raw.githubusercontent.com/wikibonsai/wikibonsai/main/_content/lore/SECURE.md): data stays in plain text files under user control
@@ -40,7 +40,7 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 
 - [wikirefs](https://github.com/wikibonsai/wikirefs): `[[wikilinks]]`, typed `:reftype::[[links]]`, embeds `![[...]]`; kin to Obsidian and MediaWiki links
 - [caml](https://github.com/wikibonsai/caml): colon attributes; kin to Roam attrs, Dataview inline fields, Logseq properties, plus wikiref values
-- [semtree](https://github.com/wikibonsai/semtree): one semantic tree built from index-doc lists; kin to Dendron hierarchy without filename encoding
+- [knowtree](https://github.com/wikibonsai/knowtree): one knowledge tree built from index-doc lists; kin to Dendron hierarchy without filename encoding
 - [caudex-index](https://github.com/wikibonsai/caudex-index): lightweight in-memory graph database with first-class tree support; the index tooling builds over markdown
 - [treehouze-viz](https://github.com/wikibonsai/treehouze-viz): graph utilities and visualization
 - [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec): executable wikirefs grammar

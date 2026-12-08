@@ -24,4 +24,4 @@ Every command can be rebound in [[settings]], and the [[wizard]]'s `>` mode list
 | Zoom in / out / reset | `Cmd++` / `Cmd+-` / `Cmd+0` |
 | Zen mode / back to workspace | `Cmd+Shift+9` / `Cmd+Shift+0` |
 
-View-opening commands (file tree, editor, graph, search, outline, tags, semantic tree, context views) ship unbound; give them keys in [[settings]] if you switch views from the keyboard.
+View-opening commands (file tree, editor, graph, search, outline, tags, knowledge tree, context views) ship unbound; give them keys in [[settings]] if you switch views from the keyboard.

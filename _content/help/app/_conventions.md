@@ -4,11 +4,11 @@ How the notes in `docs/app/` are written. This is the feature-doc counterpart to
 
 ## Shape
 
-These docs are a small WikiBonsai garden: flat files, with the hierarchy living in `i.app.md` (the semtree index) and mirrored by each note's `hypernym` attribute. Never encode hierarchy in subdirectories.
+These docs are a small WikiBonsai garden: flat files, with the hierarchy living in `i.app.md` (the knowtree index) and mirrored by each note's `hypernym` attribute. Never encode hierarchy in subdirectories.
 
 Three kinds of note:
 
-- **index** (`i.app.md`): intro prose + the semtree. Every published note appears in the tree exactly once.
+- **index** (`i.app.md`): intro prose + the knowtree. Every published note appears in the tree exactly once.
 - **category** (`files-and-folders`, `editing`, `linking`, `views`, `user-interface`, `config`): one intro paragraph, then a bulleted child list where each bullet is `[[child]]: <the child's tldr>`.
 - **feature** (everything else): one or two intro paragraphs, then `##` sections.
 
@@ -38,7 +38,7 @@ Every note opens with CAML attributes, keys padded so the `::` align:
   - **vault** (not garden)
   - **note** / **markdown file** (not leaf)
   - **index doc** / **index file** (not trunk or branch)
-  - **the semantic tree** / **the hierarchy** (not "the bonsai")
+  - **the knowledge tree** / **the hierarchy** (not "the bonsai")
   - Standard structural terms are fine: node, hierarchy, root, parent, child, orphan. Arboreal metaphor for document roles (trunk, branch, leaf, graft, prune) is not.
   - Keep a playful idiom only when it reads naturally to a general audience and is also literally true (e.g. "turn over a new leaf").
   - The garden vocabulary still lives in the project `TERMS.md`; these end-user docs deliberately speak plainer.

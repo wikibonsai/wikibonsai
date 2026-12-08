@@ -2,7 +2,7 @@
 
 export type AppIconName =
   | 'fileTree'
-  | 'semtree'
+  | 'knowtree'
   | 'search'
   | 'graph'
   | 'outline'
@@ -37,7 +37,7 @@ export type AppIconName =
 
 export const APP_ICONS: Record<AppIconName, string> = {
   fileTree: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>',
-  semtree: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="5.8" r="3.4"/><path d="M12 16c0-4 0.5-6 1.5-7M12 16c0-2.5-1.5-3.5-3.2-4.4"/><circle cx="6.8" cy="10" r="2.2"/><path d="M7.5 16.5h9l-1.2 4h-6.6z" fill="currentColor" stroke="none"/></svg>',
+  knowtree: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="5.8" r="3.4"/><path d="M12 16c0-4 0.5-6 1.5-7M12 16c0-2.5-1.5-3.5-3.2-4.4"/><circle cx="6.8" cy="10" r="2.2"/><path d="M7.5 16.5h9l-1.2 4h-6.6z" fill="currentColor" stroke="none"/></svg>',
   search: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="m29 27.586l-7.552-7.552a11.018 11.018 0 1 0-1.414 1.414L27.586 29ZM4 13a9 9 0 1 1 9 9a9.01 9.01 0 0 1-9-9"/></svg>',
   graph: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M26 6a3.996 3.996 0 0 0-3.858 3H17.93A7.996 7.996 0 1 0 9 17.93v4.212a4 4 0 1 0 2 0v-4.211a7.95 7.95 0 0 0 3.898-1.62l3.669 3.67A3.95 3.95 0 0 0 18 22a4 4 0 1 0 4-4a3.95 3.95 0 0 0-2.019.567l-3.67-3.67A7.95 7.95 0 0 0 17.932 11h4.211A3.993 3.993 0 1 0 26 6M12 26a2 2 0 1 1-2-2a2 2 0 0 1 2 2m-2-10a6 6 0 1 1 6-6a6.007 6.007 0 0 1-6 6m14 6a2 2 0 1 1-2-2a2 2 0 0 1 2 2m2-10a2 2 0 1 1 2-2a2 2 0 0 1-2 2"/></svg>',
   outline: '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M10 6h18v2H10zm0 18h18v2H10zm0-9h18v2H10zM4 6h2v2H4zm0 18h2v2H4zm0-9h2v2H4z"/></svg>',

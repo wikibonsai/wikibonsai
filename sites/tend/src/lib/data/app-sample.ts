@@ -12,7 +12,7 @@ export interface FileRow {
   active?: boolean;
 }
 
-export interface SemRow {
+export interface KnowtreeRow {
   depth: number;
   name: string;
   doctype: Doctype;
@@ -126,7 +126,7 @@ export const FILE_TREE: FileRow[] = [
 ];
 
 // `tendr tree`, from the root index down through i.read
-export const SEM_TREE: SemRow[] = [
+export const KNOWTREE: KnowtreeRow[] = [
   { depth: 0, name: 'i.root', doctype: 'index', open: true },
   { depth: 1, name: 'bonsai', doctype: 'zombie' },
   { depth: 1, name: 'i.read', doctype: 'index', open: true },

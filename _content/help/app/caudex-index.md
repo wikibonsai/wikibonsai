@@ -10,7 +10,7 @@ When a vault opens, the app scans and parses every markdown file (off the main t
 
 - **Nodes** for every document, media file, and referenced name. Each node is in one of three states: **live** (the file exists), **zombie** (referenced but no file exists yet), or **void** (a query that matched nothing).
 - **Edges** for every reference: typed wikiattrs, wikilinks, and embeds, in both directions. This is what makes [[context]] backlinks, forward references, and unlinked mentions instant.
-- **Tree state** from the [[semantic-tree]], including orphans and structure warnings.
+- **Tree state** from the [[knowledge-tree]], including orphans and structure warnings.
 - **Connectivity**: isolates, orphans, and spurs for the phase view and the [[graph]].
 
 ## Durable Identity

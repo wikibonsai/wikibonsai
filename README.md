@@ -12,7 +12,7 @@
 
 > ⚠️ Please remember to backup all data and use version control.
 
-WikiBonsai extends markdown with `[[wiki]]` syntaxes, semantic trees, structured attributes, and graph visualizations. These mechanics build a structured knowledge layer in plain text. The same conventions that help people organize what they know also give AI agents a way to read, write, and reason over that knowledge.
+WikiBonsai extends markdown with `[[wiki]]` syntaxes, knowledge trees, structured attributes, and graph visualizations. These mechanics build a structured knowledge layer in plain text. The same conventions that help people organize what they know also give AI agents a way to read, write, and reason over that knowledge.
 
 Plain text is our common ground.
 
@@ -25,7 +25,7 @@ For more details, check out the full [guide][wibomd-doc-use] on getting started.
 ## How It Works
 
 1. **[`[[Wikirefs]]`][wibomd-repo-wikirefs]** -- Link concepts with wiki-style syntax for quick associative linking (a.k.a. "wikilink", "bidirectional link", "[internal link][mediawiki-internal-link]", etc.).
-2. **[Semantic Trees][wibomd-repo-semtree]** -- Organize concepts into a unified "[knowledge bonsai][reddit-musk]" that spans your collection of markdown files.
+2. **[Knowledge Trees][wibomd-repo-knowtree]** -- Organize concepts into a unified "[knowledge bonsai][reddit-musk]" that spans your collection of markdown files.
 3. **[Structured Attributes][wibomd-repo-caml-mkdn]** -- Add clean, [yaml][yaml]-like `:colon::attributes` metadata (with built-in `[[wikiref]]` support).
 4. **[Graph View][wibomd-repo-treehouze]** -- See and interact with the "[memory palace][memory-palace]" that emerges from relationships across your notes.
 
@@ -67,7 +67,7 @@ The following links point to repositories of the WikiBonsai project and are orga
 - For Use:
   - AI:
     - [germinator][wibomd-repo-germinator]: An AI-powered semantic seedling [germinator][demo-germinator] that generates starter semantic mappings of concepts which are easily transplantable into one's own digital garden.
-      - [semtree-germ][wibomd-repo-semtree-germ]: An earlier version of the germinator that focused on [semantic trees][demo-semtree-germ].
+      - [semtree-germ][wibomd-repo-semtree-germ]: An earlier version of the germinator that focused on [knowledge trees][demo-semtree-germ].
     - [tree-trainer][wibomd-repo-tree-trainer]: An AI-powered [tree trainer][demo-tree-trainer] that generates syntax trees for sentence(s).
     - [tendr-skill][wibomd-repo-tendr-skill]: A skill for AI agents to tend their knowledge base.
   - Notes:
@@ -91,7 +91,7 @@ The following links point to repositories of the WikiBonsai project and are orga
     - [remark-wikirefs][wibomd-repo-remark-wikirefs]: A [remark][git-remark] plugin to enable `[[wikirefs]]`.
   - Jekyll:
     - [jekyll-graph][wibomd-repo-jekyll-graph]: A jekyll plugin to generate graphs of blog content.
-    - [jekyll-semtree][wibomd-repo-jekyll-semtree]: A jekyll plugin to generate a semantic tree from index collections.
+    - [jekyll-semtree][wibomd-repo-jekyll-semtree]: A jekyll plugin to generate a knowledge tree from index collections.
     - [jekyll-wikirefs][wibomd-repo-jekyll-wikirefs]: A jekyll plugin to enable `[[wikirefs]]`.
   - Helpers:
     - [forage-search][wibomd-repo-forage]: A search package for string matching, regex, fuzzy search, across a markdown-based knowledge layer.
@@ -102,7 +102,7 @@ The following links point to repositories of the WikiBonsai project and are orga
     - [caml][wibomd-repo-caml-mkdn]: Base utilities for Colon Attribute Markup Language (`:colon::attributes`).
     - [caudex-index][wibomd-repo-caudex]: An index to cache and store WikiBonsai relationships.
     - [hue-styles][wibomd-repo-hue]: A package of theme defaults for WikiBonsai solutions.
-    - [semtree][wibomd-repo-semtree]: Base utilities for "semantic tree" or "knowledge bonsai" building in markdown.
+    - [knowtree][wibomd-repo-knowtree]: Base utilities for "knowledge tree" or "knowledge bonsai" building in markdown.
     - [treehouze-viz][wibomd-repo-treehouze]: Generalized graph utilities with minor specialized features for visualizing WikiBonsai-enabled markdown-based knowledge collections.
     - [trug-config][wibomd-repo-trug]: A config handler for WikiBonsai-style knowledge collections.
     - [twine-utils][wibomd-repo-twine]: Misc helpers for things like string, file, path, math handling.
@@ -184,6 +184,7 @@ Here's to making the road ahead a bit smoother for those that follow.
 [wibomd-repo-jekyll-garden]: <https://github.com/wikibonsai/jekyll-garden>
 [wibomd-repo-jekyll-garden-template]: <https://github.com/wikibonsai/jekyll-garden-template>
 [wibomd-repo-jekyll-wikirefs]: <https://github.com/wikibonsai/jekyll-wikirefs>
+[wibomd-repo-knowtree]: <https://github.com/wikibonsai/knowtree>
 [wibomd-repo-marked-caml]: <https://github.com/wikibonsai/marked-caml>
 [wibomd-repo-marked-wikirefs]: <https://github.com/wikibonsai/marked-wikirefs>
 [wibomd-repo-markdown-it-caml]: <https://github.com/wikibonsai/markdown-it-caml>
@@ -191,7 +192,6 @@ Here's to making the road ahead a bit smoother for those that follow.
 [wibomd-repo-remark-caml]: <https://github.com/wikibonsai/remark-caml>
 [wibomd-repo-remark-wikirefs]: <https://github.com/wikibonsai/remark-wikirefs>
 [wibomd-repo-ripple]: <https://github.com/wikibonsai/ripple-sync>
-[wibomd-repo-semtree]: <https://github.com/wikibonsai/semtree>
 [wibomd-repo-semtree-germ]: <https://github.com/wikibonsai/semtree-germ>
 [wibomd-repo-tendr-cli]: <https://github.com/wikibonsai/tendr-cli>
 [wibomd-repo-tendr-skill]: <https://github.com/wikibonsai/tendr-skill>

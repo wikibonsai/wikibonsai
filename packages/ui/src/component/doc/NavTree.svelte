@@ -20,7 +20,7 @@
      entries share one rule home; this component only shapes the nesting -->
 <style>
   ul { list-style: none; margin: 0; padding: 0; }
-  /* one indent step per semtree level: the nested ul belongs to a recursive child
+  /* one indent step per knowtree level: the nested ul belongs to a recursive child
      instance, which scoped `ul ul` can't see (svelte prunes it as unused) */
   li > :global(ul) { padding-left: 0.85rem; }
   li { margin: 0; }

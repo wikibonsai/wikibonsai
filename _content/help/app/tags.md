@@ -2,7 +2,7 @@
 : tldr     :: "#tags are lightweight string labels; the tags view gathers them across the vault."
 : hypernym :: [[tools]]
 
-A `#tag` is a plain string label. It is a quick way to mark and gather notes without creating a document or a typed relationship. You write a tag inline in a note, like `#todo`, and tendr collects every note that uses it. If you want a label that is a first-class concept with its own place in the hierarchy, make it a `[[wikiref]]` and add it to the [[semantic-tree]] instead.
+A `#tag` is a plain string label. It is a quick way to mark and gather notes without creating a document or a typed relationship. You write a tag inline in a note, like `#todo`, and tendr collects every note that uses it. If you want a label that is a first-class concept with its own place in the hierarchy, make it a `[[wikiref]]` and add it to the [[knowledge-tree]] instead.
 
 The tags view lists every tag in the vault:
 

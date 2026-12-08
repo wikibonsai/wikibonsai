@@ -40,7 +40,7 @@ So how do those "tiles" fit together? In WikiBonsai, there are two major structu
 
 The web relies on associativity. By freely and easily creating connections using references like `[[wikirefs]]`, we can leverage the mind's ability to draw meaningful connections between disparate concepts, ideas, sources, or memories. This unlocks free associativity in a collection of files, which increases the likelihood of rediscovering old material and stimulates creative serendipity. It also allows for retracing one's mental steps between concepts, which provides more ways to navigate directly from file to file than a hierarchical file system. This system supports several levels of gradation, with a formalized attribute of a concept like a `:synonym::[[wikiattr]]` or `:antonym::[[wikiattr]]` being "stronger" than a random connection like a `[[wikilink]]`. These "strong" associations connect our "tiles" and form a complex quilt of understanding[^weave] to cover the observable world.
 
-The other major structural component is a tree, which is a fundamental ordering structure[^maze]. The tree in WikiBonsai is a "semantic tree" or "knowledge bonsai" which outlines the [unification of one's knowledge][wibomd-doc-philosophy--the-tree]. It is a **tree of knowledge**: Each node in the tree is a particular sense of a word and the amount of generalization moves from more to less as you move from trunk to leaf. These trees are intuitive and crop up everywhere: When we make lists we are reifying branches on a priority tree, language is made comprehensible by grammar trees, and the text in the parenthesis of wikipedia-style (disambiguation) might be thought of path distinction of a semantic tree (ex: wiki > computer > window (computer) vs. wiki > house > window (house)). Bread > crumb > trails that appear in website navigation can be thought of as branch-paths of a (semantic) tree. A tree provides a away to orient one's self within the system and is a means of measuring progress toward the goal of maximizing understanding (or coverage) while minimizing the size of the bonsai[^refactor] (or number of tiles).
+The other major structural component is a tree, which is a fundamental ordering structure[^maze]. The tree in WikiBonsai is a "knowledge tree" or "knowledge bonsai" which outlines the [unification of one's knowledge][wibomd-doc-philosophy--the-tree]. It is a **tree of knowledge**: Each node in the tree is a particular sense of a word and the amount of generalization moves from more to less as you move from trunk to leaf. These trees are intuitive and crop up everywhere: When we make lists we are reifying branches on a priority tree, language is made comprehensible by grammar trees, and the text in the parenthesis of wikipedia-style (disambiguation) might be thought of path distinction of a knowledge tree (ex: wiki > computer > window (computer) vs. wiki > house > window (house)). Bread > crumb > trails that appear in website navigation can be thought of as branch-paths of a (knowledge) tree. A tree provides a away to orient one's self within the system and is a means of measuring progress toward the goal of maximizing understanding (or coverage) while minimizing the size of the bonsai[^refactor] (or number of tiles).
 
 ### Preserving Relational Integrity
 
@@ -98,9 +98,9 @@ WikiBonsai has been designed in such a way that it would be feasible to print fi
 
 Thus, WikiBonsai is designed to provide mechanics to make transitioning to analog, or interoperating between digital and analog, possible:
 
-#### [Semantic Tree][wibomd-repo-semtree]
+#### [Knowledge Tree][wibomd-repo-knowtree]
 
-- The semantic tree is built from a set of files whose job is only to define the tree. This means a print-out describing the tree would only span the number of pages that describe the tree, rather than being strewn across every single file in the collection by metadata or filename.
+- The knowledge tree is built from a set of files whose job is only to define the tree. This means a print-out describing the tree would only span the number of pages that describe the tree, rather than being strewn across every single file in the collection by metadata or filename.
 
 #### [Zettelkasten][site-zettel]
 
@@ -110,8 +110,8 @@ Thus, WikiBonsai is designed to provide mechanics to make transitioning to analo
 
 - _Dictionaries and Thesauri_: A [caml][wibomd-repo-caml-mkdn] or [yaml][yaml] style metadata attribute can be used to give a word or document a short sentence to paragraph length definition or description.
 - _Encyclopedias and Wikipedia_: A file's content can be thought of as an "entry" from the encyclopedia or wikipedia.
-- _Table of Contents, Indexes_: The semantic tree might be thought of as a large "table of contents" for one's collection of notes (the "vault" or "digital garden") and the file system might be thought of as an alpha-ordered index of files, depending on how one organizes their directory structure.
-- _Dewey Decimal, Taxonomies, Faceted Indices_: The semantic tree is similar to the Dewey Decimal System in that it builds a conceptual hierarchy that makes navigation of vast amounts of information fast and intuitive. `[[Wikirefs]]`, specifically wikiattrs, provide a way to organize, search, and navigate notes based on facets.
+- _Table of Contents, Indexes_: The knowledge tree might be thought of as a large "table of contents" for one's collection of notes (the "vault" or "digital garden") and the file system might be thought of as an alpha-ordered index of files, depending on how one organizes their directory structure.
+- _Dewey Decimal, Taxonomies, Faceted Indices_: The knowledge tree is similar to the Dewey Decimal System in that it builds a conceptual hierarchy that makes navigation of vast amounts of information fast and intuitive. `[[Wikirefs]]`, specifically wikiattrs, provide a way to organize, search, and navigate notes based on facets.
 
 
 [^carmack]: Also, see [Carmack's advice][utb-carmack] on using a single programming language across an entire project.
@@ -124,7 +124,7 @@ Thus, WikiBonsai is designed to provide mechanics to make transitioning to analo
 [^refactor]: The process of whittling down the tree stems can be thought of as "refactoring", which is a concept in software that describes the process of simplifying a software system similar to editing writing. Working with a tree such as this can give nontechnical people practice with this process of refactoring.
 [^rust]: Rust was another consideration but at the time of development there weren't any markdown parsers with plugin capabilities. Also, many popular and extensible productivity tools already exist in the Javascript ecosystem.
 [^symbolic-ai]: These structures may relate to the symbols sought by the symbolic AI community.
-[^tree-nav]: The (semantic) tree would then be the most efficient route of traversal through the set of said tiles.
+[^tree-nav]: The (knowledge) tree would then be the most efficient route of traversal through the set of said tiles.
 [^weave]: A motto of this project is: "Meaning is in the weave".
 [^universal-interface]: [Article][pst-txt] and [video][utb-lex-karpathy].
 
@@ -156,5 +156,5 @@ Thus, WikiBonsai is designed to provide mechanics to make transitioning to analo
 [wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/USE.md>
 
 [wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml-mkdn>
-[wibomd-repo-semtree]: <https://github.com/wikibonsai/semtree>
+[wibomd-repo-knowtree]: <https://github.com/wikibonsai/knowtree>
 [wibomd-repo-wikirefs]: <https://github.com/wikibonsai/wikirefs>

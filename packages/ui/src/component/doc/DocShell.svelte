@@ -7,7 +7,7 @@
   import NavTree from './NavTree.svelte';
 
   // nav groups are built server-side from the content collections: each group is
-  // headed by its index doc ('i.*') and nested by that index's semtree (see
+  // headed by its index doc ('i.*') and nested by that index's knowtree (see
   // $ui/content/load's nav); groups without a doc-mapping tree list alphabetically.
   export let nav: NavGroup[];
   export let base: string;          // the collection's route, e.g. '/lore'; its landing is the Overview

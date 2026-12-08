@@ -1,12 +1,12 @@
 <script context="module" lang="ts">
-  export type DemoKind = 'context' | 'semtree' | 'doctypes' | 'rename' | 'modes' | 'zen' | 'graph' | 'capture';
+  export type DemoKind = 'context' | 'knowtree' | 'doctypes' | 'rename' | 'modes' | 'zen' | 'graph' | 'capture';
 </script>
 
 <script lang='ts'>
   // a focused, css-drawn slice of the app for one landing feature, built from the
   // same pane pieces as AppWindow (./app/) over the same vault and note.
   import type { RefLine } from '$lib/data/app-sample';
-  import { NOTE_NAME, REFS_TO_NOTE, SEM_TREE, WIZARD_HITS, WIZARD_QUERY } from '$lib/data/app-sample';
+  import { NOTE_NAME, REFS_TO_NOTE, KNOWTREE, WIZARD_HITS, WIZARD_QUERY } from '$lib/data/app-sample';
   import type { DoctypeChoice, TomlLine } from '$lib/data/app-doctypes';
   import { ATTR_TOML, CREATE_NAME, DOCTYPE_CHOICES, DOCTYPE_TOML, TOML_CLASS, createTarget } from '$lib/data/app-doctypes';
   import { INDEX_NOTE_SOURCE, TAGGED_NOTE_SOURCE } from '$lib/data/app-tokens';
@@ -19,7 +19,7 @@
   import GraphView from './app/GraphView.svelte';
   import NodeDot from './app/NodeDot.svelte';
   import NoteEditor from './app/NoteEditor.svelte';
-  import SemTree from './app/SemTree.svelte';
+  import Knowtree from './app/Knowtree.svelte';
   import WizardPanel from './app/WizardPanel.svelte';
   import AppWindow from './AppWindow.svelte';
 
@@ -52,11 +52,11 @@
       <div class="col side"><ContextPhase></ContextPhase></div>
     </div>
   </AppFrame>
-{:else if kind === 'semtree'}
+{:else if kind === 'knowtree'}
   <AppFrame {label} height="22rem" stack={true}>
     <!-- the tree, the index whose bullets grow it, and a note tagged with one of its branches -->
     <div class="cols tag-split">
-      <div class="col side"><SemTree rows={SEM_TREE.slice(2, 9)}></SemTree></div>
+      <div class="col side"><Knowtree rows={KNOWTREE.slice(2, 9)}></Knowtree></div>
       <div class="col main">
         <NoteEditor mode="edit" lines={untimed(INDEX_NOTE_SOURCE)} title="Reading Index" ancestors={['i.root']} foldable={[6, 7]} cursorLine={10} interactive={false}></NoteEditor>
       </div>

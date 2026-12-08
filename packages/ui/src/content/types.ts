@@ -76,7 +76,7 @@ export interface DocMeta {
   thread: ThreadMeta | null;     // twitter/X info (threads only)
 }
 
-/** a node in a docs sidebar nav tree (nested when the group's index provides a semtree) */
+/** a node in a docs sidebar nav tree (nested when the group's index provides a knowtree) */
 export interface NavNode {
   slug: string;
   title: string;

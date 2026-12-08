@@ -8,7 +8,7 @@ if (browser) {
   throw new Error(`trees can only be imported server-side`);
 }
 
-// a 'bonsai tree' / 'semantic tree': one markdown file in a trees dir
+// a 'bonsai tree' / 'knowledge tree': one markdown file in a trees dir
 export interface Tree {
   fname: string;      // the filename (basename) of the markdown file ('_index' for the index tree)
   route: string;      // where the tree renders: `${baseUrl}/` for the index, else `${baseUrl}/${slug}`

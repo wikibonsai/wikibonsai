@@ -20,7 +20,7 @@ The workspace is the overall layout of the app: the panes, tabs, and sidebars th
 ## Chrome
 
 - **Activity bar**: the icon rail on the left edge opens each tool. Drag icons to reorder them, or right-click an icon for that tool's settings.
-- **Sidebars**: the left sidebar holds the file and semantic trees, the right sidebar holds the [[context]] views. Toggle them with `Cmd+Shift+-` and `Cmd+Shift++`.
+- **Sidebars**: the left sidebar holds the file and knowledge trees, the right sidebar holds the [[context]] views. Toggle them with `Cmd+Shift+-` and `Cmd+Shift++`.
 - **Status bar**: shows the editor mode (see [[editor]]), cursor position, character and word counts, an unsaved-changes indicator, and the zoom level.
 - **Zoom**: `Cmd++`, `Cmd+-`, and `Cmd+0` scale the whole interface.
 
