@@ -17,10 +17,10 @@ The recent list and the last opened vault persist across app restarts.
 
 ## Setting Up a Vault
 
-A folder becomes a vault when it carries the vault marker (`.tendr/init.json`) or a legacy `config.toml` / `config.yaml` at its root. When you point the app at a plain folder, you can set it up two ways:
+A folder becomes a vault when it holds a `.tendr/` folder at its root. That folder is the vault marker. When you point the app at a plain folder, you can set it up two ways:
 
-- **Fresh**: writes just the marker, nothing else. You bring your own structure.
-- **From a starter**: seed the vault from a [transplant-starter](https://github.com/wikibonsai/transplant-starters) template. Starters are fetched from the registry. If you are offline, the app falls back to starters bundled with the build. Either way the setup is atomic, so you never get a half-written vault, and its provenance (starter name, version, time) is recorded in `.tendr/init.json`.
+- **Fresh**: writes just the marker (`.tendr/` and its `.gitignore`), nothing else. You bring your own structure.
+- **From a starter**: seed the vault from a [transplant-starter](https://github.com/wikibonsai/transplant-starters) template. Starters are fetched from the registry. If you are offline, the app falls back to starters bundled with the build. Either way the setup is atomic, so you never get a half-written vault, and its provenance (starter name, version, time) is recorded in `.tendr/starter.json`.
 
 ## External Edits
 
@@ -34,4 +34,4 @@ The app recognizes its own writes and ignores them, so saving in the app never b
 
 ## The `.tendr/` Directory
 
-`.tendr/` at the vault root holds the vault marker plus app-local state: [[workspace]] layout and [[settings]]. The marker and its `.gitignore` are meant to be committed. The rest stays local to your machine.
+`.tendr/` at the vault root is the vault marker. It also holds app-local state: [[workspace]] layout and [[settings]]. Its `.gitignore` and a starter's `starter.json` are meant to be committed. The rest stays local to your machine.
