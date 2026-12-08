@@ -24,7 +24,10 @@
     PRIMITIVES,
     USE_IT,
     URL_HYBRID,
+    URL_LEARNING,
+    URL_SENSEMAKING,
     URL_TWO_HARD,
+    URL_WORKING,
     repo,
     spec,
   } from '$lib/components/landing/data';
@@ -90,8 +93,9 @@
     </div>
     <p class="aside">
       WikiBonsai-style markdown unlocks graph-building from plain text.
-      And the graph's shape is engineered to remain true to how knowledge and learning actually <a href={URL_HYBRID}>work</a>.
+      And the graph's shape is engineered to remain true to how <a href={URL_HYBRID} target="_blank" rel="noopener noreferrer">knowledge</a> and <a href={URL_LEARNING} target="_blank" rel="noopener noreferrer">learning</a> actually <a href={URL_WORKING} target="_blank" rel="noopener noreferrer">work</a>.
     </p>
+    <p class="thread"><a href={URL_SENSEMAKING} target="_blank" rel="noopener noreferrer">Sensemaking, the WikiBonsai way →</a></p>
     <FunnelGraph />
   </LandingSection>
 
@@ -336,6 +340,20 @@ Pairs with [[pruning]].</pre>
   }
 
   .aside a:hover {
+    color: var(--hover-color);
+  }
+
+  /* the thread behind the aside's claim, set apart and heavier than its inline links */
+  .thread {
+    margin: 1rem 0 0;
+    font-weight: 600;
+  }
+
+  .thread a {
+    color: var(--link-color);
+  }
+
+  .thread a:hover {
     color: var(--hover-color);
   }
 

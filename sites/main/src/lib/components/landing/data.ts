@@ -28,6 +28,9 @@ export const GITHUB_MARK: string = 'M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13
 
 export const URL_TWO_HARD    : string = 'https://martinfowler.com/bliki/TwoHardThings.html';
 export const URL_HYBRID      : string = 'https://x.com/TivadarDanka/status/2037507164907110791';
+export const URL_LEARNING    : string = 'https://x.com/EfratFurst/status/1776539136603644187';
+export const URL_WORKING     : string = 'https://x.com/sketchplanator/status/1353363750989029378';
+export const URL_SENSEMAKING : string = 'https://x.com/wibomd/status/1703930973371412699';
 
 ////
 // syntax samples
