@@ -72,12 +72,13 @@
   <LandingSection
     id="standard"
     kicker="Why WikiBonsai"
-    title="Problem: Markdown Is Text, Not A Graph">
+    title="Problem: Files Pile Up, But Don't Add Up">
     <p class="lede" slot="lede">
       <strong>Solution:</strong>
-      Formalize syntax standards in markdown that can build a graph.
-      The primitives below supply its links, attributes, and hierarchy, each in plain text.
-      The result is light, legible, editable, and checkable.
+      Embed meaning directly in the markdown.
+      The syntaxes below let each note say what it links to, what it is, and where it belongs.
+      From these syntaxes, a graph can naturally emerge and function as a database that's light, legible, editable, and checkable.
+      No external database required, though you can still connect one.
     </p>
     <div class="grid grid-3">
       {#each PRIMITIVES as primitive}
@@ -105,7 +106,7 @@
     kicker="For App Users"
     title="Use It">
     <p class="lede" slot="lede">
-      Tend a garden in the editor you already like.
+      Tend your thoughts in the manner you like.
       The text stays yours while the tools come and go.
     </p>
     <div class="grid grid-3">
@@ -139,7 +140,7 @@
     </svelte:fragment>
     <PromptBlock slot="side" lines={MAKE_IT_PROMPT} />
     <LandingSubsection title="Core packages">
-      <svelte:fragment slot="lede">The engine and its parts. Depend on the whole engine or only the parts you need.</svelte:fragment>
+      <svelte:fragment slot="lede">The system and its parts. Depend on the whole engine or only the components you need.</svelte:fragment>
       <div class="grid">
         <LinkCard {...MAKE_IT_ENGINE} mono={true} />
         <div class="grid grid-3">
@@ -177,10 +178,10 @@
         WikiBonsai formalizes syntaxes and workflows that have already begun to grow:
         <code>[[wikilinks]]</code> have become a de facto standard.
         <code>:attributes::</code> are sprinkled across implementations in various forms.
-        And many different kinds of <code>- hierarchy</code> exist, but no one agrees on the specific syntax or structure.
+        And many different kinds of <code>- outlines</code> exist. This project provides tooling for these specific syntaxes and structures.
       </p>
       <p class="prose why">
-        So each piece is its own module in the Unix spirit: It does one job and works on its own.
+        So each piece of the project was made in the Unix spirit: It does one job and works on its own.
         Yet the pieces build toward a synthesized unity that works in harmony.
         Take <code>[[wikirefs]]</code> by itself or grow the whole garden.
       </p>
