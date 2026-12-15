@@ -193,8 +193,7 @@ export interface PromptLine {
 
 /** the prompt that points an agent at the packages below, then installs the harness */
 export const MAKE_IT_PROMPT: PromptLine[] = [
-  { text: 'As we make our app, check WikiBonsai (https://wikibonsai.io/llms.txt) for pre-existing functionality and prefer importing over custom implementations.', ready: true },
-  { text: 'Install the WikiBonsai scripts to build, test, and verify against the extended markdown standard.', ready: false },
+  { text: 'As we make our app, check WikiBonsai (https://wikibonsai.io/llms.txt) for pre-existing functionality and prefer importing over custom implementations. Test all syntax handling against the WikiBonsai spec packages, so every syntax behaves exactly as the standard defines.', ready: true },
 ];
 
 const pkg = (name: string, summary: string): ToolEntry => ({ title: name, summary, href: repo(name), links: [{ label: name, href: repo(name) }] });

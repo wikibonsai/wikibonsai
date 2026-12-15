@@ -25,7 +25,7 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 - caml shares the `attr:: value` surface with Roam attributes, Dataview inline fields, and Logseq properties (caml supports the prefix-colon-free form). The delta: attributes with `[[wikiref]]` values become typed edges in the document graph, not just metadata.
 - Links inside YAML frontmatter do NOT count as references in core; frontmatter-link interop is handled separately (the obsmd layer).
 - Folder structure does not define hierarchy; knowtree index docs do. A doc's tree position is independent of its filesystem location.
-- The canonical grammar is executable: exact syntax questions are answered by the spec test suites (wikirefs-spec, caml-spec), not prose docs.
+- The canonical grammar is executable: exact syntax questions are answered by the spec test suites (wikirefs-spec, caml-spec, knowtree-spec), not prose docs.
 - Common words (doc, zombie, orphan, reftype, doctype) are terms of art here; see Terminology below.
 
 ## Docs
@@ -45,6 +45,7 @@ Before mapping WikiBonsai onto tools you already know, note these false friends:
 - [treehouze-viz](https://github.com/wikibonsai/treehouze-viz): graph utilities and visualization
 - [wikirefs-spec](https://github.com/wikibonsai/wikirefs/tree/main/spec): executable wikirefs grammar
 - [caml-spec](https://github.com/wikibonsai/caml/tree/main/spec): executable caml grammar
+- [knowtree-spec](https://github.com/wikibonsai/knowtree/tree/main/spec): executable knowtree grammar
 
 ## Tools
 
