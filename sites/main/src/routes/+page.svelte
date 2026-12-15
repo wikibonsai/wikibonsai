@@ -504,6 +504,17 @@ Pairs with [[pruning]].</pre>
     .grid-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    /* an odd card out spans the row, so two columns stay even */
+    .grid-3 > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-3 > :global(:last-child:nth-child(odd)) {
+      grid-column: auto;
+    }
   }
 
   @media (min-width: 768px) {
