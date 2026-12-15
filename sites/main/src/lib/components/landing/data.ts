@@ -209,17 +209,15 @@ const group = (title: string, names: string[], summary: string): ToolEntry => ({
   links: names.map((name: string): RepoLink => ({ label: name, href: repo(name) })),
 });
 
-/** the engine's parts by role: what the vault holds, what you do with it, and how you show it */
+/** the engine's parts by role: what the vault holds, how you show it, and the utilities that set it up and work with it */
 export const MAKE_IT_GROUPS: ToolEntry[] = [
-  group('index', ['caudex-index', 'trug-config', 'almanac-types'],
-    'What the vault holds. caudex-index keeps links, attributes, and the knowledge tree in an in-memory graph, ready to query. '
-    + 'trug-config reads and edits config.toml without losing comments. almanac-types resolves doctypes and validates attributes.'),
-  group('operations', ['thresh-scan', 'ripple-sync', 'forage-search'],
-    'What you do with it. thresh-scan reads file contents into structured docs. '
-    + 'ripple-sync plans the follow-on edits for a rename or a move. forage-search finds notes by literal, regex, or fuzzy match, along with unlinked mentions.'),
+  group('index', ['caudex-index'],
+    'What the vault holds. caudex-index keeps links, attributes, and the knowledge tree in an in-memory graph, ready to query.'),
   group('graphs', ['treehouze-viz', 'markgraphs'],
     'How you show it. treehouze-viz renders the whole garden as one graph in 2D, 3D, or VR. '
     + 'markgraphs draws an interactive tree from a markdown outline and a web from its caml attributes.'),
+  group('utils', ['trug-config', 'almanac-types', 'myco-io', 'ripple-sync', 'forage-search'],
+    'How you set it up and work with it. Config, doctypes, file I/O, rename follow-through, and search.'),
 ];
 
 ////
