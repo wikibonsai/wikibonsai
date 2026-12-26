@@ -29,7 +29,7 @@ export const VERSION: string = '0.1.0';
 export const URL_RELEASE: string = `https://github.com/wikibonsai/tendr-app/releases/tag/v${VERSION}`;
 export const URL_RELEASE_ASSETS: string = `https://github.com/wikibonsai/tendr-app/releases/download/v${VERSION}`;
 // the release lead fills this from `shasum -a 256 tendr_0.1.0_aarch64.dmg`
-export const SHA256_MACOS_AARCH64_DMG: string = '9a0515b1909deb7aed240525b8f141ebd76db0cdfe8f04e8e034c5049da546d6';
+export const SHA256_MACOS_AARCH64_DMG: string = '0d1be3d7bb02ae1f4e9e0687a05e99f99919f8ddc654aa9e5fb0fde6d01abb69';
 
 export const release: Release = {
   version: VERSION,
