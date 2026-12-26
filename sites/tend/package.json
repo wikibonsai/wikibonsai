@@ -26,12 +26,12 @@
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.15",
-    "@wikibonsai/caml": "^0.0.12",
-    "@wikibonsai/hue-styles": "file:../../../base/hue-styles",
-    "@wikibonsai/marked-caml": "file:../../../parser/marked-caml",
-    "@wikibonsai/marked-wikirefs": "file:../../../parser/marked-wikirefs",
-    "@wikibonsai/twine-utils": "^0.0.0",
-    "@wikibonsai/wikirefs": "^0.0.14",
+    "@wikibonsai/caml": "^0.1.0",
+    "@wikibonsai/hue-styles": "^0.1.0",
+    "@wikibonsai/marked-caml": "^0.1.0",
+    "@wikibonsai/marked-wikirefs": "^0.1.0",
+    "@wikibonsai/twine-utils": "^0.1.0",
+    "@wikibonsai/wikirefs": "^0.1.0",
     "marked": "^15.0.4",
     "marked-footnote": "^1.4.0",
     "shiki": "^4.5.0"

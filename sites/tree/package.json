@@ -26,8 +26,8 @@
     "encyclopedia-map": "node scripts/encyclopedia-map.mjs"
   },
   "dependencies": {
-    "@wikibonsai/hue-styles": "file:../../../base/hue-styles",
-    "@wikibonsai/wikirefs": "^0.0.14",
+    "@wikibonsai/hue-styles": "^0.1.0",
+    "@wikibonsai/wikirefs": "^0.1.0",
     "three": "^0.185.1"
   },
   "devDependencies": {
