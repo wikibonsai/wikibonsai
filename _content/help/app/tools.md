@@ -4,7 +4,7 @@
 
 Tools are the features you reach for while working. Each one has an icon in the sidebar and can open in any pane of the [[workspace]]. Turn individual tools on or off on the Tools page of [[settings]]; a disabled tool is hidden and its commands stop working.
 
-- [[editor]]: a markdown editor with three modes: plain source, live preview that renders as you type, and full preview.
+- [[editor]]: a markdown editor with three modes: raw edit, live render-as-you-type, and full preview.
 - [[file-tree]]: the plain folder view of the vault, with vault-aware file operations.
 - [[file-viewer]]: media files open in a viewer pane: images, audio, video, and pdf.
 - [[daily-note]]: one click opens today's note, creating it from your daily doctype if needed.
