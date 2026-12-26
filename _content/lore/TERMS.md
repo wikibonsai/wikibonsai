@@ -36,7 +36,7 @@ See [relationship kinds](#relkinds).
 
 ### Tree
 
-The (semantic) `tree` or "knowledge bonsai" is the central ordering structure. It is not like a typical computer science tree [data structure][wiki-data-structure] in that it is not mainly for fast access like a [binary tree][wiki-binary-tree] or a [red black tree][wiki-red-black-tree] might. Rather, it is a hierarchical structure whose primary aim is to hold the shape of a tree as an aid for the user as they manually design, define, and refine.
+The knowledge `tree` or "knowledge bonsai" is the central ordering structure. It is not like a typical computer science tree [data structure][wiki-data-structure] in that it is not mainly for fast access like a [binary tree][wiki-binary-tree] or a [red black tree][wiki-red-black-tree] might. Rather, it is a hierarchical structure whose primary aim is to hold the shape of a tree as an aid for the user as they manually design, define, and refine.
 
 The tree expects every nodes' name to be unique and that each name is a particular [word sense][wiki-word-sense].
 
