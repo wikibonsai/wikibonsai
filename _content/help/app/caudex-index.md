@@ -2,7 +2,7 @@
 : tldr     :: "the in-memory knowledge index that makes backlinks, zombies, and the tree instant."
 : hypernym :: [[i.app]]
 
-The index is tendr's running model of everything in your vault: which notes exist, how they link to each other, and where they sit in the hierarchy. It is what makes backlinks, orphan detection, and the tree appear instantly instead of being recomputed from files every time. You never edit the index directly. It is built and kept up to date for you, using [caudex](https://github.com/wikibonsai/caudex).
+The index is tendr's running model of everything in your vault: which notes exist, how they link to each other, and where they sit in the hierarchy. It is what makes backlinks, orphan detection, and the tree appear instantly instead of being recomputed from files every time. You never edit the index directly. It is built and kept up to date for you, using [caudex-index](https://github.com/wikibonsai/caudex-index).
 
 When a vault opens, the app scans and parses every markdown file (off the main thread, so the interface stays responsive) and builds a graph of nodes and edges that every view reads from.
 

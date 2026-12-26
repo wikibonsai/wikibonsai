@@ -155,6 +155,6 @@ Thus, WikiBonsai is designed to provide mechanics to make transitioning to analo
 [wibomd-doc-phil--studying-to-tile-the-world]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md#studying-to-tile-the-world>
 [wibomd-doc-use]: <https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/USE.md>
 
-[wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml-mkdn>
+[wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml>
 [wibomd-repo-knowtree]: <https://github.com/wikibonsai/knowtree>
 [wibomd-repo-wikirefs]: <https://github.com/wikibonsai/wikirefs>

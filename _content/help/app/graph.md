@@ -2,7 +2,7 @@
 : tldr     :: "your vault as a force-directed map, with tree edges and link edges, in 2d or 3d."
 : hypernym :: [[tools]]
 
-The graph shows your whole vault as an interactive map of nodes and edges, powered by [treehouze](https://github.com/wikibonsai/treehouze). Use it when you want to see how your notes connect overall, rather than one note at a time. Two kinds of edge share the picture: tree edges from the [[knowledge-tree]] and link edges from [[links]], each drawn in its own style so the two stay easy to tell apart.
+The graph shows your whole vault as an interactive map of nodes and edges, powered by [treehouze-viz](https://github.com/wikibonsai/treehouze-viz). Use it when you want to see how your notes connect overall, rather than one note at a time. Two kinds of edge share the picture: tree edges from the [[knowledge-tree]] and link edges from [[links]], each drawn in its own style so the two stay easy to tell apart.
 
 ## Reading the Graph
 

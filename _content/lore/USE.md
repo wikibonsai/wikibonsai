@@ -348,7 +348,7 @@ The digital world cannot replace practical, hands-in-the-mud experience. No matt
 
 [wibomd-repo-bed-starter]: <https://github.com/wikibonsai/transplant-starters/tree/main/minima>
 [wibomd-repo-transplant-starters]: <https://github.com/wikibonsai/transplant-starters>
-[wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml-mkdn>
+[wibomd-repo-caml-mkdn]: <https://github.com/wikibonsai/caml>
 [wibomd-repo-transplant-starters--how-to-read-a-book]: <https://github.com/wikibonsai/transplant-starters/tree/main/bk.how-to-read-a-book>
 [wibomd-repo-tendr-cli]: <https://github.com/wikibonsai/tendr-cli>
 [wibomd-repo-tendr-skill]: <https://github.com/wikibonsai/tendr-skill>
