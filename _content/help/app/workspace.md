@@ -16,7 +16,7 @@ The workspace is the overall layout of the app: the panes, tabs, and sidebars th
 
 - Each pane holds a row of tabs. Cycle through them with `Cmd+Alt+ArrowLeft` and `Cmd+Alt+ArrowRight` (this wraps around).
 - The `+` at the end of the row opens a blank, untitled tab.
-- Close a tab with `Cmd+W`, and reopen the last closed tab with `Cmd+Shift+T`. `Cmd+W` closes note and media tabs, never a tool; on a pane with no tabs it closes the pane. Closing a tab hands focus to the tab beside it.
+- Close a tab with `Cmd+W`, and reopen the last closed tab with `Cmd+Shift+T`. `Cmd+W` closes note and media tabs, never a tool; on a pane with no tabs it closes the pane. Closing a tab hands focus to the tab beside it. A tab whose file is gone and that holds no unsaved edits is not kept for reopening.
 - Drag a tab from one pane to another to move that document across the layout. `Cmd`+click or `Shift`+click selects several tabs to drag together.
 
 ## Chrome

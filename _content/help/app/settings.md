@@ -25,7 +25,7 @@ The Files page covers how documents are handled:
 
 - **Name for untitled docs**: when you create a doc without a name (and its [[doctypes]] has no name pattern), generate either a zettel id (a timestamp, always unique) or a deduped `untitled` name.
 - **Automatic tabs**: open a file when you create it, open the note a `jot` lands in, and close a tab when its file is deleted. A deleted file's tab with unsaved edits stays open so you can save a copy.
-- **Confirmations**: a master switch plus a per-action list of which actions ask before they run, grouped into file operations and knowledge base operations. Choosing "don't show this again" on a prompt turns that action off here.
+- **Confirmations**: a master switch plus a per-action list of which actions ask before they run, grouped into file operations and knowledge base operations. Choosing "don't show this again" on a prompt turns that action off here. The **Name already in use** dialog and its name field always ask; the master switch does not change them.
 - **When a name is already in use**: the default policy, on create or rename, for a name another file already has. The choices are Ask every time (the default), Open existing, Pick another name, Overwrite (the other file is deleted), and Abort.
 - **When a file is deleted**: Move to the trash (the default) or Delete permanently. This applies to every delete, including the file an overwrite replaces. The trash can be undone; a permanent delete cannot.
 

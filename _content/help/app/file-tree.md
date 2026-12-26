@@ -86,7 +86,7 @@ File and folder deletion each have a toggle under Confirmations on the Files pag
 Links find notes by name, so a note's name must be unique across the whole vault, ignoring letter case. The same goes for media files. When a name you give a file is one another file already has, the **Name already in use** dialog says where that file is and offers:
 
 - **Open existing**: open the other file instead. Nothing is created, renamed, or moved.
-- **Pick another name**: a name field opens so you can type a different name. This is the default button, so `Enter` picks it. A name that is taken too asks again.
+- **Pick another name**: a name field opens so you can type a different name. This is the default button, so `Enter` picks it. A name that is taken too asks again. The dialog and this name field ask even with the confirmation master switch in [[settings]] off.
 - **Overwrite**: remove the other file, then create, rename, or move. The other file goes where the delete setting says, and the dialog tells you which: "Overwrite moves that file to the trash." or "Overwrite deletes that file permanently. This cannot be undone."
 - **Abort**: do nothing. Closing the dialog does the same.
 
