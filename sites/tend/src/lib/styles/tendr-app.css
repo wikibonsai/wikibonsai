@@ -32,7 +32,7 @@
   /* node dots: fixed band in dark */
   --wb-node-zombie: var(--wb-accent-text-color);
   --wb-node-band-fixed: var(--wb-accent-color-light);
-  /* graph (treehouze): links take --wb-accent-color-light, background the editor bg */
+  /* graph (treehouze-viz): links take --wb-accent-color-light, background the editor bg */
   --th-link: var(--wb-accent-color-light);
   --th-text: #e0e0e0;
   --th-text-secondary: #ccc;

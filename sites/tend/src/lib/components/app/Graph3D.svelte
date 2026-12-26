@@ -1,13 +1,13 @@
 <script lang='ts'>
-  // the graph's 3d dim as treehouze draws it (treehouze-viz render/clay3d.js, render/stripes
+  // the graph's 3d dim as treehouze-viz draws it (treehouze-viz render/clay3d.js, render/stripes
   // hybridLinkStyle3D, graph/camera.js), over the real per-kind 3d layouts in app-graph.ts:
   //   camera: fov 50, framed per kind as camera.js does, drag to orbit
   //   nodes: flat (unlit) spheres, radius 6, color x 0.75 at 0.9 alpha, a tilted torus band
   //   current node: radius x 1.6, lightened, bloom glow
   //   fam links: solid, width 1, link color at 0x88 alpha
   //   ref links: dashed [2, 4], curvature 0.25 turned 90 degrees, 0x66 alpha, 4 particles each
-  //   labels: none at rest (treehouze's 0.08-alpha css2d labels do not show at the framed zoom)
-  // drawn on a canvas each frame (treehouze renders webgl), depth sorted far to near.
+  //   labels: none at rest (treehouze-viz's 0.08-alpha css2d labels do not show at the framed zoom)
+  // drawn on a canvas each frame (treehouze-viz renders webgl), depth sorted far to near.
   import { onMount } from 'svelte';
   import type { VaultNode } from '$lib/data/app-graph';
   import { FAM_LINKS, REF_LINKS, VAULT_NODES } from '$lib/data/app-graph';
@@ -46,7 +46,7 @@
 
   let canvas: HTMLCanvasElement;
 
-  // treehouze's FNV-1a + avalanche hash (layouts.js hash01): stable per-node band tilt
+  // treehouze-viz's FNV-1a + avalanche hash (layouts.js hash01): stable per-node band tilt
   function hash01(text: string): number {
     let h: number = 2166136261;
     for (let i: number = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -161,7 +161,7 @@
     ...(kind === 'tree' ? [] : REF_LINKS.map(([from, to]: [string, string]): Link => ({ from, to, fam: false }))),
   ];
 
-  // hex helpers (treehouze util/color.js darken / lighten)
+  // hex helpers (treehouze-viz util/color.js darken / lighten)
   function rgb(color: string): [number, number, number] {
     const m: RegExpExecArray | null = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color.trim());
     if (!m) throw new Error(`Graph3D: expected a #rrggbb theme color, got '${color}'`);

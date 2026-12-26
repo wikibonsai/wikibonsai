@@ -1,6 +1,6 @@
 // the whole bk.how-to-read-a-book vault as the graph view draws it: fam (tree) links from
 // `tendr tree`, ref (web) links from each note's `tendr status --json`. node positions are
-// the real treehouze layouts: the vault drawn by treehouze's built dist in a headless probe
+// the real treehouze-viz layouts: the vault drawn by treehouze-viz's built dist in a headless probe
 // (its _bench/golden dump harness), once per kind and dim, after the simulation settled.
 
 import type { Doctype } from './app-sample';

@@ -146,7 +146,7 @@
     return t < 0.5 ? mix(palette.root, palette.mid, t * 2) : mix(palette.mid, palette.deep, (t - 0.5) * 2);
   }
 
-  // the toggles pick the layout, as treehouze's graph kinds do: tree alone is
+  // the toggles pick the layout, as treehouze-viz's graph kinds do: tree alone is
   // the layered tree, web alone is the clustered web, both is the hybrid funnel,
   // and neither leaves every note an isolate, pulled together by gravity
   type Mode = 'tree' | 'web' | 'hybrid' | 'none';
@@ -321,7 +321,7 @@
     }
 
     // tree: one row per depth with a little sibling jitter, everything outside
-    // the tree parked on a row below the leaves (treehouze's treeLayout)
+    // the tree parked on a row below the leaves (treehouze-viz's treeLayout)
     function treeLayout(): Positions {
       const graph: { nodes: FunnelNode[]; links: FunnelLink[] } = cloneGraph(nodes, links);
       seedFunnel(graph.nodes, seeded(11));
@@ -351,7 +351,7 @@
     }
 
     // web: short stiff links ball each community up, bounded repulsion pushes
-    // the knots apart, and unlinked nodes ring the outside (treehouze's webLayout)
+    // the knots apart, and unlinked nodes ring the outside (treehouze-viz's webLayout)
     function webLayout(): Positions {
       const graph: { nodes: FunnelNode[]; links: FunnelLink[] } = cloneGraph(nodes, links);
       const webLinks: FunnelLink[] = graph.links.filter((l: FunnelLink): boolean => l.type === 'web');

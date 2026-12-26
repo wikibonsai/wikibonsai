@@ -1,11 +1,11 @@
 <script lang='ts'>
-  // the graph view as treehouze draws it in 2d (treehouze-viz render/paint2d.js,
+  // the graph view as treehouze-viz draws it in 2d (treehouze-viz render/paint2d.js,
   // render/stripes.js, graph/layouts.js), over the whole vault (lib/data/app-graph.ts):
   //   nodes: radius 6, doctype color, a band stroke of 2/5 r, zombies grey
   //   current node: a radial glow of 2.5 r at 0.4 alpha
   //   hybrid: fam links solid (width 1), ref links dashed [2, 4], curved 0.2, width 0.5
   //   labels: drawn at 0.25 alpha once zoomed to 1 or closer; hover shows the neighbors'
-  //   the control pane: treehouze's popover, closed to its sliders button by default
+  //   the control pane: treehouze-viz's popover, closed to its sliders button by default
   import type { VaultNode } from '$lib/data/app-graph';
   import { FAM_LINKS, REF_LINKS, VAULT_NODES } from '$lib/data/app-graph';
   import { NOTE_NAME } from '$lib/data/app-sample';
@@ -252,7 +252,7 @@
     overflow: hidden;
   }
 
-  /* treehouze control pane (assets/treehouze.css) */
+  /* treehouze-viz control pane (assets/treehouze.css) */
   .th-pane {
     position: absolute;
     top: 12px;
