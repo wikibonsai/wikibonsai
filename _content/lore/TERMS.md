@@ -1,8 +1,8 @@
 # Terminology
 
-This document aims to establish some terms that recur across the WikiBonsai project in places like variable names. These terms stem from deeper architectural and philosophical choices that drive the WikiBonsai project.
+This document establishes terms that recur across the WikiBonsai project's types, files, functions, and variables. These terms stem from deeper architectural and philosophical choices that drive the WikiBonsai project. So understanding them makes certain design choices clearer across the broader context when working within a narrower one.
 
-It's primarily meant for those that wish to develop software tooling in conjunction with the WikiBonsai project or who simply wish to develop a deeper understanding of how the internals inform its workflows.
+This document is primarily meant for those developing their own software using WikiBonsai or who simply wish to develop a deeper understanding of its internals.
 
 If you just want to take notes in markdown, head to [How To Use][wibomd-doc-use] instead.
 
@@ -29,6 +29,10 @@ See [relationship kinds](#relkinds).
 ## Structures
 
 [Entities](#entities) and [relationships](#relationships) together build toward larger sense-making structures.
+
+### Hybrid
+
+#todo
 
 ### Tree
 
@@ -240,23 +244,23 @@ Here, the gardening analogy gives newcomers a more familiar language to navigate
 | ------------------- | --------------- |
 | 🪴 garden           | vault           |
 | 🌰 seed             | concept(?)      |
-| 🎋 knowledge tree   | semantic tree   |
+| 🎋 tree             | knowledge tree  |
 | 🕸 web              | semantic web    |
 | 🪵 trunk/branch     | index (doctype) |
 | 🍃 leaf             | entry (doctype) |
 | 🧟 zombie           | empty ref       |
-
+| --------------------|-----------------|
 | 🌸 bloomz           | share           |
 | 🔍 forage           | search          |
-| 🌾 thresh           | scan            |
+| 🍄 myco             | io              |
 | 📦 transplant       | starters        |
 | 🌱 plant            | init            |
 | 💧 ripple           | sync            |
-| 🍄 germinate        | start?          |
-
+| 🫚 caudex           | index           |
+| --------------------|-----------------|
 | 🪶 synthesis        | compose         |
 | 🪺 symbiosis        | contract        |
-
+| --------------------|-----------------|
 | 🫛 bond             | ref             |
 
 
