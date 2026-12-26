@@ -152,7 +152,7 @@ function readCollection(cfg: CollectionConfig): RawDoc[] {
 const GLOSSARY_FNAME: string = 'TERMS';
 const GLOSSARY_ALIAS: Record<string, string> = {
   entity: 'entities', dockind: 'dockinds', relkind: 'relkinds', color: 'colors',
-  rel: 'relationships', document: 'doc', doctype: 'doc', docstate: 'state',
+  rel: 'relationships', document: 'doc', doctype: 'doc',
   lineage: 'fam', ancestor: 'fam', sibling: 'fam', descendent: 'fam',
 };
 

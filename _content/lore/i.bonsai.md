@@ -12,7 +12,7 @@
       - [[zombie]]
       - [[document]]
         - [[doctype]]
-    - [[docstate]]
+    - [[state]]
       - [[orphan]]
       - [[isolate]]
 - [[rel]]

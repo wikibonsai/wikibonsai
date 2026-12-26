@@ -186,7 +186,7 @@ It represents the instance where content is embedded in the linked location. It 
 
 ## State
 
-`State` describes the current state of a node or document. While [`dockinds`](#dockinds) and [`doctypes`](#doc) describe what a document _is_, `docstates` describe if the document _exists_.
+`State` describes the current state of a node. While [`dockinds`](#dockinds) and [`doctypes`](#doc) describe what a document _is_, a node's `state` describes if the document _exists_.
 
 ```mermaid
 graph LR;
@@ -200,7 +200,7 @@ A `void` is a string with no reference or document behind it.
 
 #### Zombie
 
-A `zombie` is a document state where there are references to the document, but the document or file itself has not been created yet. If a doc contains a link to `[[file]]`, but `file.md` does not exist, then 'file' is considered a zombie. This allows behaviors to be filled in where a document is expected, but one does not exist. For example, all references can be listed for a zombie doc.
+A `zombie` is a node state where there are references to the document, but the document or file itself has not been created yet. If a doc contains a link to `[[file]]`, but `file.md` does not exist, then 'file' is considered a zombie. This allows behaviors to be filled in where a document is expected, but one does not exist. For example, all references can be listed for a zombie doc.
 
 #### Live
 
