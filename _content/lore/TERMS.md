@@ -112,7 +112,7 @@ graph TD;
 
 ### RelKinds
 
-`RelKind` stands for "kind of relationship". In WikiBonsai, [relationships](#rel) are handled differently based on the [`kind`](#kind) that they are:
+`RelKind` stands for "kind of relationship". In WikiBonsai, [relationships](#relationships) are handled differently based on the [`kind`](#kind) that they are:
 
 ```mermaid
 graph TD;
