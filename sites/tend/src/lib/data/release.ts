@@ -36,7 +36,7 @@ export const release: Release = {
   notesUrl: URL_RELEASE,
   platforms: [
     { os: 'linux',   name: 'Linux',   requirements: 'needs webkit2gtk 4.1', installer: null },
-    { os: 'macos',   name: 'macOS',   requirements: 'Apple silicon Mac, macOS 10.13 or later',
+    { os: 'macos',   name: 'macOS',   requirements: 'Mac with Apple silicon (macOS 11 or later)',
       installer: { label: 'Apple silicon .dmg', file: `tendr_${VERSION}_aarch64.dmg`, sha256: SHA256_MACOS_AARCH64_DMG } },
     { os: 'windows', name: 'Windows', requirements: 'needs WebView2; minimum version TBD', installer: null },
   ],
