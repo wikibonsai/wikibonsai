@@ -38,6 +38,12 @@ A node's `name` is a filename. It carries a [`kind`](#dockinds), a doctype as it
 
 ## Relationships
 
+A relationship appears once on each [tier](#entities): as a `wikiref` written in a file, as a `ref` (or a `fam` relationship) held by the doc that wrote it, and as an `edge` between two nodes in the graph.
+
+A `ref` is one wikiref as written: its `kind`, its `target`, and perhaps a `type`, a `fragment`, and a `label`. An `edge` is the resolved connection from a `source` node to a `target` node. The ref's fragment becomes the edge's `port`, and the ref's kind sets the edge's `kind`, `link` or `embed` (an attribute edge is a formal link), and its `phase`.
+
+An edge's `phase` says how settled the connection is: `loose` for [links](#link) and [embeds](#embed), `formal` for [attributes](#attr), and `rooted` for [family](#fam) relationships in the [tree](#tree).
+
 See [relationship kinds](#relkinds).
 
 ## Structures
