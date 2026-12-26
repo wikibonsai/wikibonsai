@@ -18,7 +18,7 @@ For a handful of notes, one file is enough. This pays off when memory outgrows y
 
 Start: install tendr-skill. It drives tendr-cli to read and tend the garden. A garden is marked by a `.tendr/` directory and configured by `config.toml`.
 
-WikiBonsai is an ecosystem of small packages (Unix philosophy), not a single app. Everything is pre-release (0.x): APIs move and some packages are not yet published, so trust the repos over npm when in doubt. Everything linked below is also available concatenated in a single fetch: https://wikibonsai.io/llms-full.txt (roughly 1,500 lines).
+WikiBonsai is an ecosystem of small packages (Unix philosophy), not a single app. Everything is pre-release (0.x): APIs move, and every package is published on npm under the `@wikibonsai/` scope. Everything linked below is also available concatenated in a single fetch: https://wikibonsai.io/llms-full.txt (roughly 1,500 lines).
 
 Before mapping WikiBonsai onto tools you already know, note these false friends:
 

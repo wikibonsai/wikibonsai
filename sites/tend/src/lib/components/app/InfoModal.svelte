@@ -2,12 +2,13 @@
   // the Info modal (tendr-app components/widget/AbtModal.svelte on element/Modal.svelte):
   // logo, app name, version, the project link, and three outbound links
   import { APP_ICONS } from '$lib/data/app-icons';
+  import { VERSION } from '$lib/data/release';
   import { ROUTE_HELP } from '$ui/data/sites';
 
   export let onclose: () => void;
 
   const APP_NAME: string = 'tendr-app';
-  const APP_VERSION: string = '0.0.1';
+  const APP_VERSION: string = VERSION;
   const URL_SITE_WIKIBONSAI: string = 'https://wikibonsai.io';
   const URL_REPO_WIKIBONSAI: string = 'https://github.com/wikibonsai/wikibonsai';
   const URL_REPO_TRANSPLANT_STARTERS: string = 'https://github.com/wikibonsai/transplant-starters';
