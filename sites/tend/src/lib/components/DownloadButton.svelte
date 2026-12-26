@@ -13,11 +13,11 @@
 </script>
 
 <div class="download">
-  {#if platform && platform.installers.length > 0}
-    <a class="button" href={downloadHref(platform.installers[0])}>Download for {platform.name}</a>
+  {#if platform && platform.installer}
+    <a class="button" href={downloadHref(platform)} rel="external">Download for {platform.name}</a>
     <p class="meta">
-      {release.version ? `v${release.version}` : ''}
-      {#if release.notesUrl}· <a href={release.notesUrl}>Release notes</a>{/if}
+      v{release.version}
+      · <a href={release.notesUrl}>Release notes</a>
       · <a href={ROUTE_DOWNLOAD}>Other platforms</a>
     </p>
   {:else}

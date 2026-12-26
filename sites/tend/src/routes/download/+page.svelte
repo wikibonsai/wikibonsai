@@ -43,21 +43,19 @@
               {#if platform.os === yourOS}<span class="yours-tag">your system</span>{/if}
             </div>
             <h2>{platform.name}</h2>
-            {#if platform.installers.length > 0}
-              <ul class="installers">
-                {#each platform.installers as installer, i (installer.file)}
-                  <li>
-                    <a class="button" class:quiet={i > 0} href={downloadHref(installer)}>{installer.label}</a>
-                    <code class="sha" title="SHA256">sha256 {installer.sha256}</code>
-                  </li>
-                {/each}
-              </ul>
+            {#if platform.installer}
+              <div class="installer">
+                <a class="button" href={downloadHref(platform)} rel="external">{platform.installer.label}</a>
+                {#if platform.installer.sha256}
+                  <code class="sha" title="SHA256">sha256 {platform.installer.sha256}</code>
+                {/if}
+              </div>
             {:else}
               <span class="button disabled" aria-disabled="true">Coming soon</span>
             {/if}
             <p class="req">
-              {release.version ? `v${release.version} · ` : ''}Requirements: {platform.requirements}
-              {#if release.notesUrl}· <a href={release.notesUrl}>Release notes</a>{/if}
+              v{release.version} · Requirements: {platform.requirements}
+              · <a href={release.notesUrl}>Release notes</a>
             </p>
           </div>
         {/each}
@@ -67,16 +65,16 @@
         <div class="note">
           <h3>First Launch</h3>
           <p>
-            Early builds are not signed yet. On macOS, right click the app and choose Open.
-            On Windows, choose "More info" and then "Run anyway".
+            tendr is not notarized, so macOS blocks it on first open. Open System Settings,
+            choose Privacy &amp; Security, scroll down, and click Open Anyway. When the warning
+            returns, click Open. On Windows, choose "More info" and then "Run anyway".
           </p>
         </div>
         <div class="note">
           <h3>Updates</h3>
           <p>
             tendr does not update itself yet. Check this page
-            {#if release.notesUrl}or the <a href={release.notesUrl}>release notes</a>{/if}
-            for new versions.
+            or the <a href={release.notesUrl}>release notes</a> for new versions.
           </p>
         </div>
       </div>
@@ -239,16 +237,7 @@
     color: var(--btn-color);
   }
 
-  .installers {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .installers li {
+  .installer {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
