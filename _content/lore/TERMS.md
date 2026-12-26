@@ -1,8 +1,8 @@
 # Terminology
 
-This document aims to establish some terms that recur across the WikiBonsai project in places like variable names. These terms stem from deeper architectural and philosophical choices that drive the WikiBonsai project.
+This document establishes terms that recur across the WikiBonsai project's types, files, functions, and variables. These terms stem from deeper architectural and philosophical choices that drive the WikiBonsai project. So understanding them makes certain design choices clearer across the broader context when working within a narrower one.
 
-It's primarily meant for those that wish to develop software tooling in conjunction with the WikiBonsai project or who simply wish to develop a deeper understanding of how the internals inform its workflows.
+This document is primarily meant for those developing their own software using WikiBonsai or who simply wish to develop a deeper understanding of its internals.
 
 If you just want to take notes in markdown, head to [How To Use][wibomd-doc-use] instead.
 
@@ -10,19 +10,39 @@ If you just want to take notes in markdown, head to [How To Use][wibomd-doc-use]
 
 Individual objects in the WikiBonsai framework that generally correspond to a single markdown file.
 
+Each entity sits on one of three tiers: the `file` on disk, the `doc` read from it, and the `node` it stands behind in the graph. Each tier has a whole, the connections between wholes, and the part of a whole:
+
+| Tier    | Whole  | Connection    | Part       |
+| ------- | ------ | ------------- | ---------- |
+| source  | `file` | `wikiref`     | `header`   |
+| model   | `doc`  | `fam` / `ref` | `fragment` |
+| concept | `node` | `edge`        | `port`     |
+
 ### File
 
 `File` refers to the entity on disk and a "file type" refers to the kind of file it is (markdown file, image or .png file, etc.). "File metadata", which refers to os-level file metadata such as when a file was created, etc. These are distinct from [`docs`](#doc).
+
+A file is found by its `filename`, its `folder`, or its `uri`. Its part is a `header`: a markdown heading in the file, the `#header` that a `[[wikiref#header]]` points at.
 
 ### Doc
 
 `Doc` or `document` refers to the abstract entity that represents a (markdown) file and its "doctype" refers to document types defined by the user in WikiBonsai. A "doctype" can have corresponding "document metadata" which takes the form of caml or yaml attributes in the doc's markdown.
 
+A doc has a `name`, a `title`, and a `uri` for its address. It holds the `attrs` read from its metadata and the [`refs`](#relationships) written in it. Its part is a `fragment`, the doc's counterpart to a file's `header`, and a doc's fragments keep their order. A doc may also carry an `id`: a durable identifier for its node, set in its metadata.
+
 ### Node
 
 Refers to a node in a graph and a node corresponds to a [`doc`](#doc). A node will inherit its attributes, such as color, from the corresponding "doctype" (or underlying [`dockind`](#dockinds)).
 
+A node's `name` is a filename. It carries a [`kind`](#dockinds), a doctype as its [`type`](#type), a [`state`](#state), and a [`phase`](#phase). Its part is a `port`, the node's counterpart to a doc's `fragment`, where an [edge](#relationships) lands on it.
+
 ## Relationships
+
+A relationship appears once on each [tier](#entities): as a `wikiref` written in a file, as a `ref` (or a `fam` relationship) held by the doc that wrote it, and as an `edge` between two nodes in the graph.
+
+A `ref` is one wikiref as written: its `kind`, its `target`, and perhaps a `type`, a `fragment`, and a `label`. An `edge` is the resolved connection from a `source` node to a `target` node. The ref's fragment becomes the edge's `port`. The ref's kind sets the edge's `kind`, which is `link` or `embed` (an attribute edge is a formal link), and the edge's `phase`.
+
+An edge's `phase` says how settled the connection is: `loose` for [links](#link) and [embeds](#embed), `formal` for [attributes](#attr), and `rooted` for [family](#fam) relationships in the [tree](#tree).
 
 See [relationship kinds](#relkinds).
 
@@ -30,9 +50,13 @@ See [relationship kinds](#relkinds).
 
 [Entities](#entities) and [relationships](#relationships) together build toward larger sense-making structures.
 
+### Hybrid
+
+The `hybrid` is the [tree](#tree) and the [web](#web) overlaid in one structure. The tree holds [family](#fam) relationships and the web holds [references](#ref); the hybrid holds both, so a node's place in the hierarchy and its associations across it may be seen at once. Each structure is a plane a view may span: `tree`, `web`, or `hybrid`.
+
 ### Tree
 
-The (semantic) `tree` or "knowledge bonsai" is the central ordering structure. It is not like a typical computer science tree [data structure][wiki-data-structure] in that it is not mainly for fast access like a [binary tree][wiki-binary-tree] or a [red black tree][wiki-red-black-tree] might. Rather, it is a hierarchical structure whose primary aim is to hold the shape of a tree as an aid for the user as they manually design, define, and refine.
+The knowledge `tree` or "knowledge bonsai" is the central ordering structure. It is not like a typical computer science tree [data structure][wiki-data-structure] in that it is not mainly for fast access like a [binary tree][wiki-binary-tree] or a [red black tree][wiki-red-black-tree] might. Rather, it is a hierarchical structure whose primary aim is to hold the shape of a tree as an aid for the user as they manually design, define, and refine.
 
 The tree expects every nodes' name to be unique and that each name is a particular [word sense][wiki-word-sense].
 
@@ -84,11 +108,11 @@ graph TD;
 
 #### Media
 
-`Media` refers to the kind of media the file is (audio, image, video, etc.) and is mainly used for wikiembeds to determine the appropriate embed method.
+`Media` refers to the kind of media the file is (`pdf`, `audio`, `image`, or `video`) and is mainly used for wikiembeds to determine the appropriate embed method.
 
 ### RelKinds
 
-`RelKind` stands for "kind of relationship". In WikiBonsai, [relationships](#rel) are handled differently based on the [`kind`](#kind) that they are:
+`RelKind` stands for "kind of relationship". In WikiBonsai, [relationships](#relationships) are handled differently based on the [`kind`](#kind) that they are:
 
 ```mermaid
 graph TD;
@@ -240,23 +264,23 @@ Here, the gardening analogy gives newcomers a more familiar language to navigate
 | ------------------- | --------------- |
 | 🪴 garden           | vault           |
 | 🌰 seed             | concept(?)      |
-| 🎋 knowledge tree   | semantic tree   |
+| 🎋 tree             | knowledge tree  |
 | 🕸 web              | semantic web    |
 | 🪵 trunk/branch     | index (doctype) |
 | 🍃 leaf             | entry (doctype) |
 | 🧟 zombie           | empty ref       |
-
+| --------------------|-----------------|
 | 🌸 bloomz           | share           |
 | 🔍 forage           | search          |
-| 🌾 thresh           | scan            |
+| 🍄 myco             | io              |
 | 📦 transplant       | starters        |
 | 🌱 plant            | init            |
 | 💧 ripple           | sync            |
-| 🍄 germinate        | start?          |
-
+| 🫚 caudex           | index           |
+| --------------------|-----------------|
 | 🪶 synthesis        | compose         |
 | 🪺 symbiosis        | contract        |
-
+| --------------------|-----------------|
 | 🫛 bond             | ref             |
 
 
