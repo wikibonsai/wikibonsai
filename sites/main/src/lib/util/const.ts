@@ -17,6 +17,7 @@ export const URL_DOCS_DESIGN     : string = `${ROUTE_LORE}/design`;
 export const URL_DOCS_PHIL       : string = `${ROUTE_LORE}/philosophy`;
 export const URL_DOCS_PHIL_GYM   : string = `${ROUTE_LORE}/philosophy#a-jungle-gym-for-thought`;
 export const URL_DOCS_STD_BED    : string = `${ROUTE_LORE}/design#drilling-down-to-standardization-bedrock`;
+export const URL_DOCS_USE        : string = `${ROUTE_LORE}/use`;
 ////
 // repos
 export const URL_REPO_GERMINATOR : string = 'https://github.com/wikibonsai/germinator';
