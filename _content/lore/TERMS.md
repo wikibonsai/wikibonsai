@@ -277,6 +277,13 @@ Here, the gardening analogy gives newcomers a more familiar language to navigate
 | 🌱 plant            | init            |
 | 💧 ripple           | sync            |
 | 🫚 caudex           | index           |
+| 🧺 trug             | config          |
+| 📔 almanac          | types           |
+| 🪢 twine            | utils           |
+| 🌈 hue              | styles          |
+| 🪨 soil             | kit             |
+| 🏡 treehouze        | viz             |
+| 🗺 markgraphs       | markdown graphs |
 | --------------------|-----------------|
 | 🪶 synthesis        | compose         |
 | 🪺 symbiosis        | contract        |
