@@ -9,7 +9,7 @@
 import { getStore } from '@netlify/blobs';
 import type { Store } from '@netlify/blobs';
 import type { Config, Context } from '@netlify/functions';
-import { ROUTE_DOWNLOAD_OS, assetUrl, release } from '../../src/lib/data/release';
+import { assetUrl, release } from '../../src/lib/data/release';
 import type { Platform } from '../../src/lib/data/release';
 
 const STORE_NAME: string = 'downloads';
@@ -49,7 +49,8 @@ function currentCount(stored: unknown, key: string): number {
   throw new Error(`blob ${STORE_NAME}/${key} holds ${JSON.stringify(stored)}, not a number`);
 }
 
+// Netlify reads the route statically at build time, so it is a literal: ROUTE_DOWNLOAD_OS + '/:os'
 export const config: Config = {
-  path: `${ROUTE_DOWNLOAD_OS}/:os`,
+  path: '/download/:os',
   method: 'GET',
 };
