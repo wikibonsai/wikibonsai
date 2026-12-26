@@ -1,8 +1,8 @@
 : title    :: Hotkeys
-: tldr     :: "default key bindings; every one of them rebindable."
+: tldr     :: "default key bindings, and where to rebind them."
 : hypernym :: [[app]]
 
-Every command can be rebound in [[settings]], and the [[wizard]]'s `>` mode lists all commands with their current bindings. Defaults (macOS shown; Ctrl elsewhere):
+Every command in the table below can be rebound on the Hotkeys page in [[settings]], and each tool's page there lists its own bindings. Record a new key with the edit button, reset one binding, or reset them all; a binding that clashes with another is flagged. The [[wizard]]'s `>` mode lists all commands with their current bindings. The defaults below use `Cmd` and `Alt`: on macOS the app shows `Alt` as `Option`, and on Windows and Linux `Cmd` is `Ctrl`.
 
 | Action | Default |
 |---|---|
@@ -13,8 +13,8 @@ Every command can be rebound in [[settings]], and the [[wizard]]'s `>` mode list
 | Save file | `Cmd+S` |
 | Find in file / find and replace | `Cmd+F` / `Cmd+Alt+F` |
 | Find next / previous | `Cmd+G` / `Cmd+Shift+G` |
+| Close find | `Escape` |
 | Undo / redo | `Cmd+Z` / `Cmd+Shift+Z` |
-| Bold / italic / inline code | `Cmd+B` / `Cmd+I` / `Cmd+E` |
 | Navigate back / forward | `Cmd+[` / `Cmd+]` |
 | Previous / next tab | `Cmd+Alt+ArrowLeft` / `Cmd+Alt+ArrowRight` |
 | Close tab / reopen closed tab | `Cmd+W` / `Cmd+Shift+T` |
@@ -25,3 +25,11 @@ Every command can be rebound in [[settings]], and the [[wizard]]'s `>` mode list
 | Zen mode / back to workspace | `Cmd+Shift+9` / `Cmd+Shift+0` |
 
 View-opening commands (file tree, editor, graph, search, outline, tags, knowledge tree, context views) ship unbound; give them keys in [[settings]] if you switch views from the keyboard.
+
+## Fixed Keys
+
+A few keys are not in the Hotkeys list and cannot be rebound:
+
+- In the [[editor]], `Cmd+B`, `Cmd+I`, and `Cmd+E` toggle bold, italic, and inline code. The Editor page in [[settings]] picks asterisks or underscores for bold and italic.
+- `Cmd+Alt+D` or `Ctrl+Alt+D` opens and closes the [[dev-panel]] while the Debug setting is on.
+- In the [[file-tree]] and the [[knowledge-tree]], `Space` opens the focused file (a folder opens or closes), `Shift+Space` opens it the other way round (new tab or current tab), and `Enter` or `F2` renames it.

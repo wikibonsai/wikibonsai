@@ -8,5 +8,5 @@ This category covers the parts of the app that frame your work rather than being
 - [[wizard]]: the `Cmd+K` palette: open anything, search everything, create from any doctype.
 - [[zen-mode]]: a fullscreen, distraction-free view for writing or for the graph.
 - [[settings]]: app preferences, organized by area, persisted per vault.
-- [[hotkeys]]: default key bindings, every one of them rebindable.
+- [[hotkeys]]: default key bindings, and where to rebind them.
 - [[dev-panel]]: an in-app log console for debugging, gated behind the Debug setting.

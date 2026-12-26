@@ -20,3 +20,7 @@ Documents are tracked by their `id` attribute (see [[attrs]]), not their filenam
 ## Staying Current
 
 After the first scan, the index updates incrementally. Saving a file re-indexes just that file. A rename that updates references across the vault applies as one batch. Changes made outside the app arrive through the file watcher. Views re-derive only when the relationships they show actually change, which is what keeps large vaults fast.
+
+## When the Index Refuses
+
+Wikirefs find notes by filename, so each filename can belong to only one file in the vault. When two files share a filename, or a build fails, the index refuses. A toast (**index refused**) says so, and its **Show in file tree** button opens the [[file-tree]]'s status popover, which lists the files involved. While the refusal stands, most commands that need the index refuse too. Renaming one of the copies in the file tree still works, and the refusal clears once no filename is shared; links to the old name stay as they were. Renaming any other note waits until then. While the index builds, the file tree shows a small loader in the same spot.
