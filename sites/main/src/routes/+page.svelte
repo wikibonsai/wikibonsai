@@ -2,7 +2,7 @@
   // the landing: the hero and the ambient graph, sample notes, then the
   // standard and the tooling that supports it, explained by the hybrid graph:
   // tools to use, then the prompt, core packages, and parsers to make an app with.
-  import { URL_DOCS_PHIL_GYM, URL_DOCS_USE, URL_TREE } from '$lib/util/const';
+  import { URL_DOCS_PHIL_GYM } from '$lib/util/const';
   import WikiBonsaiGraph from '$lib/components/component/graph/WikiBonsaiGraph.svelte';
   import Footer from '$lib/components/section/Footer.svelte';
   import Header from '$lib/components/section/Header.svelte';
@@ -32,12 +32,6 @@
     spec,
   } from '$lib/components/landing/data';
 
-  // the hero's buttons: get started with the lore, or see the k-12 tree
-  const HERO_CTAS: CtaButton[] = [
-    { label: 'Get Started', href: URL_DOCS_USE },
-    { label: 'View Wikipedia\'s Missing Feature', href: URL_TREE },
-  ];
-
   const FINAL_CTAS: CtaButton[] = CTAS.map((cta: Cta): CtaButton => ({ label: cta.label, href: cta.href, summary: cta.summary }));
 </script>
 
@@ -63,7 +57,6 @@
         <br />
         Cultivate knowledge that is truly yours.
       </p>
-      <CtaRow buttons={HERO_CTAS} />
     </div>
   </section>
   <WikiBonsaiGraph height="min(120vh, 100vw)" />
