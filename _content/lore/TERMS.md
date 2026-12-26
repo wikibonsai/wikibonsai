@@ -10,17 +10,31 @@ If you just want to take notes in markdown, head to [How To Use][wibomd-doc-use]
 
 Individual objects in the WikiBonsai framework that generally correspond to a single markdown file.
 
+Each entity sits on one of three tiers: the `file` on disk, the `doc` read from it, and the `node` it stands behind in the graph. Each tier has a whole, the connections between wholes, and the part of a whole:
+
+| Tier    | Whole  | Connection    | Part       |
+| ------- | ------ | ------------- | ---------- |
+| source  | `file` | `wikiref`     | `header`   |
+| model   | `doc`  | `fam` / `ref` | `fragment` |
+| concept | `node` | `edge`        | `port`     |
+
 ### File
 
 `File` refers to the entity on disk and a "file type" refers to the kind of file it is (markdown file, image or .png file, etc.). "File metadata", which refers to os-level file metadata such as when a file was created, etc. These are distinct from [`docs`](#doc).
+
+A file is found by its `filename`, its `folder`, or its `uri`. Its part is a `header`: a markdown heading in the file, the `#header` that a `[[wikiref#header]]` points at.
 
 ### Doc
 
 `Doc` or `document` refers to the abstract entity that represents a (markdown) file and its "doctype" refers to document types defined by the user in WikiBonsai. A "doctype" can have corresponding "document metadata" which takes the form of caml or yaml attributes in the doc's markdown.
 
+A doc has a `name`, a `title`, and a `uri` for its address. It holds the `attrs` read from its metadata and the [`refs`](#relationships) written in it. Its part is a `fragment`, the doc's counterpart to a file's `header`, and a doc's fragments keep their order. A doc may also carry an `id`: a durable identifier for its node, set in its metadata.
+
 ### Node
 
 Refers to a node in a graph and a node corresponds to a [`doc`](#doc). A node will inherit its attributes, such as color, from the corresponding "doctype" (or underlying [`dockind`](#dockinds)).
+
+A node's `name` is a filename. It carries a [`kind`](#dockinds), a doctype as its [`type`](#type), a [`state`](#state), and a [`phase`](#phase). Its part is a `port`, the node's counterpart to a doc's `fragment`, where an [edge](#relationships) lands on it.
 
 ## Relationships
 
