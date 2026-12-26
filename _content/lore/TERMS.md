@@ -108,7 +108,7 @@ graph TD;
 
 #### Media
 
-`Media` refers to the kind of media the file is (audio, image, video, etc.) and is mainly used for wikiembeds to determine the appropriate embed method.
+`Media` refers to the kind of media the file is (`pdf`, `audio`, `image`, or `video`) and is mainly used for wikiembeds to determine the appropriate embed method.
 
 ### RelKinds
 
