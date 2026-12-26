@@ -32,7 +32,7 @@ See [relationship kinds](#relkinds).
 
 ### Hybrid
 
-#todo
+The `hybrid` is the [tree](#tree) and the [web](#web) overlaid in one structure. The tree holds [family](#fam) relationships and the web holds [references](#ref); the hybrid holds both, so a node's place in the hierarchy and its associations across it may be seen at once. Each structure is a plane a view may span: `tree`, `web`, or `hybrid`.
 
 ### Tree
 
