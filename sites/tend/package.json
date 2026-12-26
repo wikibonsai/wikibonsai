@@ -22,9 +22,10 @@
     "postbuild": "npx svelte-sitemap --domain https://tend.wikibonsai.io",
     "dev": "vite dev",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p netlify/functions"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
     "@wikibonsai/caml": "^0.0.12",
     "@wikibonsai/hue-styles": "file:../../../base/hue-styles",
     "@wikibonsai/marked-caml": "file:../../../parser/marked-caml",
@@ -36,6 +37,7 @@
     "shiki": "^4.5.0"
   },
   "devDependencies": {
+    "@netlify/functions": "^7.1.1",
     "@sveltejs/adapter-static": "^3.0.2",
     "@sveltejs/kit": "^2.5.10",
     "@sveltejs/vite-plugin-svelte": "^3.1.0",
