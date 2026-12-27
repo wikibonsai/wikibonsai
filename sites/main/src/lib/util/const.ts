@@ -11,7 +11,7 @@ export const ROUTE_CONSULT       : string = '/consult';
 // (`yarn dev` at the repo root points these at the local dev servers)
 export const URL_TREE            : string = import.meta.env.VITE_URL_TREE ?? 'https://tree.wikibonsai.io';
 // apps
-export const URL_GERMINATOR      : string = 'https://germ-inator.netlify.app/';
+export const URL_GERMINATOR      : string = 'https://germ.wikibonsai.io';
 // lore docs
 export const URL_DOCS_DESIGN     : string = `${ROUTE_LORE}/design`;
 export const URL_DOCS_PHIL       : string = `${ROUTE_LORE}/philosophy`;
