@@ -24,6 +24,7 @@ export interface Platform {
 
 export interface Release {
   version: string;
+  stage: string | null;      // shown beside the version on the download page, e.g. 'Public beta'; null shows none
   notesUrl: string;
   checksumsUrl: string;      // SHA256SUMS.txt on the release: every asset's digest
   platforms: Platform[];     // data order: Linux, macOS, Windows; platformOrder() leads with the visitor's
@@ -46,6 +47,7 @@ const NOTE_NEW_PLATFORM: string = 'New on this platform: please report anything 
 
 export const release: Release = {
   version: VERSION,
+  stage: 'Public beta',
   notesUrl: URL_RELEASE,
   checksumsUrl: `${URL_RELEASE_ASSETS}/SHA256SUMS.txt`,
   platforms: [

@@ -31,6 +31,9 @@
       <p class="kicker">Download</p>
       <h1>Get tendr</h1>
       <p class="lede">The app for your desktop. The cli for your terminal and your agents. Or an IDE for your development context.</p>
+      {#if release.stage}
+        <p class="stage"><span class="stage-tag">{release.stage}</span> tendr v{release.version} is in {release.stage.toLowerCase()}. Expect rough edges, and please <a href={URL_ISSUES}>report anything odd</a>.</p>
+      {/if}
     </div>
   </section>
 
@@ -194,6 +197,26 @@
     margin: 0;
     font-size: 1.15rem;
     color: var(--accent-text-color);
+  }
+
+  .stage {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    color: var(--accent-text-color);
+  }
+
+  .stage-tag {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--btn-color);
+    border-radius: 999px;
+    color: var(--btn-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: 0.1em;
   }
 
   .card {
