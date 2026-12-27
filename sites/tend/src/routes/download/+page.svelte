@@ -30,7 +30,7 @@
     <div class="wrap">
       <p class="kicker">Download</p>
       <h1>Get tendr</h1>
-      <p class="lede">The app for your desktop. The cli for your terminal and your agents. The IDE for coding contexts.</p>
+      <p class="lede">The app for your desktop. The cli for your terminal and your agents. Or an IDE for your development context.</p>
     </div>
   </section>
 
