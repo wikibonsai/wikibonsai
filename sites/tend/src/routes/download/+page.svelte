@@ -4,7 +4,7 @@
   import SiteFooter from '$ui/component/SiteFooter.svelte';
   import SiteHeader from '$ui/component/SiteHeader.svelte';
   import { BRAND, NAV_CTA, NAV_LINKS } from '$lib/data/site-nav';
-  import { detectOS, downloadHref, release } from '$lib/data/release';
+  import { assetUrl, detectOS, downloadHref, release, URL_ISSUES } from '$lib/data/release';
   import type { OS } from '$lib/data/release';
   import { URL_NPM_CLI, URL_REPO_SKILL, URL_ROOT, URL_VSCODE_PLUGIN } from '$lib/util/const';
 
@@ -43,15 +43,23 @@
               {#if platform.os === yourOS}<span class="yours-tag">your system</span>{/if}
             </div>
             <h2>{platform.name}</h2>
-            {#if platform.installer}
-              <div class="installer">
-                <a class="button" href={downloadHref(platform)} rel="external">{platform.installer.label}</a>
-                {#if platform.installer.sha256}
-                  <code class="sha" title="SHA256">sha256 {platform.installer.sha256}</code>
-                {/if}
-              </div>
-            {:else}
-              <span class="button disabled" aria-disabled="true">Coming soon</span>
+            <div class="installer">
+              <a class="button" href={downloadHref(platform)} rel="external">{platform.installer.label}</a>
+              {#if platform.installer.sha256}
+                <code class="sha" title="SHA256">sha256 {platform.installer.sha256}</code>
+              {/if}
+            </div>
+            {#if platform.note}
+              <p class="platform-note">{platform.note} <a href={URL_ISSUES}>File an issue</a></p>
+            {/if}
+            {#if platform.otherFormats.length > 0}
+              <p class="formats">
+                Other formats:
+                {#each platform.otherFormats as format, i (format.file)}
+                  {#if i > 0}·{/if}
+                  <a href={assetUrl(format)} title="sha256 {format.sha256}">{format.label}</a>
+                {/each}
+              </p>
             {/if}
             <p class="req">
               v{release.version} · Requirements: {platform.requirements}
@@ -60,6 +68,7 @@
           </div>
         {/each}
       </div>
+      <p class="checksums">Checksums for every file: <a href={release.checksumsUrl}>SHA256SUMS.txt</a></p>
 
       <div class="notes">
         <div class="note">
@@ -67,7 +76,8 @@
           <p>
             tendr is not notarized, so macOS blocks it on first open. Open System Settings,
             choose Privacy &amp; Security, scroll down, and click Open Anyway. When the warning
-            returns, click Open. On Windows, choose "More info" and then "Run anyway".
+            returns, click Open. On Windows, SmartScreen may show "Windows protected your PC"
+            because the build is not code signed. Choose More info, then Run anyway.
           </p>
         </div>
         <div class="note">
@@ -253,12 +263,28 @@
 
   .req,
   .aside,
-  .later {
+  .later,
+  .platform-note,
+  .formats,
+  .checksums {
     color: var(--accent-text-color);
+  }
+
+  .platform-note,
+  .formats {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
 
   .req {
     margin: auto 0 0;
+    font-size: 0.85rem;
+  }
+
+  .checksums {
+    margin: 1.25rem 0 0;
+    text-align: center;
     font-size: 0.85rem;
   }
 
@@ -346,13 +372,5 @@
     color: var(--text-color);
     border-color: var(--border-subtle);
     box-shadow: none;
-  }
-
-  .button.disabled {
-    background: transparent;
-    color: var(--accent-text-color);
-    border-style: dashed;
-    box-shadow: none;
-    cursor: default;
   }
 </style>

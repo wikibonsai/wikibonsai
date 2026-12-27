@@ -1,13 +1,13 @@
 // tendr-app installers. each file is an asset of the GitHub release
-// `wikibonsai/tendr-app` v<version>. the pages link to this site's counting
-// route (netlify/functions/download.ts), which adds one to the platform's
-// count and then redirects to the asset. a platform with no installer yet
-// renders as "coming soon" instead of a link.
+// `wikibonsai/tendr-app` v<version>. a platform has one installer, which the
+// pages link to through this site's counting route (netlify/functions/download.ts):
+// the route adds one to the platform's count and then redirects to the asset.
+// a platform's other formats link straight to the release and are not counted.
 
 export type OS = 'macos' | 'windows' | 'linux';
 
 export interface Installer {
-  label: string;      // e.g. 'Apple silicon .dmg'
+  label: string;      // e.g. 'Universal .dmg'
   file: string;       // the asset's filename on the GitHub release
   sha256: string;     // hex digest of the file; '' hides the checksum line
 }
@@ -16,29 +16,67 @@ export interface Platform {
   os: OS;
   name: string;
   requirements: string;
-  installer: Installer | null;   // null renders "coming soon"
+  installer: Installer;          // the counted download
+  otherFormats: Installer[];     // linked straight to the release asset
+  note: string | null;           // a caution under the installer, followed by a link to URL_ISSUES; null renders none
 }
 
 export interface Release {
   version: string;
   notesUrl: string;
+  checksumsUrl: string;      // SHA256SUMS.txt on the release: every asset's digest
   platforms: Platform[];     // display order: Linux, macOS, Windows
 }
 
 export const VERSION: string = '0.1.0';
 export const URL_RELEASE: string = `https://github.com/wikibonsai/tendr-app/releases/tag/v${VERSION}`;
 export const URL_RELEASE_ASSETS: string = `https://github.com/wikibonsai/tendr-app/releases/download/v${VERSION}`;
-// the release lead fills this from `shasum -a 256 tendr_0.1.0_aarch64.dmg`
-export const SHA256_MACOS_AARCH64_DMG: string = '90878569955641bd38a02a0d1caa04f15e906a2c0eedaa2fd3f7ecae626f3f5a';
+export const URL_ISSUES: string = 'https://github.com/wikibonsai/tendr-app/issues';
+
+// sha256 digests of the release assets, as listed in SHA256SUMS.txt on the release
+export const SHA256_LINUX_APPIMAGE: string = '4e5610c249d16afaa863f8ae4916d49c8cbb07542e20bdcc60eee023061c2e00';
+export const SHA256_LINUX_DEB: string = 'c84cbcd949b6d546af6c1869fb13d6cf6f4b3a47425da5799009ede2d761ecbc';
+export const SHA256_LINUX_RPM: string = '8504e396ed7ef40b68f9d2a97a4c9a7466e5b315ddb7a97b7013a79b6d4e4a40';
+export const SHA256_MACOS_DMG: string = 'c50d090a8c20561534daa8d90a093ee0963b7cecb8478edd8bf9509c092bbe37';
+export const SHA256_WINDOWS_SETUP_EXE: string = '61aa3c8c436e45642db5e097b75b40466bd7b925a14ebebc094991bcaf901f76';
+export const SHA256_WINDOWS_MSI: string = '4843d74a33ff7776cfeef765671baef0d45e82018dad927ed49f2288fa8c7af6';
+
+const NOTE_NEW_PLATFORM: string = 'New on this platform: please report anything odd.';
 
 export const release: Release = {
   version: VERSION,
   notesUrl: URL_RELEASE,
+  checksumsUrl: `${URL_RELEASE_ASSETS}/SHA256SUMS.txt`,
   platforms: [
-    { os: 'linux',   name: 'Linux',   requirements: 'needs webkit2gtk 4.1', installer: null },
-    { os: 'macos',   name: 'macOS',   requirements: 'Mac with Apple silicon (macOS 11 or later)',
-      installer: { label: 'Apple silicon .dmg', file: `tendr_${VERSION}_aarch64.dmg`, sha256: SHA256_MACOS_AARCH64_DMG } },
-    { os: 'windows', name: 'Windows', requirements: 'needs WebView2; minimum version TBD', installer: null },
+    {
+      os: 'linux',
+      name: 'Linux',
+      requirements: 'x86_64, needs webkit2gtk 4.1',
+      installer: { label: 'AppImage (x86_64)', file: `tendr_${VERSION}_amd64.AppImage`, sha256: SHA256_LINUX_APPIMAGE },
+      otherFormats: [
+        { label: '.deb', file: `tendr_${VERSION}_amd64.deb`,    sha256: SHA256_LINUX_DEB },
+        { label: '.rpm', file: `tendr-${VERSION}-1.x86_64.rpm`, sha256: SHA256_LINUX_RPM },
+      ],
+      note: NOTE_NEW_PLATFORM,
+    },
+    {
+      os: 'macos',
+      name: 'macOS',
+      requirements: 'Mac with Apple silicon or Intel (macOS 11 or later)',
+      installer: { label: 'Universal .dmg', file: `tendr_${VERSION}_universal.dmg`, sha256: SHA256_MACOS_DMG },
+      otherFormats: [],
+      note: 'The dmg is universal and runs natively on Apple silicon and Intel Macs. Intel Macs are untested so far: please report anything odd.',
+    },
+    {
+      os: 'windows',
+      name: 'Windows',
+      requirements: 'Windows 10 or 11, 64-bit (installs WebView2 if missing)',
+      installer: { label: 'Installer (.exe, 64-bit)', file: `tendr_${VERSION}_x64-setup.exe`, sha256: SHA256_WINDOWS_SETUP_EXE },
+      otherFormats: [
+        { label: '.msi', file: `tendr_${VERSION}_x64_en-US.msi`, sha256: SHA256_WINDOWS_MSI },
+      ],
+      note: NOTE_NEW_PLATFORM,
+    },
   ],
 };
 

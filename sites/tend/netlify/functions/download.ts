@@ -17,7 +17,7 @@ const STORE_NAME: string = 'downloads';
 export default async function download(req: Request, context: Context): Promise<Response> {
   const os: string | undefined = context.params.os;
   const platform: Platform | undefined = release.platforms.find((p: Platform): boolean => p.os === os);
-  if (!platform || !platform.installer) {
+  if (!platform) {
     return new Response('no tendr installer for this platform', { status: 404 });
   }
   await addOne(`${platform.os}/${release.version}`);
