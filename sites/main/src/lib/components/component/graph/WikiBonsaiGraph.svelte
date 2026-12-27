@@ -13,7 +13,9 @@
   // the whole page (z-index -1) whose camera scrolls with the document. The star
   // field is tiled down to the bottom of the page, so every section sits on the same
   // starry backdrop, and the hero above gets a few stars too. Only the slot catches
-  // the pointer (grab-to-orbit); everything else on the page stays fully clickable.
+  // the pointer (grab-to-orbit); everything else on the page stays fully clickable. On a
+  // touch-first device (coarse primary pointer: phones, tablets) the graph is look-only: the
+  // slot ignores the pointer entirely, so swipes and pinches over it reach the page.
   //
   // Colours come from CSS custom properties on <html> (the site's own tokens, plus
   // optional --graph-* overrides) and follow data-theme changes live.
@@ -51,6 +53,7 @@
     rootAnchor: 0.205,     // (non-fixed mode) where the root sits, as a fraction of el's height
     bottomMargin: 0.3,     // (non-fixed mode) room under the graph, as a fraction of el's height
     starScale: null,       // fraction of stars to draw; null = 1 on desktop, 0.5 under 640px
+    interactive: null,     // grab-to-orbit + mouse parallax; null = on unless the primary pointer is coarse (look-only on touch)
     pauseOffscreen: true,  // stop rendering while the container is scrolled out of view
     fitEl: null,           // element whose box the connected graph is fitted to (root at its top, base at its bottom)
     grabEl: null,          // element that receives the grab-to-orbit pointer events (default: el)
@@ -384,10 +387,13 @@
 
     // ---- motion: orbit, bob, sway, parallax, grab, twinkle, sparkles ----
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // look-only on touch-first devices: no pointer listener attaches and the grab pad goes
+    // transparent (.look-only), so the page scrolls under a swipe; the ambient motion still runs
+    const interactive = CFG.interactive ?? !window.matchMedia('(pointer: coarse)').matches;
     let mouseX = 0, mouseY = 0, px = 0, py = 0, spin = 0, last = performance.now(), sparkAcc = 0, starSparkAcc = 0;
     let grabbing = false, tilt = 0, velY = 0, velX = 0, lastX = 0, lastY = 0, lastT = 0, fg = null, raf = 0, running = true;
     const onMove = e => { mouseX = (e.clientX / window.innerWidth - 0.5) * 2; mouseY = (e.clientY / window.innerHeight - 0.5) * 2; };
-    if (CFG.parallax && !reduceMotion) window.addEventListener('pointermove', onMove, { passive: true });
+    if (interactive && CFG.parallax && !reduceMotion) window.addEventListener('pointermove', onMove, { passive: true });
     const onDown = e => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       grabbing = true; gel.classList.add('grabbing'); gel.setPointerCapture(e.pointerId);
@@ -403,8 +409,12 @@
     };
     const release = () => { if (grabbing) { grabbing = false; gel.classList.remove('grabbing'); } };
     const gel = CFG.grabEl || el;
-    gel.addEventListener('pointerdown', onDown); gel.addEventListener('pointermove', onDrag);
-    gel.addEventListener('pointerup', release); gel.addEventListener('pointercancel', release); gel.addEventListener('lostpointercapture', release);
+    if (interactive) {
+      gel.addEventListener('pointerdown', onDown); gel.addEventListener('pointermove', onDrag);
+      gel.addEventListener('pointerup', release); gel.addEventListener('pointercancel', release); gel.addEventListener('lostpointercapture', release);
+    } else {
+      gel.classList.add('look-only');
+    }
 
     function animate(now) {
       raf = running ? requestAnimationFrame(animate) : 0;
@@ -535,4 +545,6 @@
     user-select: none;
   }
   .wbg-grab:global(.grabbing) { cursor: grabbing; }
+  /* look-only (touch-first devices): the pad is transparent to the pointer, so the page scrolls under a swipe */
+  .wbg-grab:global(.look-only) { pointer-events: none; }
 </style>
