@@ -109,7 +109,7 @@
           <p class="kicker">vscode-tendr</p>
           <h3>For VS Code</h3>
           <p>The VS Code extension. An earlier release that lags behind the app and the cli.</p>
-          <a class="button quiet" href={URL_VSCODE_PLUGIN}>VS Code Marketplace</a>
+          <a class="button" href={URL_VSCODE_PLUGIN}>VS Code Marketplace</a>
         </div>
       </div>
       <p class="later">Homebrew, winget, Flathub, and app store builds may come later.</p>
