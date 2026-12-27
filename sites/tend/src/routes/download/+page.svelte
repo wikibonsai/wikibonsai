@@ -32,7 +32,7 @@
       <h1>Get tendr</h1>
       <p class="lede">The app for your desktop. The cli for your terminal and your agents. Or an IDE for your development context.</p>
       {#if release.stage}
-        <p class="stage"><span class="stage-tag">{release.stage}</span> tendr v{release.version} is in {release.stage.toLowerCase()}. Expect rough edges, and please <a href={URL_ISSUES}>report anything odd</a>.</p>
+        <p class="stage"><span class="stage-tag">{release.stage}</span> tendr v{release.version} is in {release.stage.toLowerCase()}. Expect rough edges, breaking changes, and please <a href={URL_ISSUES}>report anything odd</a>.</p>
       {/if}
     </div>
   </section>
