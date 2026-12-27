@@ -4,12 +4,14 @@
   import SiteFooter from '$ui/component/SiteFooter.svelte';
   import SiteHeader from '$ui/component/SiteHeader.svelte';
   import { BRAND, NAV_CTA, NAV_LINKS } from '$lib/data/site-nav';
-  import { assetUrl, detectOS, downloadHref, release, URL_ISSUES } from '$lib/data/release';
-  import type { OS } from '$lib/data/release';
+  import { assetUrl, detectOS, downloadHref, platformOrder, release, URL_ISSUES } from '$lib/data/release';
+  import type { OS, Platform } from '$lib/data/release';
   import { URL_NPM_CLI, URL_REPO_SKILL, URL_ROOT, URL_VSCODE_PLUGIN } from '$lib/util/const';
 
-  // the visitor's platform gets a subtle 'your system' tag; null before detection or when unknown
+  // the visitor's platform leads the cards and wears its 'for your ...' tag; null before detection or when unknown
   let yourOS: OS | null = null;
+  let platforms: Platform[];
+  $: platforms = platformOrder(yourOS);
 
   onMount(() => {
     yourOS = detectOS(navigator.userAgent);
@@ -36,11 +38,11 @@
   <section id="platforms">
     <div class="wrap">
       <div class="platforms">
-        {#each release.platforms as platform (platform.os)}
+        {#each platforms as platform (platform.os)}
           <div class="card platform" class:yours={platform.os === yourOS}>
             <div class="platform-head">
               <span class="icon"><PlatformIcon os={platform.os} size={40}></PlatformIcon></span>
-              {#if platform.os === yourOS}<span class="yours-tag">your system</span>{/if}
+              {#if platform.os === yourOS}<span class="yours-tag">{platform.yours}</span>{/if}
             </div>
             <h2>{platform.name}</h2>
             <div class="installer">

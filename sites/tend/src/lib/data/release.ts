@@ -15,6 +15,7 @@ export interface Installer {
 export interface Platform {
   os: OS;
   name: string;
+  yours: string;                 // tag on the visitor's own card, e.g. 'for your Mac'
   requirements: string;
   installer: Installer;          // the counted download
   otherFormats: Installer[];     // linked straight to the release asset
@@ -25,7 +26,7 @@ export interface Release {
   version: string;
   notesUrl: string;
   checksumsUrl: string;      // SHA256SUMS.txt on the release: every asset's digest
-  platforms: Platform[];     // display order: Linux, macOS, Windows
+  platforms: Platform[];     // data order: Linux, macOS, Windows; platformOrder() leads with the visitor's
 }
 
 export const VERSION: string = '0.1.0';
@@ -51,6 +52,7 @@ export const release: Release = {
     {
       os: 'linux',
       name: 'Linux',
+      yours: 'for your Linux machine',
       requirements: 'x86_64, needs webkit2gtk 4.1',
       installer: { label: 'AppImage (x86_64)', file: `tendr_${VERSION}_amd64.AppImage`, sha256: SHA256_LINUX_APPIMAGE },
       otherFormats: [
@@ -62,6 +64,7 @@ export const release: Release = {
     {
       os: 'macos',
       name: 'macOS',
+      yours: 'for your Mac',
       requirements: 'Mac with Apple silicon or Intel (macOS 11 or later)',
       installer: { label: 'Universal .dmg', file: `tendr_${VERSION}_universal.dmg`, sha256: SHA256_MACOS_DMG },
       otherFormats: [],
@@ -70,6 +73,7 @@ export const release: Release = {
     {
       os: 'windows',
       name: 'Windows',
+      yours: 'for your PC',
       requirements: 'Windows 10 or 11, 64-bit (installs WebView2 if missing)',
       installer: { label: 'Installer (.exe, 64-bit)', file: `tendr_${VERSION}_x64-setup.exe`, sha256: SHA256_WINDOWS_SETUP_EXE },
       otherFormats: [
@@ -98,4 +102,11 @@ export function detectOS(userAgent: string): OS | null {
   if (/Windows/.test(userAgent)) return 'windows';
   if (/Linux/.test(userAgent) && !/Android/.test(userAgent)) return 'linux';
   return null;
+}
+
+/** the platforms with the visitor's own first; null keeps the data order */
+export function platformOrder(visitor: OS | null): Platform[] {
+  const yours: Platform[] = release.platforms.filter((p: Platform): boolean => p.os === visitor);
+  const others: Platform[] = release.platforms.filter((p: Platform): boolean => p.os !== visitor);
+  return yours.concat(others);
 }

@@ -1,31 +1,19 @@
 <script lang='ts'>
-  import { onMount } from 'svelte';
-  import { detectOS, downloadHref, release } from '$lib/data/release';
-  import type { OS, Platform } from '$lib/data/release';
+  import { release } from '$lib/data/release';
+  import type { Platform } from '$lib/data/release';
   import { ROUTE_DOWNLOAD } from '$lib/util/const';
 
-  let platform: Platform | null = null;
-
-  onMount(() => {
-    const os: OS | null = detectOS(navigator.userAgent);
-    platform = release.platforms.find((p: Platform) => p.os === os) ?? null;
-  });
+  // the download page picks the installer; this button only leads there
+  const platformNames: string = release.platforms.map((p: Platform): string => p.name).join(', ');
 </script>
 
 <div class="download">
-  {#if platform && platform.installer}
-    <a class="button" href={downloadHref(platform)} rel="external">Download for {platform.name}</a>
-    <p class="meta">
-      v{release.version}
-      · <a href={release.notesUrl}>Release notes</a>
-      · <a href={ROUTE_DOWNLOAD}>Other platforms</a>
-    </p>
-  {:else}
-    <span class="button disabled" aria-disabled="true">
-      {platform ? `tendr for ${platform.name}: coming soon` : 'tendr app: coming soon'}
-    </span>
-    <p class="meta"><a href={ROUTE_DOWNLOAD}>All platforms</a></p>
-  {/if}
+  <a class="button" href={ROUTE_DOWNLOAD}>Download tendr</a>
+  <p class="meta">
+    v{release.version}
+    · {platformNames}
+    · <a href={release.notesUrl}>Release notes</a>
+  </p>
 </div>
 
 <style>
@@ -53,15 +41,6 @@
   .button:hover {
     transform: translateY(-1px);
     box-shadow: 0 10px 30px var(--shadow-accent-mid);
-  }
-
-  .button.disabled {
-    background: var(--surface-card-strong);
-    color: var(--accent-text-color);
-    border: 1px dashed var(--border-accent);
-    box-shadow: none;
-    cursor: default;
-    transform: none;
   }
 
   .meta {
