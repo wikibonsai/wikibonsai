@@ -121,7 +121,7 @@ The baseline expectations for `wikibonsai` projects live with the toolchains tha
 - python: [`base/soil-kit/python/README.md`][wibomd-contrib-python]
 - ruby: [`base/soil-kit/ruby/README.md`][wibomd-contrib-ruby]
 
-## Foreword
+## Foreward
 
 Here's to making the road ahead a bit smoother for those that follow.
 
