@@ -16,6 +16,8 @@ export const URL_VSCODE_PLUGIN   : string = 'https://marketplace.visualstudio.co
 export const URL_REPO_SKILL      : string = 'https://github.com/wikibonsai/tendr-skill';
 export const URL_REPO_WIKIBONSAI : string = 'https://github.com/wikibonsai/wikibonsai';
 export const URL_GITHUB_ORG      : string = 'https://github.com/wikibonsai';
+// feedback
+export const URL_ISSUES_APP      : string = 'https://github.com/wikibonsai/tendr-app/issues';
 ////
 // licensing (null until ruled: no license name renders)
 export const LICENSE_NAME        : string | null = null;
